@@ -106,24 +106,25 @@
             // 
             // contextMenuStrip1
             // 
+            this.contextMenuStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.contextMenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.abrirToolStripMenuItem,
             this.sairToolStripMenuItem});
             this.contextMenuStrip1.Name = "contextMenuStrip1";
-            this.contextMenuStrip1.Size = new System.Drawing.Size(101, 48);
+            this.contextMenuStrip1.Size = new System.Drawing.Size(112, 52);
             this.contextMenuStrip1.Opening += new System.ComponentModel.CancelEventHandler(this.contextMenuStrip1_Opening);
             // 
             // abrirToolStripMenuItem
             // 
             this.abrirToolStripMenuItem.Name = "abrirToolStripMenuItem";
-            this.abrirToolStripMenuItem.Size = new System.Drawing.Size(100, 22);
+            this.abrirToolStripMenuItem.Size = new System.Drawing.Size(111, 24);
             this.abrirToolStripMenuItem.Text = "Abrir";
             this.abrirToolStripMenuItem.Click += new System.EventHandler(this.abrirToolStripMenuItem_Click);
             // 
             // sairToolStripMenuItem
             // 
             this.sairToolStripMenuItem.Name = "sairToolStripMenuItem";
-            this.sairToolStripMenuItem.Size = new System.Drawing.Size(100, 22);
+            this.sairToolStripMenuItem.Size = new System.Drawing.Size(111, 24);
             this.sairToolStripMenuItem.Text = "Sair";
             this.sairToolStripMenuItem.Click += new System.EventHandler(this.sairToolStripMenuItem_Click);
             // 
@@ -136,11 +137,12 @@
             // 
             // menuStrip1
             // 
+            this.menuStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.menuToolStripMenuItem});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(715, 24);
+            this.menuStrip1.Size = new System.Drawing.Size(953, 30);
             this.menuStrip1.TabIndex = 0;
             this.menuStrip1.Text = "menuStrip1";
             // 
@@ -152,34 +154,34 @@
             this.testarEnvioMinervaToolStripMenuItem,
             this.enviarTesteLPCOToolStripMenuItem});
             this.menuToolStripMenuItem.Name = "menuToolStripMenuItem";
-            this.menuToolStripMenuItem.Size = new System.Drawing.Size(50, 20);
+            this.menuToolStripMenuItem.Size = new System.Drawing.Size(60, 26);
             this.menuToolStripMenuItem.Text = "Menu";
             // 
             // pararConsultaToolStripMenuItem
             // 
             this.pararConsultaToolStripMenuItem.Name = "pararConsultaToolStripMenuItem";
-            this.pararConsultaToolStripMenuItem.Size = new System.Drawing.Size(181, 22);
+            this.pararConsultaToolStripMenuItem.Size = new System.Drawing.Size(226, 26);
             this.pararConsultaToolStripMenuItem.Text = "Parar Consulta";
             this.pararConsultaToolStripMenuItem.Click += new System.EventHandler(this.pararConsultaToolStripMenuItem_Click);
             // 
             // iniciarConsultaToolStripMenuItem
             // 
             this.iniciarConsultaToolStripMenuItem.Name = "iniciarConsultaToolStripMenuItem";
-            this.iniciarConsultaToolStripMenuItem.Size = new System.Drawing.Size(181, 22);
+            this.iniciarConsultaToolStripMenuItem.Size = new System.Drawing.Size(226, 26);
             this.iniciarConsultaToolStripMenuItem.Text = "Iniciar Consulta";
             this.iniciarConsultaToolStripMenuItem.Click += new System.EventHandler(this.iniciarConsultaToolStripMenuItem_Click);
             // 
             // testarEnvioMinervaToolStripMenuItem
             // 
             this.testarEnvioMinervaToolStripMenuItem.Name = "testarEnvioMinervaToolStripMenuItem";
-            this.testarEnvioMinervaToolStripMenuItem.Size = new System.Drawing.Size(181, 22);
+            this.testarEnvioMinervaToolStripMenuItem.Size = new System.Drawing.Size(226, 26);
             this.testarEnvioMinervaToolStripMenuItem.Text = "testar envio minerva";
             this.testarEnvioMinervaToolStripMenuItem.Click += new System.EventHandler(this.testarEnvioMinervaToolStripMenuItem_Click);
             // 
             // enviarTesteLPCOToolStripMenuItem
             // 
             this.enviarTesteLPCOToolStripMenuItem.Name = "enviarTesteLPCOToolStripMenuItem";
-            this.enviarTesteLPCOToolStripMenuItem.Size = new System.Drawing.Size(181, 22);
+            this.enviarTesteLPCOToolStripMenuItem.Size = new System.Drawing.Size(226, 26);
             this.enviarTesteLPCOToolStripMenuItem.Text = "Enviar Teste LPCO";
             this.enviarTesteLPCOToolStripMenuItem.Click += new System.EventHandler(this.enviarTesteLPCOToolStripMenuItem_Click);
             // 
@@ -188,20 +190,22 @@
             this.tabControl1.Controls.Add(this.tabPage1);
             this.tabControl1.Controls.Add(this.tabPage2);
             this.tabControl1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tabControl1.Location = new System.Drawing.Point(0, 24);
+            this.tabControl1.Location = new System.Drawing.Point(0, 30);
+            this.tabControl1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(715, 290);
+            this.tabControl1.Size = new System.Drawing.Size(953, 356);
             this.tabControl1.TabIndex = 3;
             // 
             // tabPage1
             // 
             this.tabPage1.Controls.Add(this.panel2);
             this.tabPage1.Controls.Add(this.panel1);
-            this.tabPage1.Location = new System.Drawing.Point(4, 22);
+            this.tabPage1.Location = new System.Drawing.Point(4, 25);
+            this.tabPage1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.tabPage1.Name = "tabPage1";
-            this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage1.Size = new System.Drawing.Size(707, 264);
+            this.tabPage1.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.tabPage1.Size = new System.Drawing.Size(945, 327);
             this.tabPage1.TabIndex = 0;
             this.tabPage1.Text = "Consulta de DUE";
             this.tabPage1.UseVisualStyleBackColor = true;
@@ -212,22 +216,26 @@
             this.panel2.Controls.Add(this.statusStrip1);
             this.panel2.Controls.Add(this.dgDUE);
             this.panel2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel2.Location = new System.Drawing.Point(3, 234);
+            this.panel2.Location = new System.Drawing.Point(4, 288);
+            this.panel2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(701, 27);
+            this.panel2.Size = new System.Drawing.Size(937, 35);
             this.panel2.TabIndex = 6;
             // 
             // dgLpco
             // 
             this.dgLpco.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgLpco.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.dgLpco.Location = new System.Drawing.Point(0, -123);
+            this.dgLpco.Location = new System.Drawing.Point(0, -153);
+            this.dgLpco.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.dgLpco.Name = "dgLpco";
-            this.dgLpco.Size = new System.Drawing.Size(701, 128);
+            this.dgLpco.RowHeadersWidth = 51;
+            this.dgLpco.Size = new System.Drawing.Size(937, 158);
             this.dgLpco.TabIndex = 7;
             // 
             // statusStrip1
             // 
+            this.statusStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.toolStatus,
             this.progresso,
@@ -236,37 +244,38 @@
             this.lblUltimaConsulta});
             this.statusStrip1.Location = new System.Drawing.Point(0, 5);
             this.statusStrip1.Name = "statusStrip1";
-            this.statusStrip1.Size = new System.Drawing.Size(701, 22);
+            this.statusStrip1.Padding = new System.Windows.Forms.Padding(1, 0, 19, 0);
+            this.statusStrip1.Size = new System.Drawing.Size(937, 30);
             this.statusStrip1.TabIndex = 6;
             this.statusStrip1.Text = "statusStrip1";
             // 
             // toolStatus
             // 
             this.toolStatus.Name = "toolStatus";
-            this.toolStatus.Size = new System.Drawing.Size(93, 17);
+            this.toolStatus.Size = new System.Drawing.Size(117, 24);
             this.toolStatus.Text = "Consulta parada";
             // 
             // progresso
             // 
             this.progresso.Name = "progresso";
-            this.progresso.Size = new System.Drawing.Size(300, 16);
+            this.progresso.Size = new System.Drawing.Size(400, 22);
             // 
             // statusTempo
             // 
             this.statusTempo.Name = "statusTempo";
-            this.statusTempo.Size = new System.Drawing.Size(44, 17);
+            this.statusTempo.Size = new System.Drawing.Size(55, 24);
             this.statusTempo.Text = "Tempo";
             // 
             // lblConsultas
             // 
             this.lblConsultas.Name = "lblConsultas";
-            this.lblConsultas.Size = new System.Drawing.Size(59, 17);
+            this.lblConsultas.Size = new System.Drawing.Size(72, 24);
             this.lblConsultas.Text = "Consultas";
             // 
             // lblUltimaConsulta
             // 
             this.lblUltimaConsulta.Name = "lblUltimaConsulta";
-            this.lblUltimaConsulta.Size = new System.Drawing.Size(121, 17);
+            this.lblUltimaConsulta.Size = new System.Drawing.Size(148, 24);
             this.lblUltimaConsulta.Text = "Log última consulta...";
             // 
             // dgDUE
@@ -274,8 +283,10 @@
             this.dgDUE.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgDUE.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgDUE.Location = new System.Drawing.Point(0, 0);
+            this.dgDUE.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.dgDUE.Name = "dgDUE";
-            this.dgDUE.Size = new System.Drawing.Size(701, 27);
+            this.dgDUE.RowHeadersWidth = 51;
+            this.dgDUE.Size = new System.Drawing.Size(937, 35);
             this.dgDUE.TabIndex = 5;
             this.dgDUE.RowPrePaint += new System.Windows.Forms.DataGridViewRowPrePaintEventHandler(this.dgDUE_RowPrePaint);
             // 
@@ -285,9 +296,10 @@
             this.panel1.Controls.Add(this.groupBox1);
             this.panel1.Controls.Add(this.pnlTotalDUE);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel1.Location = new System.Drawing.Point(3, 3);
+            this.panel1.Location = new System.Drawing.Point(4, 4);
+            this.panel1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(701, 231);
+            this.panel1.Size = new System.Drawing.Size(937, 284);
             this.panel1.TabIndex = 5;
             // 
             // groupBox2
@@ -297,18 +309,21 @@
             this.groupBox2.Controls.Add(this.btnListarLPCO);
             this.groupBox2.Controls.Add(this.txtLpco);
             this.groupBox2.Controls.Add(this.label9);
-            this.groupBox2.Location = new System.Drawing.Point(6, 114);
+            this.groupBox2.Location = new System.Drawing.Point(8, 140);
+            this.groupBox2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(319, 96);
+            this.groupBox2.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox2.Size = new System.Drawing.Size(425, 118);
             this.groupBox2.TabIndex = 28;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "LPCO";
             // 
             // btnConsultarDeadLineLPCO
             // 
-            this.btnConsultarDeadLineLPCO.Location = new System.Drawing.Point(164, 41);
+            this.btnConsultarDeadLineLPCO.Location = new System.Drawing.Point(219, 50);
+            this.btnConsultarDeadLineLPCO.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnConsultarDeadLineLPCO.Name = "btnConsultarDeadLineLPCO";
-            this.btnConsultarDeadLineLPCO.Size = new System.Drawing.Size(141, 23);
+            this.btnConsultarDeadLineLPCO.Size = new System.Drawing.Size(188, 28);
             this.btnConsultarDeadLineLPCO.TabIndex = 31;
             this.btnConsultarDeadLineLPCO.Text = "Consultar DUE DeadLine";
             this.btnConsultarDeadLineLPCO.UseVisualStyleBackColor = true;
@@ -316,9 +331,10 @@
             // 
             // btnConsultarLPCO
             // 
-            this.btnConsultarLPCO.Location = new System.Drawing.Point(164, 70);
+            this.btnConsultarLPCO.Location = new System.Drawing.Point(219, 86);
+            this.btnConsultarLPCO.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnConsultarLPCO.Name = "btnConsultarLPCO";
-            this.btnConsultarLPCO.Size = new System.Drawing.Size(141, 23);
+            this.btnConsultarLPCO.Size = new System.Drawing.Size(188, 28);
             this.btnConsultarLPCO.TabIndex = 30;
             this.btnConsultarLPCO.Text = "Consultar LPCO";
             this.btnConsultarLPCO.UseVisualStyleBackColor = true;
@@ -326,9 +342,10 @@
             // 
             // btnListarLPCO
             // 
-            this.btnListarLPCO.Location = new System.Drawing.Point(164, 12);
+            this.btnListarLPCO.Location = new System.Drawing.Point(219, 15);
+            this.btnListarLPCO.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnListarLPCO.Name = "btnListarLPCO";
-            this.btnListarLPCO.Size = new System.Drawing.Size(141, 23);
+            this.btnListarLPCO.Size = new System.Drawing.Size(188, 28);
             this.btnListarLPCO.TabIndex = 29;
             this.btnListarLPCO.Text = "Listar";
             this.btnListarLPCO.UseVisualStyleBackColor = true;
@@ -336,17 +353,19 @@
             // 
             // txtLpco
             // 
-            this.txtLpco.Location = new System.Drawing.Point(12, 32);
+            this.txtLpco.Location = new System.Drawing.Point(16, 39);
+            this.txtLpco.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtLpco.Name = "txtLpco";
-            this.txtLpco.Size = new System.Drawing.Size(146, 20);
+            this.txtLpco.Size = new System.Drawing.Size(193, 22);
             this.txtLpco.TabIndex = 28;
             // 
             // label9
             // 
             this.label9.AutoSize = true;
-            this.label9.Location = new System.Drawing.Point(9, 17);
+            this.label9.Location = new System.Drawing.Point(12, 21);
+            this.label9.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(52, 13);
+            this.label9.Size = new System.Drawing.Size(62, 16);
             this.label9.TabIndex = 27;
             this.label9.Text = "Nr. LPCO";
             // 
@@ -359,18 +378,21 @@
             this.groupBox1.Controls.Add(this.label1);
             this.groupBox1.Controls.Add(this.txtDUE);
             this.groupBox1.Controls.Add(this.label2);
-            this.groupBox1.Location = new System.Drawing.Point(5, 8);
+            this.groupBox1.Location = new System.Drawing.Point(7, 10);
+            this.groupBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(320, 100);
+            this.groupBox1.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox1.Size = new System.Drawing.Size(427, 123);
             this.groupBox1.TabIndex = 27;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "DUE";
             // 
             // button2
             // 
-            this.button2.Location = new System.Drawing.Point(165, 40);
+            this.button2.Location = new System.Drawing.Point(220, 49);
+            this.button2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(141, 23);
+            this.button2.Size = new System.Drawing.Size(188, 28);
             this.button2.TabIndex = 27;
             this.button2.Text = "Consultar DUE DeadLine";
             this.button2.UseVisualStyleBackColor = true;
@@ -378,9 +400,10 @@
             // 
             // button1
             // 
-            this.button1.Location = new System.Drawing.Point(165, 68);
+            this.button1.Location = new System.Drawing.Point(220, 84);
+            this.button1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(141, 23);
+            this.button1.Size = new System.Drawing.Size(188, 28);
             this.button1.TabIndex = 26;
             this.button1.Text = "Consultar DUE";
             this.button1.UseVisualStyleBackColor = true;
@@ -388,9 +411,10 @@
             // 
             // btnConsultarSD
             // 
-            this.btnConsultarSD.Location = new System.Drawing.Point(165, 13);
+            this.btnConsultarSD.Location = new System.Drawing.Point(220, 16);
+            this.btnConsultarSD.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnConsultarSD.Name = "btnConsultarSD";
-            this.btnConsultarSD.Size = new System.Drawing.Size(141, 23);
+            this.btnConsultarSD.Size = new System.Drawing.Size(188, 28);
             this.btnConsultarSD.TabIndex = 25;
             this.btnConsultarSD.Text = "Listar";
             this.btnConsultarSD.UseVisualStyleBackColor = true;
@@ -398,33 +422,37 @@
             // 
             // txtRUC
             // 
-            this.txtRUC.Location = new System.Drawing.Point(13, 68);
+            this.txtRUC.Location = new System.Drawing.Point(17, 84);
+            this.txtRUC.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtRUC.Name = "txtRUC";
-            this.txtRUC.Size = new System.Drawing.Size(146, 20);
+            this.txtRUC.Size = new System.Drawing.Size(193, 22);
             this.txtRUC.TabIndex = 24;
             // 
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(10, 53);
+            this.label1.Location = new System.Drawing.Point(13, 65);
+            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(47, 13);
+            this.label1.Size = new System.Drawing.Size(56, 16);
             this.label1.TabIndex = 23;
             this.label1.Text = "Nr. RUC";
             // 
             // txtDUE
             // 
-            this.txtDUE.Location = new System.Drawing.Point(13, 31);
+            this.txtDUE.Location = new System.Drawing.Point(17, 38);
+            this.txtDUE.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtDUE.Name = "txtDUE";
-            this.txtDUE.Size = new System.Drawing.Size(146, 20);
+            this.txtDUE.Size = new System.Drawing.Size(193, 22);
             this.txtDUE.TabIndex = 22;
             // 
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(10, 16);
+            this.label2.Location = new System.Drawing.Point(13, 20);
+            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(47, 13);
+            this.label2.Size = new System.Drawing.Size(56, 16);
             this.label2.TabIndex = 21;
             this.label2.Text = "Nr. DUE";
             // 
@@ -441,98 +469,110 @@
             this.pnlTotalDUE.Controls.Add(this.label3);
             this.pnlTotalDUE.Controls.Add(this.progressBar1);
             this.pnlTotalDUE.Dock = System.Windows.Forms.DockStyle.Right;
-            this.pnlTotalDUE.Location = new System.Drawing.Point(331, 0);
+            this.pnlTotalDUE.Location = new System.Drawing.Point(444, 0);
+            this.pnlTotalDUE.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pnlTotalDUE.Name = "pnlTotalDUE";
-            this.pnlTotalDUE.Size = new System.Drawing.Size(370, 231);
+            this.pnlTotalDUE.Size = new System.Drawing.Size(493, 284);
             this.pnlTotalDUE.TabIndex = 19;
             // 
             // lblWebHooks
             // 
             this.lblWebHooks.AutoSize = true;
-            this.lblWebHooks.Location = new System.Drawing.Point(0, 182);
+            this.lblWebHooks.Location = new System.Drawing.Point(0, 224);
+            this.lblWebHooks.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblWebHooks.Name = "lblWebHooks";
-            this.lblWebHooks.Size = new System.Drawing.Size(117, 13);
+            this.lblWebHooks.Size = new System.Drawing.Size(146, 16);
             this.lblWebHooks.TabIndex = 31;
             this.lblWebHooks.Text = "Atualização Webhooks";
             // 
             // progressWebHooks
             // 
-            this.progressWebHooks.Location = new System.Drawing.Point(3, 198);
+            this.progressWebHooks.Location = new System.Drawing.Point(4, 244);
+            this.progressWebHooks.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.progressWebHooks.Name = "progressWebHooks";
-            this.progressWebHooks.Size = new System.Drawing.Size(354, 23);
+            this.progressWebHooks.Size = new System.Drawing.Size(472, 28);
             this.progressWebHooks.TabIndex = 30;
             // 
             // lblDeadLineLPCO
             // 
             this.lblDeadLineLPCO.AutoSize = true;
-            this.lblDeadLineLPCO.Location = new System.Drawing.Point(0, 141);
+            this.lblDeadLineLPCO.Location = new System.Drawing.Point(0, 174);
+            this.lblDeadLineLPCO.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblDeadLineLPCO.Name = "lblDeadLineLPCO";
-            this.lblDeadLineLPCO.Size = new System.Drawing.Size(58, 13);
+            this.lblDeadLineLPCO.Size = new System.Drawing.Size(73, 16);
             this.lblDeadLineLPCO.TabIndex = 29;
             this.lblDeadLineLPCO.Text = "DeadLines";
             // 
             // pgrDeadLineDia
             // 
-            this.pgrDeadLineDia.Location = new System.Drawing.Point(3, 157);
+            this.pgrDeadLineDia.Location = new System.Drawing.Point(4, 193);
+            this.pgrDeadLineDia.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pgrDeadLineDia.Name = "pgrDeadLineDia";
-            this.pgrDeadLineDia.Size = new System.Drawing.Size(354, 23);
+            this.pgrDeadLineDia.Size = new System.Drawing.Size(472, 28);
             this.pgrDeadLineDia.TabIndex = 28;
             // 
             // lblAverbado
             // 
             this.lblAverbado.AutoSize = true;
-            this.lblAverbado.Location = new System.Drawing.Point(0, 97);
+            this.lblAverbado.Location = new System.Drawing.Point(0, 119);
+            this.lblAverbado.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblAverbado.Name = "lblAverbado";
-            this.lblAverbado.Size = new System.Drawing.Size(58, 13);
+            this.lblAverbado.Size = new System.Drawing.Size(73, 16);
             this.lblAverbado.TabIndex = 27;
             this.lblAverbado.Text = "DeadLines";
             // 
             // progressBar3
             // 
-            this.progressBar3.Location = new System.Drawing.Point(3, 113);
+            this.progressBar3.Location = new System.Drawing.Point(4, 139);
+            this.progressBar3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.progressBar3.Name = "progressBar3";
-            this.progressBar3.Size = new System.Drawing.Size(354, 23);
+            this.progressBar3.Size = new System.Drawing.Size(472, 28);
             this.progressBar3.TabIndex = 26;
             // 
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(0, 53);
+            this.label4.Location = new System.Drawing.Point(0, 65);
+            this.label4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(58, 13);
+            this.label4.Size = new System.Drawing.Size(73, 16);
             this.label4.TabIndex = 25;
             this.label4.Text = "DeadLines";
             // 
             // progressBar2
             // 
-            this.progressBar2.Location = new System.Drawing.Point(3, 69);
+            this.progressBar2.Location = new System.Drawing.Point(4, 85);
+            this.progressBar2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.progressBar2.Name = "progressBar2";
-            this.progressBar2.Size = new System.Drawing.Size(354, 23);
+            this.progressBar2.Size = new System.Drawing.Size(472, 28);
             this.progressBar2.TabIndex = 24;
             // 
             // label3
             // 
             this.label3.AutoSize = true;
             this.label3.Location = new System.Drawing.Point(0, 1);
+            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(58, 13);
+            this.label3.Size = new System.Drawing.Size(73, 16);
             this.label3.TabIndex = 23;
             this.label3.Text = "DeadLines";
             // 
             // progressBar1
             // 
-            this.progressBar1.Location = new System.Drawing.Point(3, 17);
+            this.progressBar1.Location = new System.Drawing.Point(4, 21);
+            this.progressBar1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.progressBar1.Name = "progressBar1";
-            this.progressBar1.Size = new System.Drawing.Size(354, 23);
+            this.progressBar1.Size = new System.Drawing.Size(472, 28);
             this.progressBar1.TabIndex = 22;
             // 
             // tabPage2
             // 
             this.tabPage2.Controls.Add(this.panel3);
-            this.tabPage2.Location = new System.Drawing.Point(4, 22);
+            this.tabPage2.Location = new System.Drawing.Point(4, 25);
+            this.tabPage2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.tabPage2.Name = "tabPage2";
-            this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage2.Size = new System.Drawing.Size(707, 264);
+            this.tabPage2.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.tabPage2.Size = new System.Drawing.Size(945, 328);
             this.tabPage2.TabIndex = 1;
             this.tabPage2.Text = "LPCO";
             this.tabPage2.UseVisualStyleBackColor = true;
@@ -541,9 +581,10 @@
             // 
             this.panel3.Controls.Add(this.panel4);
             this.panel3.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel3.Location = new System.Drawing.Point(3, 3);
+            this.panel3.Location = new System.Drawing.Point(4, 4);
+            this.panel3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(701, 116);
+            this.panel3.Size = new System.Drawing.Size(937, 143);
             this.panel3.TabIndex = 7;
             // 
             // panel4
@@ -551,25 +592,28 @@
             this.panel4.Controls.Add(this.lblLPCOTodos);
             this.panel4.Controls.Add(this.pgrDeadLineTodos);
             this.panel4.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel4.Location = new System.Drawing.Point(329, 0);
+            this.panel4.Location = new System.Drawing.Point(441, 0);
+            this.panel4.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(372, 116);
+            this.panel4.Size = new System.Drawing.Size(496, 143);
             this.panel4.TabIndex = 19;
             // 
             // lblLPCOTodos
             // 
             this.lblLPCOTodos.AutoSize = true;
-            this.lblLPCOTodos.Location = new System.Drawing.Point(10, 60);
+            this.lblLPCOTodos.Location = new System.Drawing.Point(13, 74);
+            this.lblLPCOTodos.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblLPCOTodos.Name = "lblLPCOTodos";
-            this.lblLPCOTodos.Size = new System.Drawing.Size(58, 13);
+            this.lblLPCOTodos.Size = new System.Drawing.Size(73, 16);
             this.lblLPCOTodos.TabIndex = 25;
             this.lblLPCOTodos.Text = "DeadLines";
             // 
             // pgrDeadLineTodos
             // 
-            this.pgrDeadLineTodos.Location = new System.Drawing.Point(13, 76);
+            this.pgrDeadLineTodos.Location = new System.Drawing.Point(17, 94);
+            this.pgrDeadLineTodos.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pgrDeadLineTodos.Name = "pgrDeadLineTodos";
-            this.pgrDeadLineTodos.Size = new System.Drawing.Size(354, 23);
+            this.pgrDeadLineTodos.Size = new System.Drawing.Size(472, 28);
             this.pgrDeadLineTodos.TabIndex = 24;
             // 
             // tmrAverbado
@@ -591,12 +635,13 @@
             // 
             // Form1
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(715, 314);
+            this.ClientSize = new System.Drawing.Size(953, 386);
             this.Controls.Add(this.tabControl1);
             this.Controls.Add(this.menuStrip1);
             this.MainMenuStrip = this.menuStrip1;
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "Form1";
             this.Text = "Consulta Situação DUE";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Form1_FormClosing);

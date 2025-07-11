@@ -21,7 +21,7 @@ namespace ExportRobo.Model
         Model1Container db = new Model1Container();
 
         [EdmFunction("Store", "FN_RETORNA_CONTAINER_PROCESSO")]
-        public static string FN_RETORNA_CONTAINER_PROCESSO(int CD_PROCESSO_RESERVA)
+        public static string FN_RETORNA_CONTAINER_PROCESSO(int? CD_PROCESSO_RESERVA)
         {
             throw new NotSupportedException("Direct calls are not supported;");
         }
@@ -759,7 +759,9 @@ namespace ExportRobo.Model
                                   CD_USUARIO_DUE = due.CD_USUARIO_DUE,
                                   CD_USUARIO_TRANSMISSAO = due.CD_USUARIO_TRANSMISSAO,
                                   DT_DESEMBARACO = due.DT_DESEMBARACO == null ? due.DT_DESEMBARACO : due.DT_DESEMBARACO,
-                                  NR_CONTAINER = FN_RETORNA_CONTAINER_PROCESSO(Orip.CD_PROCESSO),
+                                  //NR_CONTAINER = FN_RETORNA_CONTAINER_PROCESSO(Orip.CD_PROCESSO),
+
+                               
                                   STR_CODIGOMOEDA = due.STR_CODIGOMOEDA,
                                   DS_SITUACAO = due.DS_SITUACAO,
                                   CD_EXPORTADOR = due.CD_EXPORTADOR,
@@ -836,7 +838,9 @@ namespace ExportRobo.Model
 
                 string sql = lstDUE.ToString();
 
-                foreach (var item in lstDUE)
+                var listaDue = lstDUE.ToList(); // força a execução da query aqui
+
+                foreach (var item in listaDue)
                 {
                     if (item.CD_PROCESSO.HasValue)
                     {
@@ -844,9 +848,18 @@ namespace ExportRobo.Model
                         item.NR_CSI = SqlHelpers.ObterCSIPorProcesso(db, item.CD_PROCESSORESERVA);
                     }
                 }
+                /*
+                foreach (var item in lstDUE)
+                {
+                    if (item.CD_PROCESSO.HasValue)
+                    {
+                        item.NR_CONTAINER = SqlHelpers.ObterContainersPorProcesso(db, item.CD_PROCESSO.Value);
+                        item.NR_CSI = SqlHelpers.ObterCSIPorProcesso(db, item.CD_PROCESSORESERVA);
+                    }
+                }*/
 
                 //List<camposDUE> lista = lstDUE.OrderBy(p => p.DT_DEADLINE_CARGA).ThenBy(x => x.CD_NUMERO_DUE).ToList();
-                return lstDUE.ToList();
+                return listaDue;
             }
             else
             {

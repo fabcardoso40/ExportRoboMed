@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="90845187b7fb4b4d81b9e376c78c8784" Name="Diagram1" ZoomLevel="74" >
+        <EntityTypeShape EntityType="Model1.DUE" Width="1.5" PointX="6.4009184680883386" PointY="9.75384302891504" />
+        <EntityTypeShape EntityType="Model1.DUE_LOG_ENVIO" Width="1.5" PointX="2.5081338968631504" PointY="25.558054265360372" />
+        <EntityTypeShape EntityType="Model1.DUE_NF" Width="1.5" PointX="2.161675813683158" PointY="2.4536083799105177" />
+        <EntityTypeShape EntityType="Model1.DUE_NF_ITEM_LPCO" Width="1.5" PointX="0.81457125433467847" PointY="10.287039493344278" />
+        <EntityTypeShape EntityType="Model1.DUE_NF_ITEM_NF_REFERENCE" Width="1.5" PointX="2.7039931298717823" PointY="9.1028491450021267" />
+        <EntityTypeShape EntityType="Model1.DUE_SITUACAO" Width="1.5" PointX="3.447398170571494" PointY="27.596033571099877" />
+        <EntityTypeShape EntityType="Model1.DUE_SITUACAO_HISTORICO" Width="1.5" PointX="8.98289156192117" PointY="7.03412725358928" />
+        <EntityTypeShape EntityType="Model1.DUE_TRATAMENTO_PRIORITARIO" Width="1.5" PointX="4.9473665379674019" PointY="12.800025960803044" />
+        <EntityTypeShape EntityType="Model1.PROCESSOS" Width="1.5" PointX="6.7336764758143932" PointY="15.519119478538222" />
+        <AssociationConnector Association="Model1.FK_DUE_LOG_ENVIO_DUE" />
+        <AssociationConnector Association="Model1.FK_DUE_NF_DUE" />
+        <AssociationConnector Association="Model1.FK_DUE_NF_ITEM_LPCO_DUE" />
+        <AssociationConnector Association="Model1.FK_DUE_NF_ITEM_NF_REFERENCE_DUE" />
+        <AssociationConnector Association="Model1.FK_DUE_PROCESSOS" />
+        <AssociationConnector Association="Model1.FK_DUE_SITUACAO_HISTORICO_DUE" />
+        <AssociationConnector Association="Model1.FK_DUE_NF_ITEM_LPCO_NF" />
+        <AssociationConnector Association="Model1.FK_DUE_NF_ITEM_NF_REFERENCE_NF" />
+        <AssociationConnector Association="Model1.FK_DUE_SITUACAO_HISTORICO_SITUACAO" />
+        <EntityTypeShape EntityType="Model1.ENTIDADE" Width="1.5" PointX="7.1855100743405105" PointY="12.531457877034068" />
+        <EntityTypeShape EntityType="Model1.PROCESSORESERVA" Width="1.5" PointX="4.4872344864938567" PointY="6.0739900349052576" />
+        <EntityTypeShape EntityType="Model1.PROCESSORESERVACONTAINER" Width="1.5" PointX="4.8228947784858267" PointY="23.095495368864153" />
+        <EntityTypeShape EntityType="Model1.USUARIO_CA" Width="1.5" PointX="2.8080001207105818" PointY="14.978968150438261" />
+        <AssociationConnector Association="Model1.FK_DUE_EXPORTADOR" />
+        <AssociationConnector Association="Model1.FK_PROCESSOS_CAMARA_COMERCIO" />
+        <AssociationConnector Association="Model1.FK_PROCESSOS_CARTORIO" />
+        <AssociationConnector Association="Model1.FK_PROCESSOS_CLIENTE" />
+        <AssociationConnector Association="Model1.FK_PROCESSOS_CONSIGNATARIO" />
+        <AssociationConnector Association="Model1.FK_PROCESSOS_CONSULADO" />
+        <AssociationConnector Association="Model1.FK_PROCESSOS_EMBAIXADA" />
+        <AssociationConnector Association="Model1.FK_PROCESSOS_ENTIDADE" />
+        <AssociationConnector Association="Model1.FK_PROCESSOS_IMPORTADOR" />
+        <AssociationConnector Association="Model1.FK_PROCESSOS_NOTIFY" />
+        <AssociationConnector Association="Model1.FK_PROCESSOS_REPRESENTANTE_CAMBIO" />
+        <AssociationConnector Association="Model1.FK_PROCESSOS_TRADUTOR" />
+        <AssociationConnector Association="Model1.FK_PROCESSOS_UNIDADE_NEGOCIO" />
+        <AssociationConnector Association="Model1.FK_USUARIO_CA_ENTIDADE" />
+        <AssociationConnector Association="Model1.FK_PROCESSORESERVA_PROCESSOS" />
+        <AssociationConnector Association="Model1.FK_PROCESSORESERVACONTAINER_PROCESSORESERVA" />
+        <AssociationConnector Association="Model1.FK_USUARIO_CA_USUARIO_CA" />
+        <AssociationConnector Association="Model1.FK_USUARIO_CA_USUARIO_CA1" />
+        <AssociationConnector Association="Model1.FK_USUARIO_CA_USUARIO_CA2" />
+        <EntityTypeShape EntityType="Model1.FORMA_EXPORTACAO_DUE" Width="1.5" PointX="10.172558509825057" PointY="26.819564772220126" />
+        <EntityTypeShape EntityType="Model1.LOCAIS" Width="1.5" PointX="1.5339447416057552" PointY="17.618867181995356" />
+        <EntityTypeShape EntityType="Model1.PAIS" Width="1.5" PointX="5.3465789003980255" PointY="0.39539553243452474" />
+        <EntityTypeShape EntityType="Model1.RECIALFA" Width="1.5" PointX="10.743710439067199" PointY="6.5162942886894077" />
+        <EntityTypeShape EntityType="Model1.RESERVAS" Width="1.5" PointX="1.7084618330506896" PointY="29.95680913233981" />
+        <EntityTypeShape EntityType="Model1.UNIDRF" Width="1.5" PointX="5.8210949738608182" PointY="0.58028653291067411" />
+        <EntityTypeShape EntityType="Model1.VIAGEMARMADOR" Width="1.5" PointX="9.1270051771434986" PointY="16.49100422136998" />
+        <AssociationConnector Association="Model1.FK_DUE_RECINTO_DESPACHO" />
+        <AssociationConnector Association="Model1.FK_DUE_RECINTO_EMBARQUE" />
+        <AssociationConnector Association="Model1.FK_DUE_UNIDRF_DESPACHO" />
+        <AssociationConnector Association="Model1.FK_DUE_UNIDRF_EMBARQUE" />
+        <AssociationConnector Association="Model1.FK_PROCESSOS_LOCAIS" />
+        <AssociationConnector Association="Model1.FK_PROCESSORESERVA_RESERVAS" />
+        <EntityTypeShape EntityType="Model1.NAVIOS" Width="1.5" PointX="4.0575173329829788" PointY="3.6162194477469751" />
+        <EntityTypeShape EntityType="Model1.PARAMETRO" Width="1.5" PointX="8.4810608944301791" PointY="5.9016867456499895" />
+        <EntityTypeShape EntityType="Model1.PROCESSOEVENTO" Width="1.5" PointX="11.621421295973203" PointY="12.160034021437184" />
+        <AssociationConnector Association="Model1.FK_PROCESSOEVENTO_PROCESSOS" />
+        <EntityTypeShape EntityType="Model1.STATUS_PROCESSO" Width="1.5" PointX="9.6084141366222937" PointY="11.028887455830764" />
+        <EntityTypeShape EntityType="Model1.GRUPOCLI" Width="1.5" PointX="1.8663108283031318" PointY="2.1158970157224206" />
+        <EntityTypeShape EntityType="Model1.GRUPOCLI_ENTIDADE" Width="1.5" PointX="7.0500578987645257" PointY="13.564027405140934" />
+        <AssociationConnector Association="Model1.FK_GRUPOCLI_ENTIDADE_ENTIDADE" />
+        <AssociationConnector Association="Model1.FK_GRUPOCLI_ENTIDADE_GRUPOCLI" />
+        <EntityTypeShape EntityType="Model1.PROCESSO_LOTE" Width="1.5" PointX="7.424245815456028" PointY="16.172005020162093" />
+        <AssociationConnector Association="Model1.FK_PROCESSOS_DUE" />
+        <AssociationConnector Association="Model1.FK_PROCESSOS_PROCESSO_FILHO" />
+        <AssociationConnector Association="Model1.FK_PROCESSOS_PROCESSO_MASTER" />
+        <EntityTypeShape EntityType="Model1.DUE_NF_LPCO" Width="1.5" PointX="9.6134893734070879" PointY="10.951010902855085" />
+        <EntityTypeShape EntityType="Model1.CONTAINER" Width="1.5" PointX="2.376083930198142" PointY="15.124225593695522" />
+        <AssociationConnector Association="Model1.FK_PROCESSORESERVACONTAINER_CONTAINER" />
+        <EntityTypeShape EntityType="Model1.UNIDVIGIAGRO" Width="1.5" PointX="6.8616717359338288" PointY="3.5324059443233562" />
+        <EntityTypeShape EntityType="Model1.LPCO_USO_PROPOSTO" Width="1.5" PointX="9.62608564161979" PointY="28.950034572253951" />
+        <EntityTypeShape EntityType="Model1.LPCO_SITUACAO" Width="1.5" PointX="0.43438076620659827" PointY="26.805726823772176" />
+        <EntityTypeShape EntityType="Model1.LPCO_SITUACAO_ESPECIAL" Width="1.5" PointX="5.7250308141694548" PointY="17.757758238240033" />
+        <EntityTypeShape EntityType="Model1.LPCO_SITUACAO_HISTORICO" Width="1.5" PointX="5.7847360492612871" PointY="25.364637699613645" />
+        <AssociationConnector Association="Model1.FK_LPCO_SITUACAO_HISTORICO" />
+        <AssociationConnector Association="Model1.FK_LPCO_SITUACAO_HISTORICO_SITUACAO" />
+        <EntityTypeShape EntityType="Model1.EVENTO" Width="1.5" PointX="11.450559977186174" PointY="17.992817723188931" />
+        <AssociationConnector Association="Model1.FK_PROCESSOEVENTO_EVENTO" />
+        <EntityTypeShape EntityType="Model1.VIAGEM" Width="1.5" PointX="4.8954925373641274" PointY="4.6439477971959615" />
+        <EntityTypeShape EntityType="Model1.LOG_NOTICACAO_DUE" Width="1.5" PointX="9.98529930505217" PointY="12.515246650443993" />
+        <EntityTypeShape EntityType="Model1.LOG_NOTICACAO_LPCO" Width="1.5" PointX="3.5120927279405727" PointY="28.810835270588676" />
+        <EntityTypeShape EntityType="Model1.LOG_EMAILS_ENVIADOS" Width="1.5" PointX="0.76845041884502874" PointY="4.92771259179698" />
+        <EntityTypeShape EntityType="Model1.ORIGEM" Width="1.5" PointX="9.375" PointY="0.75" />
+        <EntityTypeShape EntityType="Model1.LOG_ENVIO_MINERVA" Width="1.5" PointX="13.375" PointY="0.875" />
+        <EntityTypeShape EntityType="Model1.PROCESSORESERVACONTAINER_LPCO" Width="1.5" PointX="14.375" PointY="9.75" />
+        <EntityTypeShape EntityType="Model1.VW_LISTA_CONTAINER_LPCO_ROBO_EXP" Width="1.5" PointX="15.375" PointY="0.75" />
+        <EntityTypeShape EntityType="Model1.VIATRANS" Width="1.5" PointX="14.375" PointY="16" />
+        <AssociationConnector Association="Model1.FK_PROCESSOS_VIATRANS" />
+        <EntityTypeShape EntityType="Model1.DUE_NF_ITEM" Width="1.5" PointX="16.625" PointY="8.375" />
+        <AssociationConnector Association="Model1.FK_DUE_NF_ITEM_DUE" />
+        <AssociationConnector Association="Model1.FK_DUE_NF_ITEM_NF" />
+        <AssociationConnector Association="Model1.FK_DUE_NF_ITEM_LPCO_ITEM" />
+        <AssociationConnector Association="Model1.FK_DUE_NF_ITEM_NF_REFERENCE_ITEM" />
+        <EntityTypeShape EntityType="Model1.TBL_DOCUMENTO" Width="1.5" PointX="9" PointY="34.875" />
+        <AssociationConnector Association="Model1.FK_TBL_DOCUMENTO_PROCESSOS1" />
+        <EntityTypeShape EntityType="Model1.ATIVIDADES_RECENTES_SIGLA" Width="1.5" PointX="17.375" PointY="0.75" />
+        <EntityTypeShape EntityType="Model1.EMPRESA" Width="1.5" PointX="19.375" PointY="0.75" />
+        <EntityTypeShape EntityType="Model1.ATIVIDADES_RECENTES" Width="1.5" PointX="5" PointY="65.25" />
+        <AssociationConnector Association="Model1.FK_ATIVIDADES_RECENTES_USUARIO" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

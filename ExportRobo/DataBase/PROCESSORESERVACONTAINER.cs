@@ -104,6 +104,10 @@ public partial class PROCESSORESERVACONTAINER
 
     public Nullable<System.DateTime> DT_CSI { get; set; }
 
+    public Nullable<System.DateTime> DT_RETIRADA_VAZIO { get; set; }
+
+    public Nullable<int> QT_DIAS_FREETIME { get; set; }
+
 
 
     public virtual PROCESSORESERVA PROCESSORESERVA { get; set; }

@@ -935,7 +935,7 @@ namespace ExportRobo.Model
                         // Se a data for menor que a ultima gravada então dispensa
                         if (verifica != null)
                         {
-                            if ((verifica.DT_SITUACAO > dtSituacao || verifica.DS_SITUACAO == "DEFERIDO") && (dsSituacao.ToUpper() != "VENCIDO" && dsSituacao.ToUpper() != "INDEFERIDO"))
+                            if ((verifica.DT_SITUACAO >= dtSituacao || verifica.DS_SITUACAO == "DEFERIDO") && (dsSituacao.ToUpper() != "VENCIDO" && dsSituacao.ToUpper() != "INDEFERIDO"))
                                 return null;
                         }
 

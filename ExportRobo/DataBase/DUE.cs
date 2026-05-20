@@ -174,6 +174,10 @@ public partial class DUE
 
     public Nullable<int> CD_USUARIO_RUC_MANUAL { get; set; }
 
+    public Nullable<int> IC_GERADO_EXTRATO_DUE_DESEMBARADA { get; set; }
+
+    public Nullable<System.DateTime> DT_ENVIO_EXTRATO_DIARIA_DESEMBARACO { get; set; }
+
 
 
     public virtual ICollection<DUE_LOG_ENVIO> DUE_LOG_ENVIO { get; set; }

@@ -1300,8 +1300,7 @@ namespace ExportRobo.Model
 
                                     try
                                     {
-                                        ImpersonateUser ui = new ImpersonateUser();
-                                        ui.Impersonate(@"SRV-SIGA", "Administrator", "Tecnoponta2008");
+                                       
 
                                         string nmCaminhoDocumento = ConfigurationSettings.AppSettings["nmCaminhoDocumento"].ToString();
                                         string nmCaminhoCompartilhado = ConfigurationSettings.AppSettings["nmCaminhoCompartilhado"].ToString();
@@ -1395,8 +1394,7 @@ namespace ExportRobo.Model
 
                                     try
                                     {
-                                        ImpersonateUser ui = new ImpersonateUser();
-                                        ui.Impersonate(@"SRV-SIGA", "Administrator", "Tecnoponta2008");
+                                        
 
                                         string nmCaminhoDocumento = ConfigurationSettings.AppSettings["nmCaminhoDocumento"].ToString();
                                         string nmCaminhoCompartilhado = ConfigurationSettings.AppSettings["nmCaminhoCompartilhado"].ToString();

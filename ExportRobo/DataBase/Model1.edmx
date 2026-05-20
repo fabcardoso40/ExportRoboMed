@@ -25,6 +25,37 @@
           <Property Name="SG_ATIVIDADES_RECENTES" Type="varchar" MaxLength="15" />
           <Property Name="NM_SIGLA_ATIVIDADES_RECENTES" Type="varchar" MaxLength="200" />
         </EntityType>
+        <EntityType Name="CERTIFICADO_ORIGEM_AC">
+          <Key>
+            <PropertyRef Name="CD_CERTIFICADO" />
+          </Key>
+          <Property Name="CD_CERTIFICADO" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CD_PROCESSO" Type="int" />
+          <Property Name="DT_CRIACAO" Type="datetime" />
+          <Property Name="DT_TRANSMISSAO" Type="datetime" />
+          <Property Name="DT_CANCELADO" Type="datetime" />
+          <Property Name="CD_USUARIO_CANCELADO" Type="int" />
+          <Property Name="SG_STATUS" Type="int" />
+          <Property Name="NR_PROTOCOLO" Type="varchar" MaxLength="6" />
+          <Property Name="DS_CAMINHO_FATURA" Type="varchar" MaxLength="200" />
+          <Property Name="CD_USUARIO" Type="int" />
+          <Property Name="DT_TRANSMISSAO_ARQUIVO" Type="datetime" />
+          <Property Name="NR_CERTIFICADO" Type="varchar" MaxLength="15" />
+          <Property Name="DT_PAGAMENTO" Type="datetime" />
+          <Property Name="CD_TIPO_FATURA" Type="int" />
+          <Property Name="NR_PROTOCOLO_CERTIFICADO" Type="varchar" MaxLength="10" />
+          <Property Name="RUBRICA" Type="varchar" MaxLength="2" />
+          <Property Name="CD_ACORDO" Type="varchar" MaxLength="15" />
+          <Property Name="OBS_CERTIFICADO" Type="varchar(max)" />
+          <Property Name="DADOS_IMPORTADOR" Type="varchar" MaxLength="10" />
+          <Property Name="NM_IMPORTADOR" Type="varchar" MaxLength="255" />
+          <Property Name="ENDERECO_IMPORTADOR" Type="varchar(max)" />
+          <Property Name="NM_CONSIGNATARIO" Type="varchar(max)" />
+          <Property Name="ENDERECO_CONSIGNATARIO" Type="varchar(max)" />
+          <Property Name="IC_PESO_LIQUIDO" Type="bit" />
+          <Property Name="DESTINO_AC" Type="varchar(max)" />
+          <Property Name="STATUS_CERTIFICADO" Type="varchar(max)" />
+        </EntityType>
         <EntityType Name="CONTAINER">
           <Key>
             <PropertyRef Name="CD_CONTAINER" />
@@ -98,6 +129,277 @@
           <Property Name="TEMPERATURE_RECORDER" Type="varchar" MaxLength="30" />
           <Property Name="IC_AGUARDANDO_CONTAINER" Type="bit" />
         </EntityType>
+        <EntityType Name="dicapa">
+          <Key>
+            <PropertyRef Name="CD_DICAPA" />
+          </Key>
+          <Property Name="CD_DICAPA" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CD_PROCESSO_IMPORTACAO" Type="int" Nullable="false" />
+          <Property Name="idprocesso" Type="int" Nullable="false" />
+          <Property Name="iddicapa" Type="int" Nullable="false" />
+          <Property Name="nridentificacaousuario" Type="varchar" MaxLength="15" />
+          <Property Name="tpaplicacaomercadoria" Type="varchar" MaxLength="1" />
+          <Property Name="tpcoberturacambial" Type="varchar" MaxLength="1" />
+          <Property Name="tpimportacao" Type="varchar" MaxLength="1" />
+          <Property Name="idpessoaadquirente" Type="int" />
+          <Property Name="nrdestaquencm" Type="int" />
+          <Property Name="tpformapagamento" Type="varchar" MaxLength="1" />
+          <Property Name="idfundamentolegalii" Type="int" />
+          <Property Name="idmetodovaloracao" Type="int" />
+          <Property Name="tpmodalidadedespacho" Type="varchar" MaxLength="1" />
+          <Property Name="idmodalidadepagamento" Type="int" />
+          <Property Name="idmotivosemcobertura" Type="int" />
+          <Property Name="idpaisprocedencia" Type="int" />
+          <Property Name="idrecintoalfandegado" Type="int" />
+          <Property Name="tpregimetributacaoiirepasse" Type="varchar" MaxLength="1" />
+          <Property Name="tpregimetributacaoipirepasse" Type="varchar" MaxLength="1" />
+          <Property Name="idsetorarmazem" Type="int" />
+          <Property Name="tpcontratacaooperacaocambial" Type="varchar" MaxLength="1" />
+          <Property Name="tpdocumentocarga" Type="varchar" MaxLength="2" />
+          <Property Name="tpdeclaracao" Type="varchar" MaxLength="2" />
+          <Property Name="tpmanifesto" Type="varchar" MaxLength="1" />
+          <Property Name="idurfentrada" Type="varchar" MaxLength="20" />
+          <Property Name="idurfdespacho" Type="varchar" MaxLength="20" />
+          <Property Name="tputilizacaocarga" Type="varchar" MaxLength="1" />
+          <Property Name="tpvinculacompradorvendedor" Type="varchar" MaxLength="1" />
+          <Property Name="dtregistrodi" Type="datetime" />
+          <Property Name="dttransmissaodi" Type="datetime" />
+          <Property Name="snmoedanacional" Type="varchar" MaxLength="1" />
+          <Property Name="snmoedaunica" Type="varchar" MaxLength="1" />
+          <Property Name="snmultimodal" Type="varchar" MaxLength="1" />
+          <Property Name="snoperacaofundap" Type="varchar" MaxLength="1" />
+          <Property Name="snratearfreteitens" Type="varchar" MaxLength="1" />
+          <Property Name="snratearseguroitens" Type="varchar" MaxLength="1" />
+          <Property Name="snrepassadodadosadicao" Type="varchar" MaxLength="1" />
+          <Property Name="snrepassadodadoscambio" Type="varchar" MaxLength="1" />
+          <Property Name="snmultaiirepasse" Type="varchar" MaxLength="1" />
+          <Property Name="nrbancocomissao" Type="varchar" MaxLength="5" />
+          <Property Name="nrbancopagamento" Type="varchar" MaxLength="5" />
+          <Property Name="nrcompradorme" Type="varchar" MaxLength="14" />
+          <Property Name="nrcontratocambio" Type="varchar" MaxLength="14" />
+          <Property Name="nrprotocoloimportacao" Type="varchar" MaxLength="10" />
+          <Property Name="nrdeclaracaoimportacao" Type="varchar" MaxLength="10" />
+          <Property Name="nridentificacaocomissao" Type="varchar" MaxLength="14" />
+          <Property Name="nrpracacomissao" Type="varchar" MaxLength="4" />
+          <Property Name="nrpracapagtocambio" Type="varchar" MaxLength="5" />
+          <Property Name="nrrof" Type="varchar" MaxLength="8" />
+          <Property Name="vlrof" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vlperccomissao" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vlaliqicmsrepasse" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vlpercreducaoicmsrepasse" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vlqtdeadicoes" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="txcomplementarmanual" Type="varchar" MaxLength="4000" />
+          <Property Name="txcomplementarautomatico" Type="varchar" MaxLength="4000" />
+          <Property Name="mmcomplementarmanual" Type="varchar" MaxLength="4000" />
+          <Property Name="mmcomplementarautomatico" Type="varchar" MaxLength="4000" />
+          <Property Name="vltotaldespesamnac" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vltotaldespesamneg" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vltotaldespesammerc" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vltotaldespesadolar" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="idmoedadespesa" Type="int" />
+          <Property Name="vlpercseguromle" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vltotalii" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vltotalipi" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vltotalantidump" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="dtultalteracao" Type="datetime" />
+          <Property Name="tpbaseseguro" Type="varchar" MaxLength="1" />
+          <Property Name="tpformaseguro" Type="varchar" MaxLength="1" />
+          <Property Name="vltotalicms" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vltotalbaseicms" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vltotalbasereducaoicms" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="nrcontapagtotributos" Type="varchar" MaxLength="19" />
+          <Property Name="nrbancotributos" Type="varchar" MaxLength="3" />
+          <Property Name="nragenciatributos" Type="varchar" MaxLength="7" />
+          <Property Name="tpimpressaoicms" Type="varchar" MaxLength="1" />
+          <Property Name="snimpressaoicms" Type="varchar" MaxLength="1" />
+          <Property Name="dtimpressaoicms" Type="datetime" />
+          <Property Name="vltotalacrescimosmnac" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vltotaldeducoesmnac" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="idinstituicaofinanceira" Type="int" />
+          <Property Name="nrseqretificacao" Type="varchar" MaxLength="2" />
+          <Property Name="tpmotivoretificacao" Type="varchar" MaxLength="1" />
+          <Property Name="dtretificacao" Type="datetime" />
+          <Property Name="tpregimetributacaoicms" Type="varchar" MaxLength="1" />
+          <Property Name="idfundamentolegalicms" Type="int" />
+          <Property Name="vltotalcambio" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="tpfabricexpo" Type="varchar" MaxLength="1" />
+          <Property Name="idpessoaexportadorrepasse" Type="int" />
+          <Property Name="idpessoafabricanterepasse" Type="int" />
+          <Property Name="idpaisaquisicaorepasse" Type="int" />
+          <Property Name="idpaisorigemrepasse" Type="int" />
+          <Property Name="vlqtdeparcelascambiorepasse" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vlqtdeperiodocambiorepasse" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="tpperiodocambiorepasse" Type="varchar" MaxLength="1" />
+          <Property Name="snfreteembutidoitens" Type="varchar" MaxLength="1" />
+          <Property Name="snseguroembutidoitens" Type="varchar" MaxLength="1" />
+          <Property Name="vltotalacrescimosmneg" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vltotaldeducoesmneg" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="nrprocessosiscomex" Type="varchar" MaxLength="15" />
+          <Property Name="tppagtoparcelascambiorepasse" Type="varchar" MaxLength="1" />
+          <Property Name="vlpercreducaoiirepasse" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="sngerarpliquidodopesobruto" Type="varchar" MaxLength="1" />
+          <Property Name="vlpercpesobrutopesoliquido" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="snrateiopesoliquido" Type="varchar" MaxLength="1" />
+          <Property Name="tprateiopesoliquido" Type="varchar" MaxLength="1" />
+          <Property Name="sntrazerpiscofinstxcompl" Type="varchar" MaxLength="1" />
+          <Property Name="tpcontrolecfop" Type="varchar" MaxLength="1" />
+          <Property Name="vltotalpiscofins" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vltotalpis" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vltotacofins" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vltotalbasepiscofins" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vltotaltxsiscomex" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vltotaldescontomneg" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vltotaldescontomnac" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vltotaldescontommerc" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vltotaldescontodolar" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="idmoedadesconto" Type="int" />
+          <Property Name="tpregimetributacaopiscofins" Type="varchar" MaxLength="1" />
+          <Property Name="idfundamentolegalpiscofins" Type="int" />
+          <Property Name="vlaliqreducaopisrepasse" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vlaliqreducaocofinsrepasse" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vlaliqpisrepasse" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vlaliqcofinsrepasse" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vlbasefecp" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vltotalfecp" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vlaliqfecp" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="tpcalculofecp" Type="varchar" MaxLength="1" />
+          <Property Name="idcfoprepasse" Type="int" />
+          <Property Name="snicmsipisuspensorepasse" Type="varchar" MaxLength="1" />
+          <Property Name="snicmssuspensopisrepasse" Type="varchar" MaxLength="1" />
+          <Property Name="qtdepermanenciarepasse" Type="int" />
+          <Property Name="qtdevidautilrepasse" Type="int" />
+          <Property Name="snicmsproporcionalpermanencia" Type="varchar" MaxLength="1" />
+          <Property Name="dtprocessodi" Type="datetime" />
+          <Property Name="nrembarcacao" Type="varchar" MaxLength="100" />
+          <Property Name="tpcondicaomercadoria" Type="varchar" MaxLength="1" />
+          <Property Name="idtextopadrao" Type="int" />
+          <Property Name="vldespesasaduaneiras" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="snpiscofinsvalorintegralicms" Type="varchar" MaxLength="1" />
+          <Property Name="snreimportacao" Type="varchar" MaxLength="1" />
+          <Property Name="tpparcelacambiorepasse" Type="varchar" MaxLength="1" />
+          <Property Name="sncalculado" Type="varchar" MaxLength="1" />
+          <Property Name="idpaisbandeira" Type="int" />
+          <Property Name="dtcalculo" Type="datetime" />
+          <Property Name="snicmsonlineprocessado" Type="varchar" MaxLength="1" />
+          <Property Name="snbaixatotalentreposto" Type="varchar" MaxLength="1" />
+          <Property Name="dtvencimentoda" Type="datetime" />
+          <Property Name="snliberadofinanceiro" Type="varchar" MaxLength="1" />
+          <Property Name="dtliberacaofinanceiro" Type="datetime" />
+          <Property Name="idusuarioliberacaofinanceiro" Type="int" />
+          <Property Name="sntransporteportaporta" Type="varchar" MaxLength="1" />
+          <Property Name="idpessoatransportrodoviario" Type="int" />
+          <Property Name="nridentificacaoagente" Type="varchar" MaxLength="14" />
+          <Property Name="bancocomissaoagente" Type="varchar" MaxLength="5" />
+          <Property Name="agenciacomissaoagente" Type="varchar" MaxLength="4" />
+          <Property Name="idpessoadespachante" Type="int" />
+          <Property Name="vltotalparcelascambiorepasse" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="idcidadelocaldesembaraco" Type="int" />
+          <Property Name="nridsiscomex" Type="varchar" MaxLength="8" />
+          <Property Name="dtenviadointegracao" Type="datetime" />
+          <Property Name="idlocalincoterm" Type="int" />
+          <Property Name="vlaliqicmspiscofins" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="dtatualizacaomantra" Type="datetime" />
+          <Property Name="tpbeneficioicms" Type="varchar" MaxLength="2" />
+          <Property Name="idfundamentoespecificoicms" Type="int" />
+          <Property Name="idtaxajurosbacen" Type="int" />
+          <Property Name="vltaxajuroscambio" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="idpessoaagenteitl" Type="int" />
+          <Property Name="tpformarateiodespesa" Type="varchar" MaxLength="1" />
+          <Property Name="tpformarateiodesconto" Type="varchar" MaxLength="1" />
+          <Property Name="sndiferencabasefecp" Type="varchar" MaxLength="1" />
+          <Property Name="vlpercentualfecp" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="sncalcularfecp" Type="varchar" MaxLength="1" />
+          <Property Name="snenviarftp" Type="varchar" MaxLength="1" />
+          <Property Name="idpontoestoque" Type="int" />
+          <Property Name="idpessoagarantidor" Type="int" />
+          <Property Name="tppagamentogarantia" Type="varchar" MaxLength="1" />
+          <Property Name="nrcontratoconcessao" Type="varchar" MaxLength="20" />
+          <Property Name="tpprocedencia" Type="varchar" MaxLength="1" />
+          <Property Name="iduffavorecidodmi" Type="int" />
+          <Property Name="tplocaldesembaracodmi" Type="varchar" MaxLength="1" />
+          <Property Name="tpunidademedidapesodmi" Type="varchar" MaxLength="3" />
+          <Property Name="tpsuspensaodmi" Type="varchar" MaxLength="1" />
+          <Property Name="tpprazorecolhimentodmi" Type="varchar" MaxLength="1" />
+          <Property Name="tpsituacaotributariadmi" Type="varchar" MaxLength="2" />
+          <Property Name="tpespeciesituacaotribdmi" Type="varchar" MaxLength="2" />
+          <Property Name="vlpercagregacaodmi" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="especificaomercadoriadmi" Type="varchar" MaxLength="4000" />
+          <Property Name="especificaolegislacaodmi" Type="varchar" MaxLength="4000" />
+          <Property Name="numerosupensaodmi" Type="varchar" MaxLength="20" />
+          <Property Name="vlricmssubtstsupensoreaisdmi" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vlricmssupensoreaisdmi" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="dttransmissaoweb" Type="datetime" />
+          <Property Name="vlafrmmicms" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vltotalicmssubstrib" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vltotalbaseicmssubstrib" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vltotalpisvladuaneiro" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vltotalcofinsvladuaneiro" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="snpiscofinsvaloraduaneiro" Type="varchar" MaxLength="1" />
+          <Property Name="idusuariotransmissaodi" Type="int" />
+          <Property Name="qtdealertas" Type="int" />
+          <Property Name="qtdeerros" Type="int" />
+          <Property Name="txalertas" Type="varchar" MaxLength="2000" />
+          <Property Name="txerros" Type="varchar" MaxLength="2000" />
+          <Property Name="snanalisado" Type="varchar" MaxLength="1" />
+          <Property Name="idcontapgtoimpostos" Type="int" />
+          <Property Name="snafrmmbaseicms" Type="varchar" MaxLength="1" />
+          <Property Name="idusuarioultaltdi" Type="int" />
+          <Property Name="vltotaicmsantecipacao" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="tprestricao1" Type="varchar" MaxLength="1" />
+          <Property Name="tprestricao2" Type="varchar" MaxLength="1" />
+          <Property Name="vlataaereaicms" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="snaatareabaseicms" Type="varchar" MaxLength="1" />
+          <Property Name="statussiscoweb" Type="varchar" MaxLength="100" />
+          <Property Name="dtstatussiscoweb" Type="datetime" />
+          <Property Name="pathfileretornosiscoweb" Type="varchar" MaxLength="300" />
+          <Property Name="vldevidomultali" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vlrecolhermultali" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="dtrecuperacaoextratoci" Type="datetime" />
+          <Property Name="vlrcifbaseicmsmneg" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vlrcifbaseicmsmnac" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vldevidocide" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="vlrecolhercide" Type="numeric" Precision="18" Scale="6" />
+          <Property Name="snbloqueada" Type="varchar" MaxLength="1" />
+          <Property Name="nmTipoDeclaracao" Type="varchar" MaxLength="220" />
+          <Property Name="dsFabricanteExportador" Type="varchar" MaxLength="100" />
+          <Property Name="dsModalidadeDespacho" Type="varchar" MaxLength="100" />
+          <Property Name="dsTipoimportacao" Type="varchar" MaxLength="100" />
+          <Property Name="nmDocumentoCarga" Type="varchar" MaxLength="100" />
+          <Property Name="nmModalidadepagamento" Type="varchar" MaxLength="100" />
+          <Property Name="nmRecintoAlfandegado" Type="varchar" MaxLength="180" />
+          <Property Name="nmUf" Type="varchar" MaxLength="80" />
+          <Property Name="nmExportadorRepasse" Type="varchar" MaxLength="180" />
+          <Property Name="DS_ETAPA" Type="varchar" MaxLength="100" />
+          <Property Name="DS_PARAMETRIZACAO" Type="varchar" MaxLength="15" />
+          <Property Name="IC_EXTRATO_CI" Type="bit" />
+          <Property Name="IC_EXTRATO_DI" Type="bit" />
+          <Property Name="DT_ULTIMA_CONSULTA" Type="datetime" />
+          <Property Name="NM_PAIS_PROCEDENCIA" Type="varchar" MaxLength="500" />
+          <Property Name="NM_URF_ENTRADA" Type="varchar" MaxLength="500" />
+          <Property Name="NM_RECINTO_ADUANEIRO" Type="varchar" MaxLength="500" />
+          <Property Name="NM_ARMAZEM" Type="varchar" MaxLength="500" />
+          <Property Name="CD_MODALIDADE_DESPACHO" Type="int" />
+          <Property Name="CD_RECINTO_ALFANDEGADO" Type="varchar" MaxLength="7" />
+          <Property Name="idmoedaseguro" Type="int" />
+          <Property Name="vlseguroneg" Type="decimal" Precision="18" Scale="6" />
+          <Property Name="vlseguronac" Type="decimal" Precision="18" Scale="6" />
+          <Property Name="VL_TAXA_SEGURO" Type="decimal" Precision="18" Scale="6" />
+          <Property Name="VL_TAXA_DESPESAS" Type="decimal" Precision="18" Scale="6" />
+          <Property Name="VL_TAXA_DESCONTO" Type="decimal" Precision="18" Scale="6" />
+          <Property Name="CD_FABRICANTE_EXPORTADOR" Type="int" />
+          <Property Name="idurfentradaDescarga" Type="varchar" MaxLength="20" />
+          <Property Name="NR_CE_MERCANTE" Type="varchar" MaxLength="30" />
+          <Property Name="NR_REGISTRO_DUIMP" Type="varchar" MaxLength="20" />
+          <Property Name="DT_REGISTRO_DUIMP" Type="datetime" />
+          <Property Name="DS_VERSAO_DUIMP" Type="varchar" MaxLength="10" />
+          <Property Name="IC_STATUS_DUIMP" Type="int" />
+          <Property Name="DS_STATUS_DUIMP" Type="varchar" MaxLength="200" />
+          <Property Name="IC_TIPO_IDENTIFICA_CARGA" Type="varchar" MaxLength="4" />
+          <Property Name="DT_SALVAR_DUIMP" Type="datetime" />
+          <Property Name="IC_SITUACAO_ESPECIAL_DESPACHO" Type="bit" />
+          <Property Name="CD_MOTIVO_SITUACAO_ESPECIAL_DESPACHO" Type="int" />
+          <Property Name="DT_DESEMBARACO" Type="datetime" />
+        </EntityType>
         <EntityType Name="DUE">
           <Key>
             <PropertyRef Name="CD_DUE" />
@@ -170,6 +472,8 @@
           <Property Name="NR_RUC_ANTERIOR" Type="varchar" MaxLength="35" />
           <Property Name="DT_RUC_MANUAL" Type="datetime" />
           <Property Name="CD_USUARIO_RUC_MANUAL" Type="int" />
+          <Property Name="IC_GERADO_EXTRATO_DUE_DESEMBARADA" Type="int" />
+          <Property Name="DT_ENVIO_EXTRATO_DIARIA_DESEMBARACO" Type="datetime" />
         </EntityType>
         <EntityType Name="DUE_LOG_ENVIO">
           <Key>
@@ -249,7 +553,7 @@
           <Property Name="STR_CODIGONALADI" Type="varchar" MaxLength="20" />
           <Property Name="DS_MERCADORIA" Type="varchar" MaxLength="1000" />
           <Property Name="DS_DESCRICAO_COMPLEMENTAR" Type="varchar" MaxLength="1000" />
-          <Property Name="STR_CODIGONCM_DESTAQUE" Type="varchar" MaxLength="3" />
+          <Property Name="STR_CODIGONCM_DESTAQUE" Type="varchar" MaxLength="5" />
           <Property Name="CD_PAIS_DESTINO" Type="varchar" MaxLength="5" />
           <Property Name="CD_TRATAMENTO_PRIORITARIO" Type="varchar" MaxLength="10" />
           <Property Name="STR_CODIGOUNIDADEESTATISTICA" Type="varchar" MaxLength="10" />
@@ -385,6 +689,51 @@
           </Key>
           <Property Name="CD_TRATAMENTO_PRIORITARIO" Type="varchar" MaxLength="10" Nullable="false" />
           <Property Name="DS_TRATAMENTO_PRIORITARIO" Type="varchar" MaxLength="80" />
+        </EntityType>
+        <EntityType Name="DUIMP_DIAGNOSTICO">
+          <Key>
+            <PropertyRef Name="CD_DIAGNOSTICO" />
+          </Key>
+          <Property Name="CD_DIAGNOSTICO" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CD_PROCESSO" Type="int" />
+          <Property Name="CD_DICAPA" Type="int" />
+          <Property Name="DS_MESSAGE" Type="varchar(max)" />
+          <Property Name="DS_VERSAO" Type="varchar" MaxLength="10" />
+          <Property Name="DS_SITUACAO" Type="varchar(max)" />
+          <Property Name="CD_USUARIO" Type="int" />
+          <Property Name="DT_CADASTRO" Type="datetime" />
+        </EntityType>
+        <EntityType Name="DUIMP_DIAGNOSTICO_ITEM">
+          <Key>
+            <PropertyRef Name="CD_DIAGNOSTICO_ITEM" />
+          </Key>
+          <Property Name="CD_DIAGNOSTICO_ITEM" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CD_DIAGNOSTICO" Type="int" />
+          <Property Name="NM_SITUACAO" Type="varchar(max)" />
+          <Property Name="NM_TIPO_ITEM" Type="varchar(max)" />
+          <Property Name="NM_ITEM" Type="varchar(max)" />
+          <Property Name="CODIGO_ITEM" Type="varchar" MaxLength="200" />
+          <Property Name="IC_ORIGEM_ERRO_ALERTA" Type="varchar" MaxLength="50" />
+          <Property Name="DT_GERACAO" Type="datetime" />
+          <Property Name="DT_CADASTRO" Type="datetime" />
+        </EntityType>
+        <EntityType Name="DUIMP_DIAGNOSTICO_SITUACAO_HISTORICO">
+          <Key>
+            <PropertyRef Name="CD_SITUACAO_HISTORICO" />
+          </Key>
+          <Property Name="CD_SITUACAO_HISTORICO" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CD_DICAPA" Type="int" />
+          <Property Name="CD_SITUACAO" Type="varchar" MaxLength="40" />
+          <Property Name="DT_SITUACAO" Type="datetime" />
+          <Property Name="DT_CONSULTA" Type="datetime" />
+          <Property Name="DS_SITUACAO" Type="varchar" MaxLength="200" />
+          <Property Name="DT_SITUACAO2" Type="datetime2" Precision="7" />
+          <Property Name="DS_RECEBIDO" Type="varchar(max)" />
+          <Property Name="DT_ATUALIZADO" Type="datetime" />
+          <Property Name="SG_MODO" Type="varchar" MaxLength="1" />
+          <Property Name="DS_JUSTIFICATIVA" Type="varchar(max)" />
+          <Property Name="NR_DUIMP" Type="varchar" MaxLength="20" />
+          <Property Name="CD_DIAGNOSTICO" Type="int" />
         </EntityType>
         <EntityType Name="EMPRESA">
           <Key>
@@ -606,6 +955,16 @@
           <Property Name="DT_BL_REAL" Type="datetime" />
           <Property Name="DT_ENVIADO" Type="datetime" />
         </EntityType>
+        <EntityType Name="LOG_NOTICACAO_DIAGNOSTICO_DUIMP">
+          <Key>
+            <PropertyRef Name="ID_LOG" />
+          </Key>
+          <Property Name="ID_LOG" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DT_LOG" Type="datetime" />
+          <Property Name="DS_MENSAGEM" Type="varchar(max)" />
+          <Property Name="DT_ATUALIZADO" Type="datetime2" Precision="7" />
+          <Property Name="NR_DUIMP" Type="varchar" MaxLength="20" />
+        </EntityType>
         <EntityType Name="LOG_NOTICACAO_DUE">
           <Key>
             <PropertyRef Name="ID_LOG" />
@@ -734,7 +1093,7 @@
           <Property Name="CD_PARAMETRO" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="NM_PARAMETRO" Type="varchar" MaxLength="50" />
           <Property Name="NM_DISPLAY" Type="varchar" MaxLength="50" />
-          <Property Name="VR_PARAMETRO" Type="varchar" MaxLength="1000" />
+          <Property Name="VR_PARAMETRO" Type="varchar(max)" />
           <Property Name="IC_VISUALIZAR" Type="bit" />
           <Property Name="SG_MODULO" Type="varchar" MaxLength="3" />
           <Property Name="CD_ENTIDADE" Type="int" />
@@ -828,6 +1187,8 @@
           <Property Name="IC_CSI_CONSULTADO" Type="bit" />
           <Property Name="IC_LACRES_CONFERIDOS" Type="bit" />
           <Property Name="DT_CSI" Type="datetime" />
+          <Property Name="DT_RETIRADA_VAZIO" Type="datetime" />
+          <Property Name="QT_DIAS_FREETIME" Type="int" />
         </EntityType>
         <EntityType Name="PROCESSORESERVACONTAINER_LPCO">
           <Key>
@@ -1081,6 +1442,11 @@
           <Property Name="IC_REVENDA" Type="bit" />
           <Property Name="DS_BUYER" Type="varchar(max)" />
           <Property Name="DT_SUSPENSO" Type="datetime" />
+          <Property Name="NR_PROCESSO_DEX" Type="varchar" MaxLength="200" />
+          <Property Name="DS_OBS_CAMBIO" Type="varchar(max)" />
+          <Property Name="CD_TIPO_BL" Type="int" />
+          <Property Name="DS_OBSERVACAO_DRAFT" Type="varchar(max)" />
+          <Property Name="DT_FINALIZADO" Type="datetime" />
         </EntityType>
         <EntityType Name="RECIALFA">
           <Key>
@@ -1163,6 +1529,121 @@
           <Property Name="DT_REMOVIDO" Type="datetime" />
           <Property Name="CD_USUARIO_REMOVIDO" Type="int" />
           <Property Name="QTD_CAIXA_XML" Type="int" />
+          <Property Name="DT_ENVIO" Type="datetime" />
+        </EntityType>
+        <EntityType Name="TRATAMENTOSTRIBUTARIOS_APLICABLOCO">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PAISESBLOCOSID" Type="int" />
+          <Property Name="CODIGO" Type="int" />
+          <Property Name="NOME" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="TRATAMENTOSTRIBUTARIOS_APLICANCM">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NCMID" Type="int" />
+          <Property Name="CODIGO" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="TRATAMENTOSTRIBUTARIOS_APLICAPAIS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PAISESBLOCOSID" Type="int" />
+          <Property Name="CODIGO" Type="nvarchar" MaxLength="50" />
+          <Property Name="NOME" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="TRATAMENTOSTRIBUTARIOS_ATRIBUTO">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="MERCADORIAID" Type="int" />
+          <Property Name="CODIGO" Type="nvarchar" MaxLength="50" />
+          <Property Name="DESCRICAOCODIGO" Type="nvarchar" MaxLength="500" />
+          <Property Name="TIPOCODIGO" Type="nvarchar" MaxLength="50" />
+          <Property Name="VALOR" Type="nvarchar" MaxLength="50" />
+          <Property Name="DESCRICAOVALOR" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="TRATAMENTOSTRIBUTARIOS_EXCETUABLOCO">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PAISESBLOCOSID" Type="int" />
+          <Property Name="CODIGO" Type="nvarchar" MaxLength="50" />
+          <Property Name="NOME" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="TRATAMENTOSTRIBUTARIOS_EXCETUANCM">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NCMID" Type="int" />
+          <Property Name="CODIGO" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="TRATAMENTOSTRIBUTARIOS_EXCETUAPAIS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PAISESBLOCOSID" Type="int" />
+          <Property Name="CODIGO" Type="int" />
+          <Property Name="NOME" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="TRATAMENTOSTRIBUTARIOS_MERCADORIA">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="TRATAMENTOTRIBUTARIOID" Type="int" />
+          <Property Name="VIGENCIAINICIO" Type="datetime" />
+          <Property Name="VIGENCIAFIM" Type="datetime" />
+        </EntityType>
+        <EntityType Name="TRATAMENTOSTRIBUTARIOS_NCM">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TRATAMENTOSTRIBUTARIOSIMPORTACAOID" Type="int" />
+          <Property Name="APLICAINDICADORTODOSNCMS" Type="bit" />
+          <Property Name="EXCETUANCMCODIGO" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="TRATAMENTOSTRIBUTARIOS_PAISESBLOCOS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TRATAMENTOSTRIBUTARIOSIMPORTACAOID" Type="int" />
+          <Property Name="APLICAINDICADORTODOSPAISES" Type="bit" />
+        </EntityType>
+        <EntityType Name="TRATAMENTOSTRIBUTARIOS_TRATAMENTOTRIBUTARIO">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="TRATAMENTOSTRIBUTARIOSIMPORTACAOID" Type="int" />
+          <Property Name="TRIBUTOCODIGO" Type="int" />
+          <Property Name="TRIBUTONOME" Type="nvarchar" MaxLength="500" />
+          <Property Name="REGIMECODIGO" Type="int" />
+          <Property Name="REGIMENOME" Type="nvarchar" MaxLength="500" />
+          <Property Name="FUNDAMENTOLEGALCODIGO" Type="int" />
+          <Property Name="FUNDAMENTOLEGALNOME" Type="nvarchar" MaxLength="500" />
+          <Property Name="FUNDAMENTOLEGALTIPO" Type="nvarchar" MaxLength="100" />
+          <Property Name="FUNDAMENTOLEGALOBRIGATORIEDADE" Type="bit" />
+          <Property Name="VIGENCIAINICIO" Type="nvarchar" MaxLength="50" />
+          <Property Name="VIGENCIAFIM" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="TRATAMENTOSTRIBUTARIOSIMPORTACAO">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DATAGERACAO" Type="date" />
         </EntityType>
         <EntityType Name="UNIDRF">
           <Key>
@@ -1244,6 +1725,7 @@
           <Property Name="IC_ALTERA_SENHA" Type="bit" />
           <Property Name="CD_SETOR" Type="int" />
           <Property Name="IC_PERMITE_FRETE_MARITIMO" Type="bit" />
+          <Property Name="CD_STATUS_DOCUMENTACAO_ARRAY" Type="varchar" MaxLength="100" />
         </EntityType>
         <EntityType Name="VIAGEM">
           <Key>
@@ -1260,6 +1742,8 @@
           <Property Name="CD_PORTO_ORIGEM" Type="int" />
           <Property Name="DT_ETA_DEST" Type="datetime" />
           <Property Name="DT_ETD" Type="datetime" />
+          <Property Name="IC_VIAGEM_OMITIR" Type="bit" />
+          <Property Name="CD_NUMERO_VIAGEM_TERMINAL" Type="varchar" MaxLength="30" />
         </EntityType>
         <EntityType Name="VIAGEMARMADOR">
           <Key>
@@ -1338,6 +1822,18 @@ warning 6002: The table/view 'MDLCOMEX.dbo.VW_LISTA_CONTAINER_LPCO_ROBO_EXP' doe
             </Principal>
             <Dependent Role="ATIVIDADES_RECENTES">
               <PropertyRef Name="CD_USUARIO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CERTIFICADO_ORIGEM_AC_PROCESSO">
+          <End Role="PROCESSOS" Type="Self.PROCESSOS" Multiplicity="0..1" />
+          <End Role="CERTIFICADO_ORIGEM_AC" Type="Self.CERTIFICADO_ORIGEM_AC" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PROCESSOS">
+              <PropertyRef Name="CD_PROCESSO" />
+            </Principal>
+            <Dependent Role="CERTIFICADO_ORIGEM_AC">
+              <PropertyRef Name="CD_PROCESSO" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -1963,7 +2459,9 @@ warning 6002: The table/view 'MDLCOMEX.dbo.VW_LISTA_CONTAINER_LPCO_ROBO_EXP' doe
         <EntityContainer Name="StoreContainer">
           <EntitySet Name="ATIVIDADES_RECENTES" EntityType="Self.ATIVIDADES_RECENTES" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ATIVIDADES_RECENTES_SIGLA" EntityType="Self.ATIVIDADES_RECENTES_SIGLA" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CERTIFICADO_ORIGEM_AC" EntityType="Self.CERTIFICADO_ORIGEM_AC" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CONTAINER" EntityType="Self.CONTAINER" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="dicapa" EntityType="Self.dicapa" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DUE" EntityType="Self.DUE" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DUE_LOG_ENVIO" EntityType="Self.DUE_LOG_ENVIO" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DUE_NF" EntityType="Self.DUE_NF" Schema="dbo" store:Type="Tables" />
@@ -1974,6 +2472,9 @@ warning 6002: The table/view 'MDLCOMEX.dbo.VW_LISTA_CONTAINER_LPCO_ROBO_EXP' doe
           <EntitySet Name="DUE_SITUACAO" EntityType="Self.DUE_SITUACAO" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DUE_SITUACAO_HISTORICO" EntityType="Self.DUE_SITUACAO_HISTORICO" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DUE_TRATAMENTO_PRIORITARIO" EntityType="Self.DUE_TRATAMENTO_PRIORITARIO" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DUIMP_DIAGNOSTICO" EntityType="Self.DUIMP_DIAGNOSTICO" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DUIMP_DIAGNOSTICO_ITEM" EntityType="Self.DUIMP_DIAGNOSTICO_ITEM" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DUIMP_DIAGNOSTICO_SITUACAO_HISTORICO" EntityType="Self.DUIMP_DIAGNOSTICO_SITUACAO_HISTORICO" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="EMPRESA" EntityType="Self.EMPRESA" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ENTIDADE" EntityType="Self.ENTIDADE" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="EVENTO" EntityType="Self.EVENTO" Schema="dbo" store:Type="Tables" />
@@ -1983,6 +2484,7 @@ warning 6002: The table/view 'MDLCOMEX.dbo.VW_LISTA_CONTAINER_LPCO_ROBO_EXP' doe
           <EntitySet Name="LOCAIS" EntityType="Self.LOCAIS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="LOG_EMAILS_ENVIADOS" EntityType="Self.LOG_EMAILS_ENVIADOS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="LOG_ENVIO_MINERVA" EntityType="Self.LOG_ENVIO_MINERVA" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LOG_NOTICACAO_DIAGNOSTICO_DUIMP" EntityType="Self.LOG_NOTICACAO_DIAGNOSTICO_DUIMP" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="LOG_NOTICACAO_DUE" EntityType="Self.LOG_NOTICACAO_DUE" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="LOG_NOTICACAO_LPCO" EntityType="Self.LOG_NOTICACAO_LPCO" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="LPCO_SITUACAO" EntityType="Self.LPCO_SITUACAO" Schema="dbo" store:Type="Tables" />
@@ -2003,6 +2505,18 @@ warning 6002: The table/view 'MDLCOMEX.dbo.VW_LISTA_CONTAINER_LPCO_ROBO_EXP' doe
           <EntitySet Name="RESERVAS" EntityType="Self.RESERVAS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="STATUS_PROCESSO" EntityType="Self.STATUS_PROCESSO" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TBL_DOCUMENTO" EntityType="Self.TBL_DOCUMENTO" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TRATAMENTOSTRIBUTARIOS_APLICABLOCO" EntityType="Self.TRATAMENTOSTRIBUTARIOS_APLICABLOCO" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TRATAMENTOSTRIBUTARIOS_APLICANCM" EntityType="Self.TRATAMENTOSTRIBUTARIOS_APLICANCM" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TRATAMENTOSTRIBUTARIOS_APLICAPAIS" EntityType="Self.TRATAMENTOSTRIBUTARIOS_APLICAPAIS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TRATAMENTOSTRIBUTARIOS_ATRIBUTO" EntityType="Self.TRATAMENTOSTRIBUTARIOS_ATRIBUTO" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TRATAMENTOSTRIBUTARIOS_EXCETUABLOCO" EntityType="Self.TRATAMENTOSTRIBUTARIOS_EXCETUABLOCO" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TRATAMENTOSTRIBUTARIOS_EXCETUANCM" EntityType="Self.TRATAMENTOSTRIBUTARIOS_EXCETUANCM" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TRATAMENTOSTRIBUTARIOS_EXCETUAPAIS" EntityType="Self.TRATAMENTOSTRIBUTARIOS_EXCETUAPAIS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TRATAMENTOSTRIBUTARIOS_MERCADORIA" EntityType="Self.TRATAMENTOSTRIBUTARIOS_MERCADORIA" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TRATAMENTOSTRIBUTARIOS_NCM" EntityType="Self.TRATAMENTOSTRIBUTARIOS_NCM" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TRATAMENTOSTRIBUTARIOS_PAISESBLOCOS" EntityType="Self.TRATAMENTOSTRIBUTARIOS_PAISESBLOCOS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TRATAMENTOSTRIBUTARIOS_TRATAMENTOTRIBUTARIO" EntityType="Self.TRATAMENTOSTRIBUTARIOS_TRATAMENTOTRIBUTARIO" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TRATAMENTOSTRIBUTARIOSIMPORTACAO" EntityType="Self.TRATAMENTOSTRIBUTARIOSIMPORTACAO" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UNIDRF" EntityType="Self.UNIDRF" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UNIDVIGIAGRO" EntityType="Self.UNIDVIGIAGRO" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="USUARIO_CA" EntityType="Self.USUARIO_CA" Schema="dbo" store:Type="Tables" />
@@ -2034,6 +2548,10 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <AssociationSet Name="FK_ATIVIDADES_RECENTES_USUARIO" Association="Self.FK_ATIVIDADES_RECENTES_USUARIO">
             <End Role="USUARIO_CA" EntitySet="USUARIO_CA" />
             <End Role="ATIVIDADES_RECENTES" EntitySet="ATIVIDADES_RECENTES" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CERTIFICADO_ORIGEM_AC_PROCESSO" Association="Self.FK_CERTIFICADO_ORIGEM_AC_PROCESSO">
+            <End Role="PROCESSOS" EntitySet="PROCESSOS" />
+            <End Role="CERTIFICADO_ORIGEM_AC" EntitySet="CERTIFICADO_ORIGEM_AC" />
           </AssociationSet>
           <AssociationSet Name="FK_DUE_EXPORTADOR" Association="Self.FK_DUE_EXPORTADOR">
             <End Role="ENTIDADE" EntitySet="ENTIDADE" />
@@ -2498,6 +3016,28 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
             <End Role="USUARIO_CA" EntitySet="USUARIO_CA" />
             <End Role="ATIVIDADES_RECENTES" EntitySet="ATIVIDADES_RECENTES" />
           </AssociationSet>
+          <EntitySet Name="CERTIFICADO_ORIGEM_AC" EntityType="Model1.CERTIFICADO_ORIGEM_AC" />
+          <AssociationSet Name="FK_CERTIFICADO_ORIGEM_AC_PROCESSO" Association="Model1.FK_CERTIFICADO_ORIGEM_AC_PROCESSO">
+            <End Role="PROCESSOS" EntitySet="PROCESSOS" />
+            <End Role="CERTIFICADO_ORIGEM_AC" EntitySet="CERTIFICADO_ORIGEM_AC" />
+          </AssociationSet>
+          <EntitySet Name="TRATAMENTOSTRIBUTARIOS_APLICANCM" EntityType="Model1.TRATAMENTOSTRIBUTARIOS_APLICANCM" />
+          <EntitySet Name="TRATAMENTOSTRIBUTARIOS_APLICAPAIS" EntityType="Model1.TRATAMENTOSTRIBUTARIOS_APLICAPAIS" />
+          <EntitySet Name="TRATAMENTOSTRIBUTARIOS_EXCETUANCM" EntityType="Model1.TRATAMENTOSTRIBUTARIOS_EXCETUANCM" />
+          <EntitySet Name="TRATAMENTOSTRIBUTARIOS_EXCETUAPAIS" EntityType="Model1.TRATAMENTOSTRIBUTARIOS_EXCETUAPAIS" />
+          <EntitySet Name="TRATAMENTOSTRIBUTARIOS_NCM" EntityType="Model1.TRATAMENTOSTRIBUTARIOS_NCM" />
+          <EntitySet Name="TRATAMENTOSTRIBUTARIOS_PAISESBLOCOS" EntityType="Model1.TRATAMENTOSTRIBUTARIOS_PAISESBLOCOS" />
+          <EntitySet Name="TRATAMENTOSTRIBUTARIOSIMPORTACAO" EntityType="Model1.TRATAMENTOSTRIBUTARIOSIMPORTACAO" />
+          <EntitySet Name="TRATAMENTOSTRIBUTARIOS_APLICABLOCO" EntityType="Model1.TRATAMENTOSTRIBUTARIOS_APLICABLOCO" />
+          <EntitySet Name="TRATAMENTOSTRIBUTARIOS_ATRIBUTO" EntityType="Model1.TRATAMENTOSTRIBUTARIOS_ATRIBUTO" />
+          <EntitySet Name="TRATAMENTOSTRIBUTARIOS_EXCETUABLOCO" EntityType="Model1.TRATAMENTOSTRIBUTARIOS_EXCETUABLOCO" />
+          <EntitySet Name="TRATAMENTOSTRIBUTARIOS_MERCADORIA" EntityType="Model1.TRATAMENTOSTRIBUTARIOS_MERCADORIA" />
+          <EntitySet Name="TRATAMENTOSTRIBUTARIOS_TRATAMENTOTRIBUTARIO" EntityType="Model1.TRATAMENTOSTRIBUTARIOS_TRATAMENTOTRIBUTARIO" />
+          <EntitySet Name="dicapa" EntityType="Model1.dicapa" />
+          <EntitySet Name="DUIMP_DIAGNOSTICO" EntityType="Model1.DUIMP_DIAGNOSTICO" />
+          <EntitySet Name="DUIMP_DIAGNOSTICO_ITEM" EntityType="Model1.DUIMP_DIAGNOSTICO_ITEM" />
+          <EntitySet Name="DUIMP_DIAGNOSTICO_SITUACAO_HISTORICO" EntityType="Model1.DUIMP_DIAGNOSTICO_SITUACAO_HISTORICO" />
+          <EntitySet Name="LOG_NOTICACAO_DIAGNOSTICO_DUIMP" EntityType="Model1.LOG_NOTICACAO_DIAGNOSTICO_DUIMP" />
         </EntityContainer>
         <EntityType Name="DUE">
           <Key>
@@ -2584,6 +3124,8 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <Property Name="NR_RUC_ANTERIOR" Type="String" MaxLength="35" FixedLength="false" Unicode="false" />
           <Property Name="DT_RUC_MANUAL" Type="DateTime" Precision="3" />
           <Property Name="CD_USUARIO_RUC_MANUAL" Type="Int32" />
+          <Property Name="IC_GERADO_EXTRATO_DUE_DESEMBARADA" Type="Int32" />
+          <Property Name="DT_ENVIO_EXTRATO_DIARIA_DESEMBARACO" Type="DateTime" Precision="3" />
         </EntityType>
         <EntityType Name="DUE_LOG_ENVIO">
           <Key>
@@ -2975,6 +3517,12 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <Property Name="IC_REVENDA" Type="Boolean" />
           <Property Name="DS_BUYER" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="DT_SUSPENSO" Type="DateTime" Precision="3" />
+          <Property Name="NR_PROCESSO_DEX" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="DS_OBS_CAMBIO" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="CD_TIPO_BL" Type="Int32" />
+          <Property Name="DS_OBSERVACAO_DRAFT" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="DT_FINALIZADO" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="CERTIFICADO_ORIGEM_AC" Relationship="Model1.FK_CERTIFICADO_ORIGEM_AC_PROCESSO" FromRole="PROCESSOS" ToRole="CERTIFICADO_ORIGEM_AC" />
         </EntityType>
         <Association Name="FK_DUE_LOG_ENVIO_DUE">
           <End Type="Model1.DUE" Role="DUE" Multiplicity="0..1" />
@@ -3212,6 +3760,8 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <Property Name="IC_CSI_CONSULTADO" Type="Boolean" />
           <Property Name="IC_LACRES_CONFERIDOS" Type="Boolean" />
           <Property Name="DT_CSI" Type="DateTime" Precision="3" />
+          <Property Name="DT_RETIRADA_VAZIO" Type="DateTime" Precision="3" />
+          <Property Name="QT_DIAS_FREETIME" Type="Int32" />
         </EntityType>
         <EntityType Name="USUARIO_CA">
           <Key>
@@ -3279,6 +3829,7 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <Property Name="CD_SETOR" Type="Int32" />
           <Property Name="IC_PERMITE_FRETE_MARITIMO" Type="Boolean" />
           <NavigationProperty Name="ATIVIDADES_RECENTES" Relationship="Model1.FK_ATIVIDADES_RECENTES_USUARIO" FromRole="USUARIO_CA" ToRole="ATIVIDADES_RECENTES" />
+          <Property Name="CD_STATUS_DOCUMENTACAO_ARRAY" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
         </EntityType>
         <Association Name="FK_DUE_EXPORTADOR">
           <End Type="Model1.ENTIDADE" Role="ENTIDADE" Multiplicity="0..1" />
@@ -3737,7 +4288,7 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <Property Type="Int32" Name="CD_PARAMETRO" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Type="String" Name="NM_PARAMETRO" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Type="String" Name="NM_DISPLAY" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Type="String" Name="VR_PARAMETRO" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="VR_PARAMETRO" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Type="Boolean" Name="IC_VISUALIZAR" />
           <Property Type="String" Name="SG_MODULO" MaxLength="3" FixedLength="false" Unicode="false" />
           <Property Type="Int32" Name="CD_ENTIDADE" />
@@ -4138,6 +4689,8 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <Property Type="Int32" Name="CD_PORTO_ORIGEM" />
           <Property Type="DateTime" Name="DT_ETA_DEST" Precision="3" />
           <Property Type="DateTime" Name="DT_ETD" Precision="3" />
+          <Property Name="IC_VIAGEM_OMITIR" Type="Boolean" />
+          <Property Name="CD_NUMERO_VIAGEM_TERMINAL" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="LOG_NOTICACAO_DUE">
           <Key>
@@ -4316,7 +4869,7 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <Property Name="STR_CODIGONALADI" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
           <Property Name="DS_MERCADORIA" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
           <Property Name="DS_DESCRICAO_COMPLEMENTAR" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
-          <Property Name="STR_CODIGONCM_DESTAQUE" Type="String" MaxLength="3" FixedLength="false" Unicode="false" />
+          <Property Name="STR_CODIGONCM_DESTAQUE" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
           <Property Name="CD_PAIS_DESTINO" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
           <Property Name="CD_TRATAMENTO_PRIORITARIO" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
           <Property Name="STR_CODIGOUNIDADEESTATISTICA" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
@@ -4452,6 +5005,7 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <Property Name="CD_USUARIO_REMOVIDO" Type="Int32" />
           <NavigationProperty Name="PROCESSOS" Relationship="Model1.FK_TBL_DOCUMENTO_PROCESSOS1" FromRole="TBL_DOCUMENTO" ToRole="PROCESSOS" />
           <Property Name="QTD_CAIXA_XML" Type="Int32" />
+          <Property Name="DT_ENVIO" Type="DateTime" Precision="3" />
         </EntityType>
         <Association Name="FK_TBL_DOCUMENTO_PROCESSOS1">
           <End Type="Model1.PROCESSOS" Role="PROCESSOS" Multiplicity="1" />
@@ -4540,6 +5094,490 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="CERTIFICADO_ORIGEM_AC">
+          <Key>
+            <PropertyRef Name="CD_CERTIFICADO" />
+          </Key>
+          <Property Name="CD_CERTIFICADO" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CD_PROCESSO" Type="Int32" />
+          <Property Name="DT_CRIACAO" Type="DateTime" Precision="3" />
+          <Property Name="DT_TRANSMISSAO" Type="DateTime" Precision="3" />
+          <Property Name="DT_CANCELADO" Type="DateTime" Precision="3" />
+          <Property Name="CD_USUARIO_CANCELADO" Type="Int32" />
+          <Property Name="SG_STATUS" Type="Int32" />
+          <Property Name="NR_PROTOCOLO" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="DS_CAMINHO_FATURA" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="CD_USUARIO" Type="Int32" />
+          <Property Name="DT_TRANSMISSAO_ARQUIVO" Type="DateTime" Precision="3" />
+          <Property Name="NR_CERTIFICADO" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="DT_PAGAMENTO" Type="DateTime" Precision="3" />
+          <Property Name="CD_TIPO_FATURA" Type="Int32" />
+          <Property Name="NR_PROTOCOLO_CERTIFICADO" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="RUBRICA" Type="String" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Name="CD_ACORDO" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="OBS_CERTIFICADO" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="DADOS_IMPORTADOR" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="NM_IMPORTADOR" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="ENDERECO_IMPORTADOR" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="NM_CONSIGNATARIO" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="ENDERECO_CONSIGNATARIO" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="IC_PESO_LIQUIDO" Type="Boolean" />
+          <Property Name="DESTINO_AC" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="STATUS_CERTIFICADO" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="PROCESSOS" Relationship="Model1.FK_CERTIFICADO_ORIGEM_AC_PROCESSO" FromRole="CERTIFICADO_ORIGEM_AC" ToRole="PROCESSOS" />
+        </EntityType>
+        <Association Name="FK_CERTIFICADO_ORIGEM_AC_PROCESSO">
+          <End Type="Model1.PROCESSOS" Role="PROCESSOS" Multiplicity="0..1" />
+          <End Type="Model1.CERTIFICADO_ORIGEM_AC" Role="CERTIFICADO_ORIGEM_AC" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PROCESSOS">
+              <PropertyRef Name="CD_PROCESSO" />
+            </Principal>
+            <Dependent Role="CERTIFICADO_ORIGEM_AC">
+              <PropertyRef Name="CD_PROCESSO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="TRATAMENTOSTRIBUTARIOS_APLICANCM">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NCMID" Type="Int32" />
+          <Property Name="CODIGO" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="TRATAMENTOSTRIBUTARIOS_APLICAPAIS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PAISESBLOCOSID" Type="Int32" />
+          <Property Name="CODIGO" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="NOME" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="TRATAMENTOSTRIBUTARIOS_EXCETUANCM">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NCMID" Type="Int32" />
+          <Property Name="CODIGO" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="TRATAMENTOSTRIBUTARIOS_EXCETUAPAIS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PAISESBLOCOSID" Type="Int32" />
+          <Property Name="CODIGO" Type="Int32" />
+          <Property Name="NOME" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="TRATAMENTOSTRIBUTARIOS_NCM">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TRATAMENTOSTRIBUTARIOSIMPORTACAOID" Type="Int32" />
+          <Property Name="APLICAINDICADORTODOSNCMS" Type="Boolean" />
+          <Property Name="EXCETUANCMCODIGO" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="TRATAMENTOSTRIBUTARIOS_PAISESBLOCOS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TRATAMENTOSTRIBUTARIOSIMPORTACAOID" Type="Int32" />
+          <Property Name="APLICAINDICADORTODOSPAISES" Type="Boolean" />
+        </EntityType>
+        <EntityType Name="TRATAMENTOSTRIBUTARIOSIMPORTACAO">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DATAGERACAO" Type="DateTime" Precision="0" />
+        </EntityType>
+        <EntityType Name="TRATAMENTOSTRIBUTARIOS_APLICABLOCO">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PAISESBLOCOSID" Type="Int32" />
+          <Property Name="CODIGO" Type="Int32" />
+          <Property Name="NOME" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="TRATAMENTOSTRIBUTARIOS_ATRIBUTO">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="MERCADORIAID" Type="Int32" />
+          <Property Name="CODIGO" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DESCRICAOCODIGO" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="TIPOCODIGO" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="VALOR" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DESCRICAOVALOR" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="TRATAMENTOSTRIBUTARIOS_EXCETUABLOCO">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PAISESBLOCOSID" Type="Int32" />
+          <Property Name="CODIGO" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="NOME" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="TRATAMENTOSTRIBUTARIOS_MERCADORIA">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="TRATAMENTOTRIBUTARIOID" Type="Int32" />
+          <Property Name="VIGENCIAINICIO" Type="DateTime" Precision="3" />
+          <Property Name="VIGENCIAFIM" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="TRATAMENTOSTRIBUTARIOS_TRATAMENTOTRIBUTARIO">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="TRATAMENTOSTRIBUTARIOSIMPORTACAOID" Type="Int32" />
+          <Property Name="TRIBUTOCODIGO" Type="Int32" />
+          <Property Name="TRIBUTONOME" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="REGIMECODIGO" Type="Int32" />
+          <Property Name="REGIMENOME" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="FUNDAMENTOLEGALCODIGO" Type="Int32" />
+          <Property Name="FUNDAMENTOLEGALNOME" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="FUNDAMENTOLEGALTIPO" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="FUNDAMENTOLEGALOBRIGATORIEDADE" Type="Boolean" />
+          <Property Name="VIGENCIAINICIO" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="VIGENCIAFIM" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="dicapa">
+          <Key>
+            <PropertyRef Name="CD_DICAPA" />
+          </Key>
+          <Property Name="CD_DICAPA" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CD_PROCESSO_IMPORTACAO" Type="Int32" Nullable="false" />
+          <Property Name="idprocesso" Type="Int32" Nullable="false" />
+          <Property Name="iddicapa" Type="Int32" Nullable="false" />
+          <Property Name="nridentificacaousuario" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="tpaplicacaomercadoria" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="tpcoberturacambial" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="tpimportacao" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="idpessoaadquirente" Type="Int32" />
+          <Property Name="nrdestaquencm" Type="Int32" />
+          <Property Name="tpformapagamento" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="idfundamentolegalii" Type="Int32" />
+          <Property Name="idmetodovaloracao" Type="Int32" />
+          <Property Name="tpmodalidadedespacho" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="idmodalidadepagamento" Type="Int32" />
+          <Property Name="idmotivosemcobertura" Type="Int32" />
+          <Property Name="idpaisprocedencia" Type="Int32" />
+          <Property Name="idrecintoalfandegado" Type="Int32" />
+          <Property Name="tpregimetributacaoiirepasse" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="tpregimetributacaoipirepasse" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="idsetorarmazem" Type="Int32" />
+          <Property Name="tpcontratacaooperacaocambial" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="tpdocumentocarga" Type="String" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Name="tpdeclaracao" Type="String" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Name="tpmanifesto" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="idurfentrada" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="idurfdespacho" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="tputilizacaocarga" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="tpvinculacompradorvendedor" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="dtregistrodi" Type="DateTime" Precision="3" />
+          <Property Name="dttransmissaodi" Type="DateTime" Precision="3" />
+          <Property Name="snmoedanacional" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="snmoedaunica" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="snmultimodal" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="snoperacaofundap" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="snratearfreteitens" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="snratearseguroitens" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="snrepassadodadosadicao" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="snrepassadodadoscambio" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="snmultaiirepasse" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="nrbancocomissao" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="nrbancopagamento" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="nrcompradorme" Type="String" MaxLength="14" FixedLength="false" Unicode="false" />
+          <Property Name="nrcontratocambio" Type="String" MaxLength="14" FixedLength="false" Unicode="false" />
+          <Property Name="nrprotocoloimportacao" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="nrdeclaracaoimportacao" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="nridentificacaocomissao" Type="String" MaxLength="14" FixedLength="false" Unicode="false" />
+          <Property Name="nrpracacomissao" Type="String" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Name="nrpracapagtocambio" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="nrrof" Type="String" MaxLength="8" FixedLength="false" Unicode="false" />
+          <Property Name="vlrof" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vlperccomissao" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vlaliqicmsrepasse" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vlpercreducaoicmsrepasse" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vlqtdeadicoes" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="txcomplementarmanual" Type="String" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Name="txcomplementarautomatico" Type="String" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Name="mmcomplementarmanual" Type="String" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Name="mmcomplementarautomatico" Type="String" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Name="vltotaldespesamnac" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vltotaldespesamneg" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vltotaldespesammerc" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vltotaldespesadolar" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="idmoedadespesa" Type="Int32" />
+          <Property Name="vlpercseguromle" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vltotalii" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vltotalipi" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vltotalantidump" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="dtultalteracao" Type="DateTime" Precision="3" />
+          <Property Name="tpbaseseguro" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="tpformaseguro" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="vltotalicms" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vltotalbaseicms" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vltotalbasereducaoicms" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="nrcontapagtotributos" Type="String" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="nrbancotributos" Type="String" MaxLength="3" FixedLength="false" Unicode="false" />
+          <Property Name="nragenciatributos" Type="String" MaxLength="7" FixedLength="false" Unicode="false" />
+          <Property Name="tpimpressaoicms" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="snimpressaoicms" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="dtimpressaoicms" Type="DateTime" Precision="3" />
+          <Property Name="vltotalacrescimosmnac" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vltotaldeducoesmnac" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="idinstituicaofinanceira" Type="Int32" />
+          <Property Name="nrseqretificacao" Type="String" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Name="tpmotivoretificacao" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="dtretificacao" Type="DateTime" Precision="3" />
+          <Property Name="tpregimetributacaoicms" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="idfundamentolegalicms" Type="Int32" />
+          <Property Name="vltotalcambio" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="tpfabricexpo" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="idpessoaexportadorrepasse" Type="Int32" />
+          <Property Name="idpessoafabricanterepasse" Type="Int32" />
+          <Property Name="idpaisaquisicaorepasse" Type="Int32" />
+          <Property Name="idpaisorigemrepasse" Type="Int32" />
+          <Property Name="vlqtdeparcelascambiorepasse" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vlqtdeperiodocambiorepasse" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="tpperiodocambiorepasse" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="snfreteembutidoitens" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="snseguroembutidoitens" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="vltotalacrescimosmneg" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vltotaldeducoesmneg" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="nrprocessosiscomex" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="tppagtoparcelascambiorepasse" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="vlpercreducaoiirepasse" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="sngerarpliquidodopesobruto" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="vlpercpesobrutopesoliquido" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="snrateiopesoliquido" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="tprateiopesoliquido" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="sntrazerpiscofinstxcompl" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="tpcontrolecfop" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="vltotalpiscofins" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vltotalpis" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vltotacofins" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vltotalbasepiscofins" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vltotaltxsiscomex" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vltotaldescontomneg" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vltotaldescontomnac" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vltotaldescontommerc" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vltotaldescontodolar" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="idmoedadesconto" Type="Int32" />
+          <Property Name="tpregimetributacaopiscofins" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="idfundamentolegalpiscofins" Type="Int32" />
+          <Property Name="vlaliqreducaopisrepasse" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vlaliqreducaocofinsrepasse" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vlaliqpisrepasse" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vlaliqcofinsrepasse" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vlbasefecp" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vltotalfecp" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vlaliqfecp" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="tpcalculofecp" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="idcfoprepasse" Type="Int32" />
+          <Property Name="snicmsipisuspensorepasse" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="snicmssuspensopisrepasse" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="qtdepermanenciarepasse" Type="Int32" />
+          <Property Name="qtdevidautilrepasse" Type="Int32" />
+          <Property Name="snicmsproporcionalpermanencia" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="dtprocessodi" Type="DateTime" Precision="3" />
+          <Property Name="nrembarcacao" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="tpcondicaomercadoria" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="idtextopadrao" Type="Int32" />
+          <Property Name="vldespesasaduaneiras" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="snpiscofinsvalorintegralicms" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="snreimportacao" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="tpparcelacambiorepasse" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="sncalculado" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="idpaisbandeira" Type="Int32" />
+          <Property Name="dtcalculo" Type="DateTime" Precision="3" />
+          <Property Name="snicmsonlineprocessado" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="snbaixatotalentreposto" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="dtvencimentoda" Type="DateTime" Precision="3" />
+          <Property Name="snliberadofinanceiro" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="dtliberacaofinanceiro" Type="DateTime" Precision="3" />
+          <Property Name="idusuarioliberacaofinanceiro" Type="Int32" />
+          <Property Name="sntransporteportaporta" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="idpessoatransportrodoviario" Type="Int32" />
+          <Property Name="nridentificacaoagente" Type="String" MaxLength="14" FixedLength="false" Unicode="false" />
+          <Property Name="bancocomissaoagente" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="agenciacomissaoagente" Type="String" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Name="idpessoadespachante" Type="Int32" />
+          <Property Name="vltotalparcelascambiorepasse" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="idcidadelocaldesembaraco" Type="Int32" />
+          <Property Name="nridsiscomex" Type="String" MaxLength="8" FixedLength="false" Unicode="false" />
+          <Property Name="dtenviadointegracao" Type="DateTime" Precision="3" />
+          <Property Name="idlocalincoterm" Type="Int32" />
+          <Property Name="vlaliqicmspiscofins" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="dtatualizacaomantra" Type="DateTime" Precision="3" />
+          <Property Name="tpbeneficioicms" Type="String" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Name="idfundamentoespecificoicms" Type="Int32" />
+          <Property Name="idtaxajurosbacen" Type="Int32" />
+          <Property Name="vltaxajuroscambio" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="idpessoaagenteitl" Type="Int32" />
+          <Property Name="tpformarateiodespesa" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="tpformarateiodesconto" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="sndiferencabasefecp" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="vlpercentualfecp" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="sncalcularfecp" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="snenviarftp" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="idpontoestoque" Type="Int32" />
+          <Property Name="idpessoagarantidor" Type="Int32" />
+          <Property Name="tppagamentogarantia" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="nrcontratoconcessao" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="tpprocedencia" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="iduffavorecidodmi" Type="Int32" />
+          <Property Name="tplocaldesembaracodmi" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="tpunidademedidapesodmi" Type="String" MaxLength="3" FixedLength="false" Unicode="false" />
+          <Property Name="tpsuspensaodmi" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="tpprazorecolhimentodmi" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="tpsituacaotributariadmi" Type="String" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Name="tpespeciesituacaotribdmi" Type="String" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Name="vlpercagregacaodmi" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="especificaomercadoriadmi" Type="String" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Name="especificaolegislacaodmi" Type="String" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Name="numerosupensaodmi" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="vlricmssubtstsupensoreaisdmi" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vlricmssupensoreaisdmi" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="dttransmissaoweb" Type="DateTime" Precision="3" />
+          <Property Name="vlafrmmicms" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vltotalicmssubstrib" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vltotalbaseicmssubstrib" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vltotalpisvladuaneiro" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vltotalcofinsvladuaneiro" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="snpiscofinsvaloraduaneiro" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="idusuariotransmissaodi" Type="Int32" />
+          <Property Name="qtdealertas" Type="Int32" />
+          <Property Name="qtdeerros" Type="Int32" />
+          <Property Name="txalertas" Type="String" MaxLength="2000" FixedLength="false" Unicode="false" />
+          <Property Name="txerros" Type="String" MaxLength="2000" FixedLength="false" Unicode="false" />
+          <Property Name="snanalisado" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="idcontapgtoimpostos" Type="Int32" />
+          <Property Name="snafrmmbaseicms" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="idusuarioultaltdi" Type="Int32" />
+          <Property Name="vltotaicmsantecipacao" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="tprestricao1" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="tprestricao2" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="vlataaereaicms" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="snaatareabaseicms" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="statussiscoweb" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="dtstatussiscoweb" Type="DateTime" Precision="3" />
+          <Property Name="pathfileretornosiscoweb" Type="String" MaxLength="300" FixedLength="false" Unicode="false" />
+          <Property Name="vldevidomultali" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vlrecolhermultali" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="dtrecuperacaoextratoci" Type="DateTime" Precision="3" />
+          <Property Name="vlrcifbaseicmsmneg" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vlrcifbaseicmsmnac" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vldevidocide" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vlrecolhercide" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="snbloqueada" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="nmTipoDeclaracao" Type="String" MaxLength="220" FixedLength="false" Unicode="false" />
+          <Property Name="dsFabricanteExportador" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="dsModalidadeDespacho" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="dsTipoimportacao" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="nmDocumentoCarga" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="nmModalidadepagamento" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="nmRecintoAlfandegado" Type="String" MaxLength="180" FixedLength="false" Unicode="false" />
+          <Property Name="nmUf" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="nmExportadorRepasse" Type="String" MaxLength="180" FixedLength="false" Unicode="false" />
+          <Property Name="DS_ETAPA" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="DS_PARAMETRIZACAO" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="IC_EXTRATO_CI" Type="Boolean" />
+          <Property Name="IC_EXTRATO_DI" Type="Boolean" />
+          <Property Name="DT_ULTIMA_CONSULTA" Type="DateTime" Precision="3" />
+          <Property Name="NM_PAIS_PROCEDENCIA" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="NM_URF_ENTRADA" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="NM_RECINTO_ADUANEIRO" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="NM_ARMAZEM" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="CD_MODALIDADE_DESPACHO" Type="Int32" />
+          <Property Name="CD_RECINTO_ALFANDEGADO" Type="String" MaxLength="7" FixedLength="false" Unicode="false" />
+          <Property Name="idmoedaseguro" Type="Int32" />
+          <Property Name="vlseguroneg" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="vlseguronac" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="VL_TAXA_SEGURO" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="VL_TAXA_DESPESAS" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="VL_TAXA_DESCONTO" Type="Decimal" Precision="18" Scale="6" />
+          <Property Name="CD_FABRICANTE_EXPORTADOR" Type="Int32" />
+          <Property Name="idurfentradaDescarga" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="NR_CE_MERCANTE" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="NR_REGISTRO_DUIMP" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="DT_REGISTRO_DUIMP" Type="DateTime" Precision="3" />
+          <Property Name="DS_VERSAO_DUIMP" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="IC_STATUS_DUIMP" Type="Int32" />
+          <Property Name="DS_STATUS_DUIMP" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="IC_TIPO_IDENTIFICA_CARGA" Type="String" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Name="DT_SALVAR_DUIMP" Type="DateTime" Precision="3" />
+          <Property Name="IC_SITUACAO_ESPECIAL_DESPACHO" Type="Boolean" />
+          <Property Name="CD_MOTIVO_SITUACAO_ESPECIAL_DESPACHO" Type="Int32" />
+          <Property Name="DT_DESEMBARACO" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="DUIMP_DIAGNOSTICO">
+          <Key>
+            <PropertyRef Name="CD_DIAGNOSTICO" />
+          </Key>
+          <Property Name="CD_DIAGNOSTICO" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CD_PROCESSO" Type="Int32" />
+          <Property Name="CD_DICAPA" Type="Int32" />
+          <Property Name="DS_MESSAGE" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="DS_VERSAO" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="DS_SITUACAO" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="CD_USUARIO" Type="Int32" />
+          <Property Name="DT_CADASTRO" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="DUIMP_DIAGNOSTICO_ITEM">
+          <Key>
+            <PropertyRef Name="CD_DIAGNOSTICO_ITEM" />
+          </Key>
+          <Property Name="CD_DIAGNOSTICO_ITEM" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CD_DIAGNOSTICO" Type="Int32" />
+          <Property Name="NM_SITUACAO" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="NM_TIPO_ITEM" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="NM_ITEM" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="CODIGO_ITEM" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="IC_ORIGEM_ERRO_ALERTA" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DT_GERACAO" Type="DateTime" Precision="3" />
+          <Property Name="DT_CADASTRO" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="DUIMP_DIAGNOSTICO_SITUACAO_HISTORICO">
+          <Key>
+            <PropertyRef Name="CD_SITUACAO_HISTORICO" />
+          </Key>
+          <Property Name="CD_SITUACAO_HISTORICO" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CD_DICAPA" Type="Int32" />
+          <Property Name="CD_SITUACAO" Type="String" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="DT_SITUACAO" Type="DateTime" Precision="3" />
+          <Property Name="DT_CONSULTA" Type="DateTime" Precision="3" />
+          <Property Name="DS_SITUACAO" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="DT_SITUACAO2" Type="DateTime" Precision="7" />
+          <Property Name="DS_RECEBIDO" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="DT_ATUALIZADO" Type="DateTime" Precision="3" />
+          <Property Name="SG_MODO" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="DS_JUSTIFICATIVA" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="NR_DUIMP" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="CD_DIAGNOSTICO" Type="Int32" />
+        </EntityType>
+        <EntityType Name="LOG_NOTICACAO_DIAGNOSTICO_DUIMP">
+          <Key>
+            <PropertyRef Name="ID_LOG" />
+          </Key>
+          <Property Name="ID_LOG" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DT_LOG" Type="DateTime" Precision="3" />
+          <Property Name="DS_MENSAGEM" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="DT_ATUALIZADO" Type="DateTime" Precision="7" />
+          <Property Name="NR_DUIMP" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+        </EntityType>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -4551,6 +5589,8 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
 		  <EntitySetMapping Name="DUE">
             <EntityTypeMapping TypeName="Model1.DUE">
               <MappingFragment StoreEntitySet="DUE">
+                <ScalarProperty Name="DT_ENVIO_EXTRATO_DIARIA_DESEMBARACO" ColumnName="DT_ENVIO_EXTRATO_DIARIA_DESEMBARACO" />
+                <ScalarProperty Name="IC_GERADO_EXTRATO_DUE_DESEMBARADA" ColumnName="IC_GERADO_EXTRATO_DUE_DESEMBARADA" />
                 <ScalarProperty Name="CD_USUARIO_RUC_MANUAL" ColumnName="CD_USUARIO_RUC_MANUAL" />
                 <ScalarProperty Name="DT_RUC_MANUAL" ColumnName="DT_RUC_MANUAL" />
                 <ScalarProperty Name="NR_RUC_ANTERIOR" ColumnName="NR_RUC_ANTERIOR" />
@@ -4759,6 +5799,11 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <EntitySetMapping Name="PROCESSOS">
             <EntityTypeMapping TypeName="Model1.PROCESSOS">
               <MappingFragment StoreEntitySet="PROCESSOS">
+                <ScalarProperty Name="DT_FINALIZADO" ColumnName="DT_FINALIZADO" />
+                <ScalarProperty Name="DS_OBSERVACAO_DRAFT" ColumnName="DS_OBSERVACAO_DRAFT" />
+                <ScalarProperty Name="CD_TIPO_BL" ColumnName="CD_TIPO_BL" />
+                <ScalarProperty Name="DS_OBS_CAMBIO" ColumnName="DS_OBS_CAMBIO" />
+                <ScalarProperty Name="NR_PROCESSO_DEX" ColumnName="NR_PROCESSO_DEX" />
                 <ScalarProperty Name="DT_SUSPENSO" ColumnName="DT_SUSPENSO" />
                 <ScalarProperty Name="DS_BUYER" ColumnName="DS_BUYER" />
                 <ScalarProperty Name="IC_REVENDA" ColumnName="IC_REVENDA" />
@@ -5053,6 +6098,8 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <EntitySetMapping Name="PROCESSORESERVACONTAINER">
             <EntityTypeMapping TypeName="Model1.PROCESSORESERVACONTAINER">
               <MappingFragment StoreEntitySet="PROCESSORESERVACONTAINER">
+                <ScalarProperty Name="QT_DIAS_FREETIME" ColumnName="QT_DIAS_FREETIME" />
+                <ScalarProperty Name="DT_RETIRADA_VAZIO" ColumnName="DT_RETIRADA_VAZIO" />
                 <ScalarProperty Name="DT_CSI" ColumnName="DT_CSI" />
                 <ScalarProperty Name="IC_LACRES_CONFERIDOS" ColumnName="IC_LACRES_CONFERIDOS" />
                 <ScalarProperty Name="IC_CSI_CONSULTADO" ColumnName="IC_CSI_CONSULTADO" />
@@ -5102,6 +6149,7 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <EntitySetMapping Name="USUARIO_CA">
             <EntityTypeMapping TypeName="Model1.USUARIO_CA">
               <MappingFragment StoreEntitySet="USUARIO_CA">
+                <ScalarProperty Name="CD_STATUS_DOCUMENTACAO_ARRAY" ColumnName="CD_STATUS_DOCUMENTACAO_ARRAY" />
                 <ScalarProperty Name="IC_PERMITE_FRETE_MARITIMO" ColumnName="IC_PERMITE_FRETE_MARITIMO" />
                 <ScalarProperty Name="CD_SETOR" ColumnName="CD_SETOR" />
                 <ScalarProperty Name="IC_ALTERA_SENHA" ColumnName="IC_ALTERA_SENHA" />
@@ -5581,6 +6629,8 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <EntitySetMapping Name="VIAGEM">
             <EntityTypeMapping TypeName="Model1.VIAGEM">
               <MappingFragment StoreEntitySet="VIAGEM">
+                <ScalarProperty Name="CD_NUMERO_VIAGEM_TERMINAL" ColumnName="CD_NUMERO_VIAGEM_TERMINAL" />
+                <ScalarProperty Name="IC_VIAGEM_OMITIR" ColumnName="IC_VIAGEM_OMITIR" />
                 <ScalarProperty Name="DT_ETD" ColumnName="DT_ETD" />
                 <ScalarProperty Name="DT_ETA_DEST" ColumnName="DT_ETA_DEST" />
                 <ScalarProperty Name="CD_PORTO_ORIGEM" ColumnName="CD_PORTO_ORIGEM" />
@@ -5811,6 +6861,7 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <EntitySetMapping Name="TBL_DOCUMENTO">
             <EntityTypeMapping TypeName="Model1.TBL_DOCUMENTO">
               <MappingFragment StoreEntitySet="TBL_DOCUMENTO">
+                <ScalarProperty Name="DT_ENVIO" ColumnName="DT_ENVIO" />
                 <ScalarProperty Name="QTD_CAIXA_XML" ColumnName="QTD_CAIXA_XML" />
                 <ScalarProperty Name="CD_USUARIO_REMOVIDO" ColumnName="CD_USUARIO_REMOVIDO" />
                 <ScalarProperty Name="DT_REMOVIDO" ColumnName="DT_REMOVIDO" />
@@ -5913,6 +6964,495 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
                 <ScalarProperty Name="SG_ATIVIDADE" ColumnName="SG_ATIVIDADE" />
                 <ScalarProperty Name="CD_USUARIO" ColumnName="CD_USUARIO" />
                 <ScalarProperty Name="CD_ATIVIDADE" ColumnName="CD_ATIVIDADE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CERTIFICADO_ORIGEM_AC">
+            <EntityTypeMapping TypeName="Model1.CERTIFICADO_ORIGEM_AC">
+              <MappingFragment StoreEntitySet="CERTIFICADO_ORIGEM_AC">
+                <ScalarProperty Name="STATUS_CERTIFICADO" ColumnName="STATUS_CERTIFICADO" />
+                <ScalarProperty Name="DESTINO_AC" ColumnName="DESTINO_AC" />
+                <ScalarProperty Name="IC_PESO_LIQUIDO" ColumnName="IC_PESO_LIQUIDO" />
+                <ScalarProperty Name="ENDERECO_CONSIGNATARIO" ColumnName="ENDERECO_CONSIGNATARIO" />
+                <ScalarProperty Name="NM_CONSIGNATARIO" ColumnName="NM_CONSIGNATARIO" />
+                <ScalarProperty Name="ENDERECO_IMPORTADOR" ColumnName="ENDERECO_IMPORTADOR" />
+                <ScalarProperty Name="NM_IMPORTADOR" ColumnName="NM_IMPORTADOR" />
+                <ScalarProperty Name="DADOS_IMPORTADOR" ColumnName="DADOS_IMPORTADOR" />
+                <ScalarProperty Name="OBS_CERTIFICADO" ColumnName="OBS_CERTIFICADO" />
+                <ScalarProperty Name="CD_ACORDO" ColumnName="CD_ACORDO" />
+                <ScalarProperty Name="RUBRICA" ColumnName="RUBRICA" />
+                <ScalarProperty Name="NR_PROTOCOLO_CERTIFICADO" ColumnName="NR_PROTOCOLO_CERTIFICADO" />
+                <ScalarProperty Name="CD_TIPO_FATURA" ColumnName="CD_TIPO_FATURA" />
+                <ScalarProperty Name="DT_PAGAMENTO" ColumnName="DT_PAGAMENTO" />
+                <ScalarProperty Name="NR_CERTIFICADO" ColumnName="NR_CERTIFICADO" />
+                <ScalarProperty Name="DT_TRANSMISSAO_ARQUIVO" ColumnName="DT_TRANSMISSAO_ARQUIVO" />
+                <ScalarProperty Name="CD_USUARIO" ColumnName="CD_USUARIO" />
+                <ScalarProperty Name="DS_CAMINHO_FATURA" ColumnName="DS_CAMINHO_FATURA" />
+                <ScalarProperty Name="NR_PROTOCOLO" ColumnName="NR_PROTOCOLO" />
+                <ScalarProperty Name="SG_STATUS" ColumnName="SG_STATUS" />
+                <ScalarProperty Name="CD_USUARIO_CANCELADO" ColumnName="CD_USUARIO_CANCELADO" />
+                <ScalarProperty Name="DT_CANCELADO" ColumnName="DT_CANCELADO" />
+                <ScalarProperty Name="DT_TRANSMISSAO" ColumnName="DT_TRANSMISSAO" />
+                <ScalarProperty Name="DT_CRIACAO" ColumnName="DT_CRIACAO" />
+                <ScalarProperty Name="CD_PROCESSO" ColumnName="CD_PROCESSO" />
+                <ScalarProperty Name="CD_CERTIFICADO" ColumnName="CD_CERTIFICADO" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TRATAMENTOSTRIBUTARIOS_APLICANCM">
+            <EntityTypeMapping TypeName="Model1.TRATAMENTOSTRIBUTARIOS_APLICANCM">
+              <MappingFragment StoreEntitySet="TRATAMENTOSTRIBUTARIOS_APLICANCM">
+                <ScalarProperty Name="CODIGO" ColumnName="CODIGO" />
+                <ScalarProperty Name="NCMID" ColumnName="NCMID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TRATAMENTOSTRIBUTARIOS_APLICAPAIS">
+            <EntityTypeMapping TypeName="Model1.TRATAMENTOSTRIBUTARIOS_APLICAPAIS">
+              <MappingFragment StoreEntitySet="TRATAMENTOSTRIBUTARIOS_APLICAPAIS">
+                <ScalarProperty Name="NOME" ColumnName="NOME" />
+                <ScalarProperty Name="CODIGO" ColumnName="CODIGO" />
+                <ScalarProperty Name="PAISESBLOCOSID" ColumnName="PAISESBLOCOSID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TRATAMENTOSTRIBUTARIOS_EXCETUANCM">
+            <EntityTypeMapping TypeName="Model1.TRATAMENTOSTRIBUTARIOS_EXCETUANCM">
+              <MappingFragment StoreEntitySet="TRATAMENTOSTRIBUTARIOS_EXCETUANCM">
+                <ScalarProperty Name="CODIGO" ColumnName="CODIGO" />
+                <ScalarProperty Name="NCMID" ColumnName="NCMID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TRATAMENTOSTRIBUTARIOS_EXCETUAPAIS">
+            <EntityTypeMapping TypeName="Model1.TRATAMENTOSTRIBUTARIOS_EXCETUAPAIS">
+              <MappingFragment StoreEntitySet="TRATAMENTOSTRIBUTARIOS_EXCETUAPAIS">
+                <ScalarProperty Name="NOME" ColumnName="NOME" />
+                <ScalarProperty Name="CODIGO" ColumnName="CODIGO" />
+                <ScalarProperty Name="PAISESBLOCOSID" ColumnName="PAISESBLOCOSID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TRATAMENTOSTRIBUTARIOS_NCM">
+            <EntityTypeMapping TypeName="Model1.TRATAMENTOSTRIBUTARIOS_NCM">
+              <MappingFragment StoreEntitySet="TRATAMENTOSTRIBUTARIOS_NCM">
+                <ScalarProperty Name="EXCETUANCMCODIGO" ColumnName="EXCETUANCMCODIGO" />
+                <ScalarProperty Name="APLICAINDICADORTODOSNCMS" ColumnName="APLICAINDICADORTODOSNCMS" />
+                <ScalarProperty Name="TRATAMENTOSTRIBUTARIOSIMPORTACAOID" ColumnName="TRATAMENTOSTRIBUTARIOSIMPORTACAOID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TRATAMENTOSTRIBUTARIOS_PAISESBLOCOS">
+            <EntityTypeMapping TypeName="Model1.TRATAMENTOSTRIBUTARIOS_PAISESBLOCOS">
+              <MappingFragment StoreEntitySet="TRATAMENTOSTRIBUTARIOS_PAISESBLOCOS">
+                <ScalarProperty Name="APLICAINDICADORTODOSPAISES" ColumnName="APLICAINDICADORTODOSPAISES" />
+                <ScalarProperty Name="TRATAMENTOSTRIBUTARIOSIMPORTACAOID" ColumnName="TRATAMENTOSTRIBUTARIOSIMPORTACAOID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TRATAMENTOSTRIBUTARIOSIMPORTACAO">
+            <EntityTypeMapping TypeName="Model1.TRATAMENTOSTRIBUTARIOSIMPORTACAO">
+              <MappingFragment StoreEntitySet="TRATAMENTOSTRIBUTARIOSIMPORTACAO">
+                <ScalarProperty Name="DATAGERACAO" ColumnName="DATAGERACAO" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TRATAMENTOSTRIBUTARIOS_APLICABLOCO">
+            <EntityTypeMapping TypeName="Model1.TRATAMENTOSTRIBUTARIOS_APLICABLOCO">
+              <MappingFragment StoreEntitySet="TRATAMENTOSTRIBUTARIOS_APLICABLOCO">
+                <ScalarProperty Name="NOME" ColumnName="NOME" />
+                <ScalarProperty Name="CODIGO" ColumnName="CODIGO" />
+                <ScalarProperty Name="PAISESBLOCOSID" ColumnName="PAISESBLOCOSID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TRATAMENTOSTRIBUTARIOS_ATRIBUTO">
+            <EntityTypeMapping TypeName="Model1.TRATAMENTOSTRIBUTARIOS_ATRIBUTO">
+              <MappingFragment StoreEntitySet="TRATAMENTOSTRIBUTARIOS_ATRIBUTO">
+                <ScalarProperty Name="DESCRICAOVALOR" ColumnName="DESCRICAOVALOR" />
+                <ScalarProperty Name="VALOR" ColumnName="VALOR" />
+                <ScalarProperty Name="TIPOCODIGO" ColumnName="TIPOCODIGO" />
+                <ScalarProperty Name="DESCRICAOCODIGO" ColumnName="DESCRICAOCODIGO" />
+                <ScalarProperty Name="CODIGO" ColumnName="CODIGO" />
+                <ScalarProperty Name="MERCADORIAID" ColumnName="MERCADORIAID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TRATAMENTOSTRIBUTARIOS_EXCETUABLOCO">
+            <EntityTypeMapping TypeName="Model1.TRATAMENTOSTRIBUTARIOS_EXCETUABLOCO">
+              <MappingFragment StoreEntitySet="TRATAMENTOSTRIBUTARIOS_EXCETUABLOCO">
+                <ScalarProperty Name="NOME" ColumnName="NOME" />
+                <ScalarProperty Name="CODIGO" ColumnName="CODIGO" />
+                <ScalarProperty Name="PAISESBLOCOSID" ColumnName="PAISESBLOCOSID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TRATAMENTOSTRIBUTARIOS_MERCADORIA">
+            <EntityTypeMapping TypeName="Model1.TRATAMENTOSTRIBUTARIOS_MERCADORIA">
+              <MappingFragment StoreEntitySet="TRATAMENTOSTRIBUTARIOS_MERCADORIA">
+                <ScalarProperty Name="VIGENCIAFIM" ColumnName="VIGENCIAFIM" />
+                <ScalarProperty Name="VIGENCIAINICIO" ColumnName="VIGENCIAINICIO" />
+                <ScalarProperty Name="TRATAMENTOTRIBUTARIOID" ColumnName="TRATAMENTOTRIBUTARIOID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TRATAMENTOSTRIBUTARIOS_TRATAMENTOTRIBUTARIO">
+            <EntityTypeMapping TypeName="Model1.TRATAMENTOSTRIBUTARIOS_TRATAMENTOTRIBUTARIO">
+              <MappingFragment StoreEntitySet="TRATAMENTOSTRIBUTARIOS_TRATAMENTOTRIBUTARIO">
+                <ScalarProperty Name="VIGENCIAFIM" ColumnName="VIGENCIAFIM" />
+                <ScalarProperty Name="VIGENCIAINICIO" ColumnName="VIGENCIAINICIO" />
+                <ScalarProperty Name="FUNDAMENTOLEGALOBRIGATORIEDADE" ColumnName="FUNDAMENTOLEGALOBRIGATORIEDADE" />
+                <ScalarProperty Name="FUNDAMENTOLEGALTIPO" ColumnName="FUNDAMENTOLEGALTIPO" />
+                <ScalarProperty Name="FUNDAMENTOLEGALNOME" ColumnName="FUNDAMENTOLEGALNOME" />
+                <ScalarProperty Name="FUNDAMENTOLEGALCODIGO" ColumnName="FUNDAMENTOLEGALCODIGO" />
+                <ScalarProperty Name="REGIMENOME" ColumnName="REGIMENOME" />
+                <ScalarProperty Name="REGIMECODIGO" ColumnName="REGIMECODIGO" />
+                <ScalarProperty Name="TRIBUTONOME" ColumnName="TRIBUTONOME" />
+                <ScalarProperty Name="TRIBUTOCODIGO" ColumnName="TRIBUTOCODIGO" />
+                <ScalarProperty Name="TRATAMENTOSTRIBUTARIOSIMPORTACAOID" ColumnName="TRATAMENTOSTRIBUTARIOSIMPORTACAOID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="dicapa">
+            <EntityTypeMapping TypeName="Model1.dicapa">
+              <MappingFragment StoreEntitySet="dicapa">
+                <ScalarProperty Name="DT_DESEMBARACO" ColumnName="DT_DESEMBARACO" />
+                <ScalarProperty Name="CD_MOTIVO_SITUACAO_ESPECIAL_DESPACHO" ColumnName="CD_MOTIVO_SITUACAO_ESPECIAL_DESPACHO" />
+                <ScalarProperty Name="IC_SITUACAO_ESPECIAL_DESPACHO" ColumnName="IC_SITUACAO_ESPECIAL_DESPACHO" />
+                <ScalarProperty Name="DT_SALVAR_DUIMP" ColumnName="DT_SALVAR_DUIMP" />
+                <ScalarProperty Name="IC_TIPO_IDENTIFICA_CARGA" ColumnName="IC_TIPO_IDENTIFICA_CARGA" />
+                <ScalarProperty Name="DS_STATUS_DUIMP" ColumnName="DS_STATUS_DUIMP" />
+                <ScalarProperty Name="IC_STATUS_DUIMP" ColumnName="IC_STATUS_DUIMP" />
+                <ScalarProperty Name="DS_VERSAO_DUIMP" ColumnName="DS_VERSAO_DUIMP" />
+                <ScalarProperty Name="DT_REGISTRO_DUIMP" ColumnName="DT_REGISTRO_DUIMP" />
+                <ScalarProperty Name="NR_REGISTRO_DUIMP" ColumnName="NR_REGISTRO_DUIMP" />
+                <ScalarProperty Name="NR_CE_MERCANTE" ColumnName="NR_CE_MERCANTE" />
+                <ScalarProperty Name="idurfentradaDescarga" ColumnName="idurfentradaDescarga" />
+                <ScalarProperty Name="CD_FABRICANTE_EXPORTADOR" ColumnName="CD_FABRICANTE_EXPORTADOR" />
+                <ScalarProperty Name="VL_TAXA_DESCONTO" ColumnName="VL_TAXA_DESCONTO" />
+                <ScalarProperty Name="VL_TAXA_DESPESAS" ColumnName="VL_TAXA_DESPESAS" />
+                <ScalarProperty Name="VL_TAXA_SEGURO" ColumnName="VL_TAXA_SEGURO" />
+                <ScalarProperty Name="vlseguronac" ColumnName="vlseguronac" />
+                <ScalarProperty Name="vlseguroneg" ColumnName="vlseguroneg" />
+                <ScalarProperty Name="idmoedaseguro" ColumnName="idmoedaseguro" />
+                <ScalarProperty Name="CD_RECINTO_ALFANDEGADO" ColumnName="CD_RECINTO_ALFANDEGADO" />
+                <ScalarProperty Name="CD_MODALIDADE_DESPACHO" ColumnName="CD_MODALIDADE_DESPACHO" />
+                <ScalarProperty Name="NM_ARMAZEM" ColumnName="NM_ARMAZEM" />
+                <ScalarProperty Name="NM_RECINTO_ADUANEIRO" ColumnName="NM_RECINTO_ADUANEIRO" />
+                <ScalarProperty Name="NM_URF_ENTRADA" ColumnName="NM_URF_ENTRADA" />
+                <ScalarProperty Name="NM_PAIS_PROCEDENCIA" ColumnName="NM_PAIS_PROCEDENCIA" />
+                <ScalarProperty Name="DT_ULTIMA_CONSULTA" ColumnName="DT_ULTIMA_CONSULTA" />
+                <ScalarProperty Name="IC_EXTRATO_DI" ColumnName="IC_EXTRATO_DI" />
+                <ScalarProperty Name="IC_EXTRATO_CI" ColumnName="IC_EXTRATO_CI" />
+                <ScalarProperty Name="DS_PARAMETRIZACAO" ColumnName="DS_PARAMETRIZACAO" />
+                <ScalarProperty Name="DS_ETAPA" ColumnName="DS_ETAPA" />
+                <ScalarProperty Name="nmExportadorRepasse" ColumnName="nmExportadorRepasse" />
+                <ScalarProperty Name="nmUf" ColumnName="nmUf" />
+                <ScalarProperty Name="nmRecintoAlfandegado" ColumnName="nmRecintoAlfandegado" />
+                <ScalarProperty Name="nmModalidadepagamento" ColumnName="nmModalidadepagamento" />
+                <ScalarProperty Name="nmDocumentoCarga" ColumnName="nmDocumentoCarga" />
+                <ScalarProperty Name="dsTipoimportacao" ColumnName="dsTipoimportacao" />
+                <ScalarProperty Name="dsModalidadeDespacho" ColumnName="dsModalidadeDespacho" />
+                <ScalarProperty Name="dsFabricanteExportador" ColumnName="dsFabricanteExportador" />
+                <ScalarProperty Name="nmTipoDeclaracao" ColumnName="nmTipoDeclaracao" />
+                <ScalarProperty Name="snbloqueada" ColumnName="snbloqueada" />
+                <ScalarProperty Name="vlrecolhercide" ColumnName="vlrecolhercide" />
+                <ScalarProperty Name="vldevidocide" ColumnName="vldevidocide" />
+                <ScalarProperty Name="vlrcifbaseicmsmnac" ColumnName="vlrcifbaseicmsmnac" />
+                <ScalarProperty Name="vlrcifbaseicmsmneg" ColumnName="vlrcifbaseicmsmneg" />
+                <ScalarProperty Name="dtrecuperacaoextratoci" ColumnName="dtrecuperacaoextratoci" />
+                <ScalarProperty Name="vlrecolhermultali" ColumnName="vlrecolhermultali" />
+                <ScalarProperty Name="vldevidomultali" ColumnName="vldevidomultali" />
+                <ScalarProperty Name="pathfileretornosiscoweb" ColumnName="pathfileretornosiscoweb" />
+                <ScalarProperty Name="dtstatussiscoweb" ColumnName="dtstatussiscoweb" />
+                <ScalarProperty Name="statussiscoweb" ColumnName="statussiscoweb" />
+                <ScalarProperty Name="snaatareabaseicms" ColumnName="snaatareabaseicms" />
+                <ScalarProperty Name="vlataaereaicms" ColumnName="vlataaereaicms" />
+                <ScalarProperty Name="tprestricao2" ColumnName="tprestricao2" />
+                <ScalarProperty Name="tprestricao1" ColumnName="tprestricao1" />
+                <ScalarProperty Name="vltotaicmsantecipacao" ColumnName="vltotaicmsantecipacao" />
+                <ScalarProperty Name="idusuarioultaltdi" ColumnName="idusuarioultaltdi" />
+                <ScalarProperty Name="snafrmmbaseicms" ColumnName="snafrmmbaseicms" />
+                <ScalarProperty Name="idcontapgtoimpostos" ColumnName="idcontapgtoimpostos" />
+                <ScalarProperty Name="snanalisado" ColumnName="snanalisado" />
+                <ScalarProperty Name="txerros" ColumnName="txerros" />
+                <ScalarProperty Name="txalertas" ColumnName="txalertas" />
+                <ScalarProperty Name="qtdeerros" ColumnName="qtdeerros" />
+                <ScalarProperty Name="qtdealertas" ColumnName="qtdealertas" />
+                <ScalarProperty Name="idusuariotransmissaodi" ColumnName="idusuariotransmissaodi" />
+                <ScalarProperty Name="snpiscofinsvaloraduaneiro" ColumnName="snpiscofinsvaloraduaneiro" />
+                <ScalarProperty Name="vltotalcofinsvladuaneiro" ColumnName="vltotalcofinsvladuaneiro" />
+                <ScalarProperty Name="vltotalpisvladuaneiro" ColumnName="vltotalpisvladuaneiro" />
+                <ScalarProperty Name="vltotalbaseicmssubstrib" ColumnName="vltotalbaseicmssubstrib" />
+                <ScalarProperty Name="vltotalicmssubstrib" ColumnName="vltotalicmssubstrib" />
+                <ScalarProperty Name="vlafrmmicms" ColumnName="vlafrmmicms" />
+                <ScalarProperty Name="dttransmissaoweb" ColumnName="dttransmissaoweb" />
+                <ScalarProperty Name="vlricmssupensoreaisdmi" ColumnName="vlricmssupensoreaisdmi" />
+                <ScalarProperty Name="vlricmssubtstsupensoreaisdmi" ColumnName="vlricmssubtstsupensoreaisdmi" />
+                <ScalarProperty Name="numerosupensaodmi" ColumnName="numerosupensaodmi" />
+                <ScalarProperty Name="especificaolegislacaodmi" ColumnName="especificaolegislacaodmi" />
+                <ScalarProperty Name="especificaomercadoriadmi" ColumnName="especificaomercadoriadmi" />
+                <ScalarProperty Name="vlpercagregacaodmi" ColumnName="vlpercagregacaodmi" />
+                <ScalarProperty Name="tpespeciesituacaotribdmi" ColumnName="tpespeciesituacaotribdmi" />
+                <ScalarProperty Name="tpsituacaotributariadmi" ColumnName="tpsituacaotributariadmi" />
+                <ScalarProperty Name="tpprazorecolhimentodmi" ColumnName="tpprazorecolhimentodmi" />
+                <ScalarProperty Name="tpsuspensaodmi" ColumnName="tpsuspensaodmi" />
+                <ScalarProperty Name="tpunidademedidapesodmi" ColumnName="tpunidademedidapesodmi" />
+                <ScalarProperty Name="tplocaldesembaracodmi" ColumnName="tplocaldesembaracodmi" />
+                <ScalarProperty Name="iduffavorecidodmi" ColumnName="iduffavorecidodmi" />
+                <ScalarProperty Name="tpprocedencia" ColumnName="tpprocedencia" />
+                <ScalarProperty Name="nrcontratoconcessao" ColumnName="nrcontratoconcessao" />
+                <ScalarProperty Name="tppagamentogarantia" ColumnName="tppagamentogarantia" />
+                <ScalarProperty Name="idpessoagarantidor" ColumnName="idpessoagarantidor" />
+                <ScalarProperty Name="idpontoestoque" ColumnName="idpontoestoque" />
+                <ScalarProperty Name="snenviarftp" ColumnName="snenviarftp" />
+                <ScalarProperty Name="sncalcularfecp" ColumnName="sncalcularfecp" />
+                <ScalarProperty Name="vlpercentualfecp" ColumnName="vlpercentualfecp" />
+                <ScalarProperty Name="sndiferencabasefecp" ColumnName="sndiferencabasefecp" />
+                <ScalarProperty Name="tpformarateiodesconto" ColumnName="tpformarateiodesconto" />
+                <ScalarProperty Name="tpformarateiodespesa" ColumnName="tpformarateiodespesa" />
+                <ScalarProperty Name="idpessoaagenteitl" ColumnName="idpessoaagenteitl" />
+                <ScalarProperty Name="vltaxajuroscambio" ColumnName="vltaxajuroscambio" />
+                <ScalarProperty Name="idtaxajurosbacen" ColumnName="idtaxajurosbacen" />
+                <ScalarProperty Name="idfundamentoespecificoicms" ColumnName="idfundamentoespecificoicms" />
+                <ScalarProperty Name="tpbeneficioicms" ColumnName="tpbeneficioicms" />
+                <ScalarProperty Name="dtatualizacaomantra" ColumnName="dtatualizacaomantra" />
+                <ScalarProperty Name="vlaliqicmspiscofins" ColumnName="vlaliqicmspiscofins" />
+                <ScalarProperty Name="idlocalincoterm" ColumnName="idlocalincoterm" />
+                <ScalarProperty Name="dtenviadointegracao" ColumnName="dtenviadointegracao" />
+                <ScalarProperty Name="nridsiscomex" ColumnName="nridsiscomex" />
+                <ScalarProperty Name="idcidadelocaldesembaraco" ColumnName="idcidadelocaldesembaraco" />
+                <ScalarProperty Name="vltotalparcelascambiorepasse" ColumnName="vltotalparcelascambiorepasse" />
+                <ScalarProperty Name="idpessoadespachante" ColumnName="idpessoadespachante" />
+                <ScalarProperty Name="agenciacomissaoagente" ColumnName="agenciacomissaoagente" />
+                <ScalarProperty Name="bancocomissaoagente" ColumnName="bancocomissaoagente" />
+                <ScalarProperty Name="nridentificacaoagente" ColumnName="nridentificacaoagente" />
+                <ScalarProperty Name="idpessoatransportrodoviario" ColumnName="idpessoatransportrodoviario" />
+                <ScalarProperty Name="sntransporteportaporta" ColumnName="sntransporteportaporta" />
+                <ScalarProperty Name="idusuarioliberacaofinanceiro" ColumnName="idusuarioliberacaofinanceiro" />
+                <ScalarProperty Name="dtliberacaofinanceiro" ColumnName="dtliberacaofinanceiro" />
+                <ScalarProperty Name="snliberadofinanceiro" ColumnName="snliberadofinanceiro" />
+                <ScalarProperty Name="dtvencimentoda" ColumnName="dtvencimentoda" />
+                <ScalarProperty Name="snbaixatotalentreposto" ColumnName="snbaixatotalentreposto" />
+                <ScalarProperty Name="snicmsonlineprocessado" ColumnName="snicmsonlineprocessado" />
+                <ScalarProperty Name="dtcalculo" ColumnName="dtcalculo" />
+                <ScalarProperty Name="idpaisbandeira" ColumnName="idpaisbandeira" />
+                <ScalarProperty Name="sncalculado" ColumnName="sncalculado" />
+                <ScalarProperty Name="tpparcelacambiorepasse" ColumnName="tpparcelacambiorepasse" />
+                <ScalarProperty Name="snreimportacao" ColumnName="snreimportacao" />
+                <ScalarProperty Name="snpiscofinsvalorintegralicms" ColumnName="snpiscofinsvalorintegralicms" />
+                <ScalarProperty Name="vldespesasaduaneiras" ColumnName="vldespesasaduaneiras" />
+                <ScalarProperty Name="idtextopadrao" ColumnName="idtextopadrao" />
+                <ScalarProperty Name="tpcondicaomercadoria" ColumnName="tpcondicaomercadoria" />
+                <ScalarProperty Name="nrembarcacao" ColumnName="nrembarcacao" />
+                <ScalarProperty Name="dtprocessodi" ColumnName="dtprocessodi" />
+                <ScalarProperty Name="snicmsproporcionalpermanencia" ColumnName="snicmsproporcionalpermanencia" />
+                <ScalarProperty Name="qtdevidautilrepasse" ColumnName="qtdevidautilrepasse" />
+                <ScalarProperty Name="qtdepermanenciarepasse" ColumnName="qtdepermanenciarepasse" />
+                <ScalarProperty Name="snicmssuspensopisrepasse" ColumnName="snicmssuspensopisrepasse" />
+                <ScalarProperty Name="snicmsipisuspensorepasse" ColumnName="snicmsipisuspensorepasse" />
+                <ScalarProperty Name="idcfoprepasse" ColumnName="idcfoprepasse" />
+                <ScalarProperty Name="tpcalculofecp" ColumnName="tpcalculofecp" />
+                <ScalarProperty Name="vlaliqfecp" ColumnName="vlaliqfecp" />
+                <ScalarProperty Name="vltotalfecp" ColumnName="vltotalfecp" />
+                <ScalarProperty Name="vlbasefecp" ColumnName="vlbasefecp" />
+                <ScalarProperty Name="vlaliqcofinsrepasse" ColumnName="vlaliqcofinsrepasse" />
+                <ScalarProperty Name="vlaliqpisrepasse" ColumnName="vlaliqpisrepasse" />
+                <ScalarProperty Name="vlaliqreducaocofinsrepasse" ColumnName="vlaliqreducaocofinsrepasse" />
+                <ScalarProperty Name="vlaliqreducaopisrepasse" ColumnName="vlaliqreducaopisrepasse" />
+                <ScalarProperty Name="idfundamentolegalpiscofins" ColumnName="idfundamentolegalpiscofins" />
+                <ScalarProperty Name="tpregimetributacaopiscofins" ColumnName="tpregimetributacaopiscofins" />
+                <ScalarProperty Name="idmoedadesconto" ColumnName="idmoedadesconto" />
+                <ScalarProperty Name="vltotaldescontodolar" ColumnName="vltotaldescontodolar" />
+                <ScalarProperty Name="vltotaldescontommerc" ColumnName="vltotaldescontommerc" />
+                <ScalarProperty Name="vltotaldescontomnac" ColumnName="vltotaldescontomnac" />
+                <ScalarProperty Name="vltotaldescontomneg" ColumnName="vltotaldescontomneg" />
+                <ScalarProperty Name="vltotaltxsiscomex" ColumnName="vltotaltxsiscomex" />
+                <ScalarProperty Name="vltotalbasepiscofins" ColumnName="vltotalbasepiscofins" />
+                <ScalarProperty Name="vltotacofins" ColumnName="vltotacofins" />
+                <ScalarProperty Name="vltotalpis" ColumnName="vltotalpis" />
+                <ScalarProperty Name="vltotalpiscofins" ColumnName="vltotalpiscofins" />
+                <ScalarProperty Name="tpcontrolecfop" ColumnName="tpcontrolecfop" />
+                <ScalarProperty Name="sntrazerpiscofinstxcompl" ColumnName="sntrazerpiscofinstxcompl" />
+                <ScalarProperty Name="tprateiopesoliquido" ColumnName="tprateiopesoliquido" />
+                <ScalarProperty Name="snrateiopesoliquido" ColumnName="snrateiopesoliquido" />
+                <ScalarProperty Name="vlpercpesobrutopesoliquido" ColumnName="vlpercpesobrutopesoliquido" />
+                <ScalarProperty Name="sngerarpliquidodopesobruto" ColumnName="sngerarpliquidodopesobruto" />
+                <ScalarProperty Name="vlpercreducaoiirepasse" ColumnName="vlpercreducaoiirepasse" />
+                <ScalarProperty Name="tppagtoparcelascambiorepasse" ColumnName="tppagtoparcelascambiorepasse" />
+                <ScalarProperty Name="nrprocessosiscomex" ColumnName="nrprocessosiscomex" />
+                <ScalarProperty Name="vltotaldeducoesmneg" ColumnName="vltotaldeducoesmneg" />
+                <ScalarProperty Name="vltotalacrescimosmneg" ColumnName="vltotalacrescimosmneg" />
+                <ScalarProperty Name="snseguroembutidoitens" ColumnName="snseguroembutidoitens" />
+                <ScalarProperty Name="snfreteembutidoitens" ColumnName="snfreteembutidoitens" />
+                <ScalarProperty Name="tpperiodocambiorepasse" ColumnName="tpperiodocambiorepasse" />
+                <ScalarProperty Name="vlqtdeperiodocambiorepasse" ColumnName="vlqtdeperiodocambiorepasse" />
+                <ScalarProperty Name="vlqtdeparcelascambiorepasse" ColumnName="vlqtdeparcelascambiorepasse" />
+                <ScalarProperty Name="idpaisorigemrepasse" ColumnName="idpaisorigemrepasse" />
+                <ScalarProperty Name="idpaisaquisicaorepasse" ColumnName="idpaisaquisicaorepasse" />
+                <ScalarProperty Name="idpessoafabricanterepasse" ColumnName="idpessoafabricanterepasse" />
+                <ScalarProperty Name="idpessoaexportadorrepasse" ColumnName="idpessoaexportadorrepasse" />
+                <ScalarProperty Name="tpfabricexpo" ColumnName="tpfabricexpo" />
+                <ScalarProperty Name="vltotalcambio" ColumnName="vltotalcambio" />
+                <ScalarProperty Name="idfundamentolegalicms" ColumnName="idfundamentolegalicms" />
+                <ScalarProperty Name="tpregimetributacaoicms" ColumnName="tpregimetributacaoicms" />
+                <ScalarProperty Name="dtretificacao" ColumnName="dtretificacao" />
+                <ScalarProperty Name="tpmotivoretificacao" ColumnName="tpmotivoretificacao" />
+                <ScalarProperty Name="nrseqretificacao" ColumnName="nrseqretificacao" />
+                <ScalarProperty Name="idinstituicaofinanceira" ColumnName="idinstituicaofinanceira" />
+                <ScalarProperty Name="vltotaldeducoesmnac" ColumnName="vltotaldeducoesmnac" />
+                <ScalarProperty Name="vltotalacrescimosmnac" ColumnName="vltotalacrescimosmnac" />
+                <ScalarProperty Name="dtimpressaoicms" ColumnName="dtimpressaoicms" />
+                <ScalarProperty Name="snimpressaoicms" ColumnName="snimpressaoicms" />
+                <ScalarProperty Name="tpimpressaoicms" ColumnName="tpimpressaoicms" />
+                <ScalarProperty Name="nragenciatributos" ColumnName="nragenciatributos" />
+                <ScalarProperty Name="nrbancotributos" ColumnName="nrbancotributos" />
+                <ScalarProperty Name="nrcontapagtotributos" ColumnName="nrcontapagtotributos" />
+                <ScalarProperty Name="vltotalbasereducaoicms" ColumnName="vltotalbasereducaoicms" />
+                <ScalarProperty Name="vltotalbaseicms" ColumnName="vltotalbaseicms" />
+                <ScalarProperty Name="vltotalicms" ColumnName="vltotalicms" />
+                <ScalarProperty Name="tpformaseguro" ColumnName="tpformaseguro" />
+                <ScalarProperty Name="tpbaseseguro" ColumnName="tpbaseseguro" />
+                <ScalarProperty Name="dtultalteracao" ColumnName="dtultalteracao" />
+                <ScalarProperty Name="vltotalantidump" ColumnName="vltotalantidump" />
+                <ScalarProperty Name="vltotalipi" ColumnName="vltotalipi" />
+                <ScalarProperty Name="vltotalii" ColumnName="vltotalii" />
+                <ScalarProperty Name="vlpercseguromle" ColumnName="vlpercseguromle" />
+                <ScalarProperty Name="idmoedadespesa" ColumnName="idmoedadespesa" />
+                <ScalarProperty Name="vltotaldespesadolar" ColumnName="vltotaldespesadolar" />
+                <ScalarProperty Name="vltotaldespesammerc" ColumnName="vltotaldespesammerc" />
+                <ScalarProperty Name="vltotaldespesamneg" ColumnName="vltotaldespesamneg" />
+                <ScalarProperty Name="vltotaldespesamnac" ColumnName="vltotaldespesamnac" />
+                <ScalarProperty Name="mmcomplementarautomatico" ColumnName="mmcomplementarautomatico" />
+                <ScalarProperty Name="mmcomplementarmanual" ColumnName="mmcomplementarmanual" />
+                <ScalarProperty Name="txcomplementarautomatico" ColumnName="txcomplementarautomatico" />
+                <ScalarProperty Name="txcomplementarmanual" ColumnName="txcomplementarmanual" />
+                <ScalarProperty Name="vlqtdeadicoes" ColumnName="vlqtdeadicoes" />
+                <ScalarProperty Name="vlpercreducaoicmsrepasse" ColumnName="vlpercreducaoicmsrepasse" />
+                <ScalarProperty Name="vlaliqicmsrepasse" ColumnName="vlaliqicmsrepasse" />
+                <ScalarProperty Name="vlperccomissao" ColumnName="vlperccomissao" />
+                <ScalarProperty Name="vlrof" ColumnName="vlrof" />
+                <ScalarProperty Name="nrrof" ColumnName="nrrof" />
+                <ScalarProperty Name="nrpracapagtocambio" ColumnName="nrpracapagtocambio" />
+                <ScalarProperty Name="nrpracacomissao" ColumnName="nrpracacomissao" />
+                <ScalarProperty Name="nridentificacaocomissao" ColumnName="nridentificacaocomissao" />
+                <ScalarProperty Name="nrdeclaracaoimportacao" ColumnName="nrdeclaracaoimportacao" />
+                <ScalarProperty Name="nrprotocoloimportacao" ColumnName="nrprotocoloimportacao" />
+                <ScalarProperty Name="nrcontratocambio" ColumnName="nrcontratocambio" />
+                <ScalarProperty Name="nrcompradorme" ColumnName="nrcompradorme" />
+                <ScalarProperty Name="nrbancopagamento" ColumnName="nrbancopagamento" />
+                <ScalarProperty Name="nrbancocomissao" ColumnName="nrbancocomissao" />
+                <ScalarProperty Name="snmultaiirepasse" ColumnName="snmultaiirepasse" />
+                <ScalarProperty Name="snrepassadodadoscambio" ColumnName="snrepassadodadoscambio" />
+                <ScalarProperty Name="snrepassadodadosadicao" ColumnName="snrepassadodadosadicao" />
+                <ScalarProperty Name="snratearseguroitens" ColumnName="snratearseguroitens" />
+                <ScalarProperty Name="snratearfreteitens" ColumnName="snratearfreteitens" />
+                <ScalarProperty Name="snoperacaofundap" ColumnName="snoperacaofundap" />
+                <ScalarProperty Name="snmultimodal" ColumnName="snmultimodal" />
+                <ScalarProperty Name="snmoedaunica" ColumnName="snmoedaunica" />
+                <ScalarProperty Name="snmoedanacional" ColumnName="snmoedanacional" />
+                <ScalarProperty Name="dttransmissaodi" ColumnName="dttransmissaodi" />
+                <ScalarProperty Name="dtregistrodi" ColumnName="dtregistrodi" />
+                <ScalarProperty Name="tpvinculacompradorvendedor" ColumnName="tpvinculacompradorvendedor" />
+                <ScalarProperty Name="tputilizacaocarga" ColumnName="tputilizacaocarga" />
+                <ScalarProperty Name="idurfdespacho" ColumnName="idurfdespacho" />
+                <ScalarProperty Name="idurfentrada" ColumnName="idurfentrada" />
+                <ScalarProperty Name="tpmanifesto" ColumnName="tpmanifesto" />
+                <ScalarProperty Name="tpdeclaracao" ColumnName="tpdeclaracao" />
+                <ScalarProperty Name="tpdocumentocarga" ColumnName="tpdocumentocarga" />
+                <ScalarProperty Name="tpcontratacaooperacaocambial" ColumnName="tpcontratacaooperacaocambial" />
+                <ScalarProperty Name="idsetorarmazem" ColumnName="idsetorarmazem" />
+                <ScalarProperty Name="tpregimetributacaoipirepasse" ColumnName="tpregimetributacaoipirepasse" />
+                <ScalarProperty Name="tpregimetributacaoiirepasse" ColumnName="tpregimetributacaoiirepasse" />
+                <ScalarProperty Name="idrecintoalfandegado" ColumnName="idrecintoalfandegado" />
+                <ScalarProperty Name="idpaisprocedencia" ColumnName="idpaisprocedencia" />
+                <ScalarProperty Name="idmotivosemcobertura" ColumnName="idmotivosemcobertura" />
+                <ScalarProperty Name="idmodalidadepagamento" ColumnName="idmodalidadepagamento" />
+                <ScalarProperty Name="tpmodalidadedespacho" ColumnName="tpmodalidadedespacho" />
+                <ScalarProperty Name="idmetodovaloracao" ColumnName="idmetodovaloracao" />
+                <ScalarProperty Name="idfundamentolegalii" ColumnName="idfundamentolegalii" />
+                <ScalarProperty Name="tpformapagamento" ColumnName="tpformapagamento" />
+                <ScalarProperty Name="nrdestaquencm" ColumnName="nrdestaquencm" />
+                <ScalarProperty Name="idpessoaadquirente" ColumnName="idpessoaadquirente" />
+                <ScalarProperty Name="tpimportacao" ColumnName="tpimportacao" />
+                <ScalarProperty Name="tpcoberturacambial" ColumnName="tpcoberturacambial" />
+                <ScalarProperty Name="tpaplicacaomercadoria" ColumnName="tpaplicacaomercadoria" />
+                <ScalarProperty Name="nridentificacaousuario" ColumnName="nridentificacaousuario" />
+                <ScalarProperty Name="iddicapa" ColumnName="iddicapa" />
+                <ScalarProperty Name="idprocesso" ColumnName="idprocesso" />
+                <ScalarProperty Name="CD_PROCESSO_IMPORTACAO" ColumnName="CD_PROCESSO_IMPORTACAO" />
+                <ScalarProperty Name="CD_DICAPA" ColumnName="CD_DICAPA" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DUIMP_DIAGNOSTICO">
+            <EntityTypeMapping TypeName="Model1.DUIMP_DIAGNOSTICO">
+              <MappingFragment StoreEntitySet="DUIMP_DIAGNOSTICO">
+                <ScalarProperty Name="DT_CADASTRO" ColumnName="DT_CADASTRO" />
+                <ScalarProperty Name="CD_USUARIO" ColumnName="CD_USUARIO" />
+                <ScalarProperty Name="DS_SITUACAO" ColumnName="DS_SITUACAO" />
+                <ScalarProperty Name="DS_VERSAO" ColumnName="DS_VERSAO" />
+                <ScalarProperty Name="DS_MESSAGE" ColumnName="DS_MESSAGE" />
+                <ScalarProperty Name="CD_DICAPA" ColumnName="CD_DICAPA" />
+                <ScalarProperty Name="CD_PROCESSO" ColumnName="CD_PROCESSO" />
+                <ScalarProperty Name="CD_DIAGNOSTICO" ColumnName="CD_DIAGNOSTICO" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DUIMP_DIAGNOSTICO_ITEM">
+            <EntityTypeMapping TypeName="Model1.DUIMP_DIAGNOSTICO_ITEM">
+              <MappingFragment StoreEntitySet="DUIMP_DIAGNOSTICO_ITEM">
+                <ScalarProperty Name="DT_CADASTRO" ColumnName="DT_CADASTRO" />
+                <ScalarProperty Name="DT_GERACAO" ColumnName="DT_GERACAO" />
+                <ScalarProperty Name="IC_ORIGEM_ERRO_ALERTA" ColumnName="IC_ORIGEM_ERRO_ALERTA" />
+                <ScalarProperty Name="CODIGO_ITEM" ColumnName="CODIGO_ITEM" />
+                <ScalarProperty Name="NM_ITEM" ColumnName="NM_ITEM" />
+                <ScalarProperty Name="NM_TIPO_ITEM" ColumnName="NM_TIPO_ITEM" />
+                <ScalarProperty Name="NM_SITUACAO" ColumnName="NM_SITUACAO" />
+                <ScalarProperty Name="CD_DIAGNOSTICO" ColumnName="CD_DIAGNOSTICO" />
+                <ScalarProperty Name="CD_DIAGNOSTICO_ITEM" ColumnName="CD_DIAGNOSTICO_ITEM" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DUIMP_DIAGNOSTICO_SITUACAO_HISTORICO">
+            <EntityTypeMapping TypeName="Model1.DUIMP_DIAGNOSTICO_SITUACAO_HISTORICO">
+              <MappingFragment StoreEntitySet="DUIMP_DIAGNOSTICO_SITUACAO_HISTORICO">
+                <ScalarProperty Name="CD_DIAGNOSTICO" ColumnName="CD_DIAGNOSTICO" />
+                <ScalarProperty Name="NR_DUIMP" ColumnName="NR_DUIMP" />
+                <ScalarProperty Name="DS_JUSTIFICATIVA" ColumnName="DS_JUSTIFICATIVA" />
+                <ScalarProperty Name="SG_MODO" ColumnName="SG_MODO" />
+                <ScalarProperty Name="DT_ATUALIZADO" ColumnName="DT_ATUALIZADO" />
+                <ScalarProperty Name="DS_RECEBIDO" ColumnName="DS_RECEBIDO" />
+                <ScalarProperty Name="DT_SITUACAO2" ColumnName="DT_SITUACAO2" />
+                <ScalarProperty Name="DS_SITUACAO" ColumnName="DS_SITUACAO" />
+                <ScalarProperty Name="DT_CONSULTA" ColumnName="DT_CONSULTA" />
+                <ScalarProperty Name="DT_SITUACAO" ColumnName="DT_SITUACAO" />
+                <ScalarProperty Name="CD_SITUACAO" ColumnName="CD_SITUACAO" />
+                <ScalarProperty Name="CD_DICAPA" ColumnName="CD_DICAPA" />
+                <ScalarProperty Name="CD_SITUACAO_HISTORICO" ColumnName="CD_SITUACAO_HISTORICO" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LOG_NOTICACAO_DIAGNOSTICO_DUIMP">
+            <EntityTypeMapping TypeName="Model1.LOG_NOTICACAO_DIAGNOSTICO_DUIMP">
+              <MappingFragment StoreEntitySet="LOG_NOTICACAO_DIAGNOSTICO_DUIMP">
+                <ScalarProperty Name="NR_DUIMP" ColumnName="NR_DUIMP" />
+                <ScalarProperty Name="DT_ATUALIZADO" ColumnName="DT_ATUALIZADO" />
+                <ScalarProperty Name="DS_MENSAGEM" ColumnName="DS_MENSAGEM" />
+                <ScalarProperty Name="DT_LOG" ColumnName="DT_LOG" />
+                <ScalarProperty Name="ID_LOG" ColumnName="ID_LOG" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

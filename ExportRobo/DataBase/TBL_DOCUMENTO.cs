@@ -92,6 +92,8 @@ public partial class TBL_DOCUMENTO
 
     public Nullable<int> QTD_CAIXA_XML { get; set; }
 
+    public Nullable<System.DateTime> DT_ENVIO { get; set; }
+
 
 
     public virtual PROCESSOS PROCESSOS { get; set; }

@@ -140,6 +140,8 @@ public partial class USUARIO_CA
 
     public Nullable<bool> IC_PERMITE_FRETE_MARITIMO { get; set; }
 
+    public string CD_STATUS_DOCUMENTACAO_ARRAY { get; set; }
+
 
 
     public virtual ENTIDADE ENTIDADE { get; set; }

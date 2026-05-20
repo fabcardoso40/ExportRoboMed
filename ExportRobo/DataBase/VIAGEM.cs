@@ -40,6 +40,10 @@ public partial class VIAGEM
 
     public Nullable<System.DateTime> DT_ETD { get; set; }
 
+    public Nullable<bool> IC_VIAGEM_OMITIR { get; set; }
+
+    public string CD_NUMERO_VIAGEM_TERMINAL { get; set; }
+
 }
 
 }

@@ -33,6 +33,8 @@ public partial class PROCESSOS
 
         this.TBL_DOCUMENTO = new HashSet<TBL_DOCUMENTO>();
 
+        this.CERTIFICADO_ORIGEM_AC = new HashSet<CERTIFICADO_ORIGEM_AC>();
+
     }
 
 
@@ -486,6 +488,16 @@ public partial class PROCESSOS
 
     public Nullable<System.DateTime> DT_SUSPENSO { get; set; }
 
+    public string NR_PROCESSO_DEX { get; set; }
+
+    public string DS_OBS_CAMBIO { get; set; }
+
+    public Nullable<int> CD_TIPO_BL { get; set; }
+
+    public string DS_OBSERVACAO_DRAFT { get; set; }
+
+    public Nullable<System.DateTime> DT_FINALIZADO { get; set; }
+
 
 
     public virtual ICollection<DUE> DUE { get; set; }
@@ -527,6 +539,8 @@ public partial class PROCESSOS
     public virtual VIATRANS VIATRANS { get; set; }
 
     public virtual ICollection<TBL_DOCUMENTO> TBL_DOCUMENTO { get; set; }
+
+    public virtual ICollection<CERTIFICADO_ORIGEM_AC> CERTIFICADO_ORIGEM_AC { get; set; }
 
 }
 

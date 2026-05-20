@@ -105,6 +105,25 @@
         <EntityTypeShape EntityType="Model1.EMPRESA" Width="1.5" PointX="19.375" PointY="0.75" />
         <EntityTypeShape EntityType="Model1.ATIVIDADES_RECENTES" Width="1.5" PointX="5" PointY="65.25" />
         <AssociationConnector Association="Model1.FK_ATIVIDADES_RECENTES_USUARIO" />
+        <EntityTypeShape EntityType="Model1.CERTIFICADO_ORIGEM_AC" Width="1.5" PointX="9" PointY="45" />
+        <AssociationConnector Association="Model1.FK_CERTIFICADO_ORIGEM_AC_PROCESSO" />
+        <EntityTypeShape EntityType="Model1.TRATAMENTOSTRIBUTARIOS_APLICANCM" Width="1.5" PointX="19.375" PointY="10.75" />
+        <EntityTypeShape EntityType="Model1.TRATAMENTOSTRIBUTARIOS_APLICAPAIS" Width="1.5" PointX="19.375" PointY="13.75" />
+        <EntityTypeShape EntityType="Model1.TRATAMENTOSTRIBUTARIOS_EXCETUANCM" Width="1.5" PointX="19.375" PointY="16.75" />
+        <EntityTypeShape EntityType="Model1.TRATAMENTOSTRIBUTARIOS_EXCETUAPAIS" Width="1.5" PointX="19.375" PointY="19.75" />
+        <EntityTypeShape EntityType="Model1.TRATAMENTOSTRIBUTARIOS_NCM" Width="1.5" PointX="11.375" PointY="20.75" />
+        <EntityTypeShape EntityType="Model1.TRATAMENTOSTRIBUTARIOS_PAISESBLOCOS" Width="1.5" PointX="13.375" PointY="20.75" />
+        <EntityTypeShape EntityType="Model1.TRATAMENTOSTRIBUTARIOSIMPORTACAO" Width="1.5" PointX="15.375" PointY="20.75" />
+        <EntityTypeShape EntityType="Model1.TRATAMENTOSTRIBUTARIOS_APLICABLOCO" Width="1.5" PointX="21.375" PointY="0.75" />
+        <EntityTypeShape EntityType="Model1.TRATAMENTOSTRIBUTARIOS_ATRIBUTO" Width="1.5" PointX="21.375" PointY="3.75" />
+        <EntityTypeShape EntityType="Model1.TRATAMENTOSTRIBUTARIOS_EXCETUABLOCO" Width="1.5" PointX="21.375" PointY="7.75" />
+        <EntityTypeShape EntityType="Model1.TRATAMENTOSTRIBUTARIOS_MERCADORIA" Width="1.5" PointX="21.375" PointY="10.75" />
+        <EntityTypeShape EntityType="Model1.TRATAMENTOSTRIBUTARIOS_TRATAMENTOTRIBUTARIO" Width="1.5" PointX="21.375" PointY="13.75" />
+        <EntityTypeShape EntityType="Model1.dicapa" Width="1.5" PointX="21.375" PointY="18.75" />
+        <EntityTypeShape EntityType="Model1.DUIMP_DIAGNOSTICO" Width="1.5" PointX="17.375" PointY="22.75" />
+        <EntityTypeShape EntityType="Model1.DUIMP_DIAGNOSTICO_ITEM" Width="1.5" PointX="23.375" PointY="0.75" />
+        <EntityTypeShape EntityType="Model1.DUIMP_DIAGNOSTICO_SITUACAO_HISTORICO" Width="1.5" PointX="23.375" PointY="4.75" />
+        <EntityTypeShape EntityType="Model1.LOG_NOTICACAO_DIAGNOSTICO_DUIMP" Width="1.5" PointX="23.375" PointY="9.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

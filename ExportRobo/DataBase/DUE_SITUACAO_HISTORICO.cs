@@ -20,7 +20,7 @@ public partial class DUE_SITUACAO_HISTORICO
 
     public int CD_SITUACAO_HISTORICO { get; set; }
 
-    public int CD_DUE { get; set; }
+    public int? CD_DUE { get; set; }
 
     public int CD_SITUACAO { get; set; }
 

@@ -74,6 +74,10 @@ public partial class PAIS
 
     public Nullable<int> IC_MERCOSUL { get; set; }
 
+    public Nullable<int> QTD_DIAS_ALERTA { get; set; }
+
+    public Nullable<int> QTD_DIAS_VISTORIA { get; set; }
+
 }
 
 }

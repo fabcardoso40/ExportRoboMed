@@ -22,10 +22,10 @@ namespace ExportRobo
         private Thread trd;
         
         static Boolean bACS = true;
-        static Boolean bAverbado = false;
-        static Boolean bWebHooks = false;
+        static Boolean bAverbado = true;
+        static Boolean bWebHooks = true;
         static Boolean bDeadLine = false;
-        static Boolean bLPCO = false;
+        static Boolean bLPCO = true;
         static Boolean bLPCO2 = false;
         static Boolean bDiagnostico = true;
 
@@ -48,7 +48,7 @@ namespace ExportRobo
 
             //tarefaWebHooksDiagnosticoDUImp();
 
-            tmrACS_Tick(null, null);
+            //tmrACS_Tick(null, null);
 
 
             /*
@@ -447,12 +447,12 @@ namespace ExportRobo
                 //Envia e-mail informando que iniciou a consulta
 
                 Email email = new Email();
-                email.EnviaEmailAverbado("fabriciocardoso@sateldespachos.com.br;eduardo@sateldespachos.com.br", "Iniciado consulta averbado", "Início da consulta DUE averbadas: " + string.Format("{0:HH:mm}", DateTime.Now));
+                //email.EnviaEmailAverbado("fabricio.cardoso@mdlcomex.com.br", "Iniciado consulta averbado", "Início da consulta DUE averbadas: " + string.Format("{0:HH:mm}", DateTime.Now));
                 string str = "";
                 foreach (var conteudo in lista)
                 {
-                    if (bDeadLine == false)
-                        break;
+                    //if (bDeadLine == false)
+                    //    break;
                     //label3.Text = "Consultando por Deadline: " + conteudo.NR_DUE + " (" + progresso.Value.ToString() + " de " + total.ToString() + ")";
                     str = "Consultando por Averbados: " + conteudo.NR_DUE + " (" + n.ToString() + " de " + total.ToString() + ")";
                     strAux = " (" + conteudo.NR_DUE + " (" + n.ToString() + " de " + total.ToString() + "))";
@@ -487,7 +487,7 @@ namespace ExportRobo
                 bAverbado = true;
                 SetControlPropertyValue(progressBar3, "value", 0);
                 //enviar e-mail informando que acabou a consulta
-                email.EnviaEmailAverbado("fabriciocardoso@sateldespachos.com.br;eduardo@sateldespachos.com.br", "Terminado consulta DUE averbada", "Termino consulta DUE averbadas: " + string.Format("{0:HH:mm}", DateTime.Now));
+                //email.EnviaEmailAverbado("fabricio.cardoso@mdlcomex.com.br", "Terminado consulta DUE averbada", "Termino consulta DUE averbadas: " + string.Format("{0:HH:mm}", DateTime.Now));
             }
             catch (Exception ex)
             {
@@ -769,7 +769,7 @@ namespace ExportRobo
             {
                 tmrAverbado.Enabled = false;
                 //tmrAverbado.Interval = 300000;
-                tmrAverbado.Interval = 1000;
+                //tmrAverbado.Interval = 1000;
                 bAverbado = false;
                 tmrAverbado.Enabled = true;
                 Thread trd = new Thread(new ThreadStart(this.Tarefa2));
@@ -993,7 +993,7 @@ namespace ExportRobo
         private void enviarTesteLPCOToolStripMenuItem_Click(object sender, EventArgs e)
         {
             Email email = new Email();
-            email.EnviaEmailLPCO("fabriciocardoso@sateldespachos.com.br", "RESPOSTA_EXIGENCIA", DateTime.Now, "E2300577590", null, "");
+            email.EnviaEmailLPCO("fabricio.cardoso@mdlcomex.com.br", "RESPOSTA_EXIGENCIA", DateTime.Now, "E2300577590", null, "");
         }
 
         private void pnlTotalDUE_Paint(object sender, PaintEventArgs e)

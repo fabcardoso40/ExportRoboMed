@@ -115,6 +115,7 @@
             // 
             // contextMenuStrip1
             // 
+            this.contextMenuStrip1.ImageScalingSize = new System.Drawing.Size(24, 24);
             this.contextMenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.abrirToolStripMenuItem,
             this.sairToolStripMenuItem});
@@ -150,10 +151,12 @@
             // 
             // menuStrip1
             // 
+            this.menuStrip1.ImageScalingSize = new System.Drawing.Size(24, 24);
             this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.menuToolStripMenuItem});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
+            this.menuStrip1.Padding = new System.Windows.Forms.Padding(4, 1, 0, 1);
             this.menuStrip1.Size = new System.Drawing.Size(715, 24);
             this.menuStrip1.TabIndex = 0;
             this.menuStrip1.Text = "menuStrip1";
@@ -166,7 +169,7 @@
             this.testarEnvioMinervaToolStripMenuItem,
             this.enviarTesteLPCOToolStripMenuItem});
             this.menuToolStripMenuItem.Name = "menuToolStripMenuItem";
-            this.menuToolStripMenuItem.Size = new System.Drawing.Size(50, 20);
+            this.menuToolStripMenuItem.Size = new System.Drawing.Size(50, 22);
             this.menuToolStripMenuItem.Text = "Menu";
             // 
             // pararConsultaToolStripMenuItem
@@ -235,52 +238,54 @@
             // 
             this.dgLpco.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgLpco.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.dgLpco.Location = new System.Drawing.Point(0, -128);
+            this.dgLpco.Location = new System.Drawing.Point(0, -136);
             this.dgLpco.Name = "dgLpco";
+            this.dgLpco.RowHeadersWidth = 62;
             this.dgLpco.Size = new System.Drawing.Size(701, 128);
             this.dgLpco.TabIndex = 7;
             // 
             // statusStrip1
             // 
+            this.statusStrip1.ImageScalingSize = new System.Drawing.Size(24, 24);
             this.statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.toolStatus,
             this.progresso,
             this.statusTempo,
             this.lblConsultas,
             this.lblUltimaConsulta});
-            this.statusStrip1.Location = new System.Drawing.Point(0, 0);
+            this.statusStrip1.Location = new System.Drawing.Point(0, -8);
             this.statusStrip1.Name = "statusStrip1";
-            this.statusStrip1.Size = new System.Drawing.Size(701, 22);
+            this.statusStrip1.Size = new System.Drawing.Size(701, 30);
             this.statusStrip1.TabIndex = 6;
             this.statusStrip1.Text = "statusStrip1";
             // 
             // toolStatus
             // 
             this.toolStatus.Name = "toolStatus";
-            this.toolStatus.Size = new System.Drawing.Size(93, 17);
+            this.toolStatus.Size = new System.Drawing.Size(93, 25);
             this.toolStatus.Text = "Consulta parada";
             // 
             // progresso
             // 
             this.progresso.Name = "progresso";
-            this.progresso.Size = new System.Drawing.Size(300, 16);
+            this.progresso.Size = new System.Drawing.Size(300, 24);
             // 
             // statusTempo
             // 
             this.statusTempo.Name = "statusTempo";
-            this.statusTempo.Size = new System.Drawing.Size(44, 17);
+            this.statusTempo.Size = new System.Drawing.Size(44, 25);
             this.statusTempo.Text = "Tempo";
             // 
             // lblConsultas
             // 
             this.lblConsultas.Name = "lblConsultas";
-            this.lblConsultas.Size = new System.Drawing.Size(59, 17);
+            this.lblConsultas.Size = new System.Drawing.Size(59, 25);
             this.lblConsultas.Text = "Consultas";
             // 
             // lblUltimaConsulta
             // 
             this.lblUltimaConsulta.Name = "lblUltimaConsulta";
-            this.lblUltimaConsulta.Size = new System.Drawing.Size(121, 17);
+            this.lblUltimaConsulta.Size = new System.Drawing.Size(121, 25);
             this.lblUltimaConsulta.Text = "Log última consulta...";
             // 
             // dgDUE
@@ -289,6 +294,7 @@
             this.dgDUE.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgDUE.Location = new System.Drawing.Point(0, 0);
             this.dgDUE.Name = "dgDUE";
+            this.dgDUE.RowHeadersWidth = 62;
             this.dgDUE.Size = new System.Drawing.Size(701, 22);
             this.dgDUE.TabIndex = 5;
             this.dgDUE.RowPrePaint += new System.Windows.Forms.DataGridViewRowPrePaintEventHandler(this.dgDUE_RowPrePaint);
@@ -656,16 +662,19 @@
             // 
             // tmrAverbado
             // 
-            this.tmrAverbado.Interval = 3000;
+            this.tmrAverbado.Enabled = true;
+            this.tmrAverbado.Interval = 7200000;
             this.tmrAverbado.Tick += new System.EventHandler(this.tmrAverbado_Tick);
             // 
             // tmrLPCO
             // 
+            this.tmrLPCO.Enabled = true;
             this.tmrLPCO.Interval = 3000;
             this.tmrLPCO.Tick += new System.EventHandler(this.tmrLPCO_Tick);
             // 
             // tmrWebHooks
             // 
+            this.tmrWebHooks.Enabled = true;
             this.tmrWebHooks.Interval = 3000;
             this.tmrWebHooks.Tick += new System.EventHandler(this.tmrWebHooks_Tick);
             // 
@@ -677,7 +686,7 @@
             // tmrACS
             // 
             this.tmrACS.Enabled = true;
-            this.tmrACS.Interval = 900000;
+            this.tmrACS.Interval = 180000;
             this.tmrACS.Tick += new System.EventHandler(this.tmrACS_Tick);
             // 
             // tmrDiagnosticoDUIMP
@@ -780,7 +789,6 @@
         private System.Windows.Forms.ToolStripStatusLabel lblUltimaConsulta;
         private System.Windows.Forms.Label lblWebHooks;
         private System.Windows.Forms.ProgressBar progressWebHooks;
-        private System.Windows.Forms.Timer tmrWebHooks;
         private System.Windows.Forms.Timer tmrLPCOManual;
         private System.Windows.Forms.ToolStripMenuItem testarEnvioMinervaToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem enviarTesteLPCOToolStripMenuItem;
@@ -793,6 +801,7 @@
         private System.Windows.Forms.Timer tmrDiagnosticoDUIMP;
         private System.Windows.Forms.Label lblDiagnosticoDUIMP;
         private System.Windows.Forms.ProgressBar pgDiagnosticoDUIMP;
+        private System.Windows.Forms.Timer tmrWebHooks;
     }
 }
 

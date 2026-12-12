@@ -56,6 +56,22 @@ public partial class LOCAIS
 
     public string LONGITUDE { get; set; }
 
+    public string CD_PAIS_INTTRA { get; set; }
+
+    public string NM_CIDADE_ACENTO { get; set; }
+
+    public string CD_SUB_DIVISAO { get; set; }
+
+    public string DS_FUNCAO { get; set; }
+
+    public string DS_STATUS { get; set; }
+
+    public Nullable<int> DT_ALTERACAO { get; set; }
+
+    public string CD_IATA { get; set; }
+
+    public string DS_OBS_UNECE { get; set; }
+
 
 
     public virtual ICollection<PROCESSOS> PROCESSOS { get; set; }

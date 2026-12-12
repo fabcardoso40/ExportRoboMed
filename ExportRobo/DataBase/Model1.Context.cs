@@ -166,6 +166,8 @@ public partial class Model1Container : DbContext
 
     public DbSet<LOG_NOTICACAO_DIAGNOSTICO_DUIMP> LOG_NOTICACAO_DIAGNOSTICO_DUIMP { get; set; }
 
+    public DbSet<PROCESSO_DUE_NF_LPCO> PROCESSO_DUE_NF_LPCO { get; set; }
+
 }
 
 }

@@ -55,6 +55,14 @@
           <Property Name="IC_PESO_LIQUIDO" Type="bit" />
           <Property Name="DESTINO_AC" Type="varchar(max)" />
           <Property Name="STATUS_CERTIFICADO" Type="varchar(max)" />
+          <Property Name="DT_SOLICITA_VALIDACAO" Type="datetime" />
+          <Property Name="IC_CONSIGNATARIO_OBSERVACAO" Type="bit" />
+          <Property Name="IC_TIPO_FORMATO_DATA" Type="varchar" MaxLength="1" />
+          <Property Name="IC_PORTO_EMBARQUE_OBSERVACAO" Type="bit" />
+          <Property Name="IC_PORTO_DESTINO_OBSERVACAO" Type="bit" />
+          <Property Name="IC_PORTO_DESCARGA_OBSERVACAO" Type="bit" />
+          <Property Name="VL_CERTIFICADO_AC" Type="decimal" Precision="15" Scale="2" />
+          <Property Name="IC_TIPO_FORMATO_PESO" Type="varchar" MaxLength="1" />
         </EntityType>
         <EntityType Name="CONTAINER">
           <Key>
@@ -474,6 +482,8 @@
           <Property Name="CD_USUARIO_RUC_MANUAL" Type="int" />
           <Property Name="IC_GERADO_EXTRATO_DUE_DESEMBARADA" Type="int" />
           <Property Name="DT_ENVIO_EXTRATO_DIARIA_DESEMBARACO" Type="datetime" />
+          <Property Name="DT_RECEBIMENTO_NF" Type="datetime" />
+          <Property Name="DS_MOTIVO_RECEB_NF" Type="varchar(max)" />
         </EntityType>
         <EntityType Name="DUE_LOG_ENVIO">
           <Key>
@@ -540,6 +550,17 @@
           <Property Name="CD_DUE_NF_LPCO" Type="int" />
           <Property Name="QTD_NOTA_REFERENCIADA" Type="int" />
           <Property Name="INC_CANCELAMENTO" Type="int" />
+          <Property Name="DS_NOME_EXPORTADOR" Type="varchar" MaxLength="200" />
+          <Property Name="DS_NOME_FANTASIA_EXPORTADOR" Type="varchar" MaxLength="200" />
+          <Property Name="DS_ENDERECO_EXPORTADOR" Type="varchar" MaxLength="300" />
+          <Property Name="DS_NUMERO_ENDERECO_EXPORTADOR" Type="varchar" MaxLength="60" />
+          <Property Name="DS_COMPLEMENTO_ENDERECO_EXPORTADOR" Type="varchar" MaxLength="100" />
+          <Property Name="DS_BAIRRO_EXPORTADOR" Type="varchar" MaxLength="100" />
+          <Property Name="DS_MUNICIPIO_EXPORTADOR" Type="varchar" MaxLength="100" />
+          <Property Name="DS_UF_EXPORTADOR" Type="varchar" MaxLength="2" />
+          <Property Name="DS_CEP_EXPORTADOR" Type="varchar" MaxLength="8" />
+          <Property Name="DS_FONE_EXPORTADOR" Type="varchar" MaxLength="20" />
+          <Property Name="CD_INSC_ESTADUAL_EXPORTADOR" Type="varchar" MaxLength="30" />
         </EntityType>
         <EntityType Name="DUE_NF_ITEM">
           <Key>
@@ -652,6 +673,24 @@
           <Property Name="CD_RESPONSAVEL_LPCO" Type="int" />
           <Property Name="DT_RETORNO_MAPA" Type="datetime" />
           <Property Name="DT_ENTRADA" Type="datetime" />
+          <Property Name="CD_EXPORTADOR" Type="int" />
+          <Property Name="CD_ORGAO_ANUENTE" Type="int" />
+          <Property Name="CD_UNIDADE_MAPA" Type="varchar" MaxLength="20" />
+          <Property Name="STR_VIA_TRANSPORTE" Type="varchar" MaxLength="2" />
+          <Property Name="CD_PROCESSO" Type="int" />
+          <Property Name="DT_CANCELAMENTO" Type="datetime" />
+          <Property Name="CD_USUARIO_CANCELAMENTO" Type="int" />
+          <Property Name="DS_OBS_LPCO" Type="varchar(max)" />
+          <Property Name="CD_STATUS_SITUACAO_LPCO" Type="int" />
+          <Property Name="DT_STATUS_SITUACAO_LPCO" Type="datetime" />
+          <Property Name="DT_ENTRADA_FITO" Type="datetime" />
+          <Property Name="DT_ENTRADA_INSPECAO" Type="datetime" />
+          <Property Name="DT_VISTORIA_INSPECAO" Type="datetime" />
+          <Property Name="DT_CONCLUSAO_INSPECAO" Type="datetime" />
+          <Property Name="CD_RESP_INSPECAO" Type="int" />
+          <Property Name="SG_STATUS" Type="int" />
+          <Property Name="SG_LOCA_INSPECAO" Type="varchar" MaxLength="1" />
+          <Property Name="DS_LOCAL_INSPECAO_OUTROS" Type="varchar(max)" />
         </EntityType>
         <EntityType Name="DUE_SITUACAO">
           <Key>
@@ -777,6 +816,7 @@
           <Property Name="NM_EMAIL_FATURA" Type="varchar" MaxLength="300" />
           <Property Name="DS_SIGLA_PROCESSO_EXP" Type="varchar" MaxLength="6" />
           <Property Name="DS_SIGLA_PROCESSO_IMP" Type="varchar" MaxLength="6" />
+          <Property Name="NM_SIGLA_ARQUIVO_INTTRA" Type="varchar" MaxLength="3" />
         </EntityType>
         <EntityType Name="ENTIDADE">
           <Key>
@@ -890,7 +930,7 @@
           <Property Name="CD_LOCAL" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="STR_CODIGOPAIS" Type="varchar" MaxLength="4" />
           <Property Name="CD_TRI_LOCAL" Type="varchar" MaxLength="4" />
-          <Property Name="NM_CIDADE" Type="varchar" MaxLength="50" />
+          <Property Name="NM_CIDADE" Type="varchar" MaxLength="100" />
           <Property Name="CD_NUMERO_INTTRA" Type="varchar" MaxLength="50" />
           <Property Name="CD_ESTADO" Type="int" />
           <Property Name="DT_CANCELADO" Type="datetime" />
@@ -902,6 +942,14 @@
           <Property Name="DS_SIGLA" Type="varchar" MaxLength="10" />
           <Property Name="LATITUDE" Type="varchar" MaxLength="20" />
           <Property Name="LONGITUDE" Type="varchar" MaxLength="20" />
+          <Property Name="CD_PAIS_INTTRA" Type="varchar" MaxLength="2" />
+          <Property Name="NM_CIDADE_ACENTO" Type="nvarchar" MaxLength="100" />
+          <Property Name="CD_SUB_DIVISAO" Type="varchar" MaxLength="3" />
+          <Property Name="DS_FUNCAO" Type="varchar" MaxLength="8" />
+          <Property Name="DS_STATUS" Type="varchar" MaxLength="2" />
+          <Property Name="DT_ALTERACAO" Type="int" />
+          <Property Name="CD_IATA" Type="varchar" MaxLength="3" />
+          <Property Name="DS_OBS_UNECE" Type="nvarchar" MaxLength="500" />
         </EntityType>
         <EntityType Name="LOG_EMAILS_ENVIADOS">
           <Key>
@@ -1085,6 +1133,8 @@
           <Property Name="CD_GRUPO" Type="int" />
           <Property Name="IC_LEGALIZADO" Type="bit" />
           <Property Name="IC_MERCOSUL" Type="int" />
+          <Property Name="QTD_DIAS_ALERTA" Type="int" />
+          <Property Name="QTD_DIAS_VISTORIA" Type="int" />
         </EntityType>
         <EntityType Name="PARAMETRO">
           <Key>
@@ -1098,6 +1148,14 @@
           <Property Name="SG_MODULO" Type="varchar" MaxLength="3" />
           <Property Name="CD_ENTIDADE" Type="int" />
           <Property Name="VR_PARAMETRO_TEXTO" Type="varchar(max)" />
+        </EntityType>
+        <EntityType Name="PROCESSO_DUE_NF_LPCO">
+          <Key>
+            <PropertyRef Name="CD_INC" />
+          </Key>
+          <Property Name="CD_INC" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CD_PROCESSO" Type="int" Nullable="false" />
+          <Property Name="CD_DUE_NF_LPCO" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="PROCESSO_LOTE">
           <Key>
@@ -1189,6 +1247,8 @@
           <Property Name="DT_CSI" Type="datetime" />
           <Property Name="DT_RETIRADA_VAZIO" Type="datetime" />
           <Property Name="QT_DIAS_FREETIME" Type="int" />
+          <Property Name="CD_FUMIGADORA" Type="int" />
+          <Property Name="CD_CERTIFICADORA" Type="int" />
         </EntityType>
         <EntityType Name="PROCESSORESERVACONTAINER_LPCO">
           <Key>
@@ -1447,6 +1507,18 @@
           <Property Name="CD_TIPO_BL" Type="int" />
           <Property Name="DS_OBSERVACAO_DRAFT" Type="varchar(max)" />
           <Property Name="DT_FINALIZADO" Type="datetime" />
+          <Property Name="IC_PAGAMENTO_BL" Type="varchar" MaxLength="2" />
+          <Property Name="STR_CODIGOESPECIE" Type="varchar" MaxLength="10" />
+          <Property Name="CD_PROCESSO_QUEBRA" Type="int" />
+          <Property Name="CD_TERMINAL_REDEX" Type="int" />
+          <Property Name="CD_ARMAZEM" Type="int" />
+          <Property Name="CD_FUMIGADORA" Type="int" />
+          <Property Name="CD_CERTIFICADORA" Type="int" />
+          <Property Name="DT_CARGA_INICIO" Type="datetime" />
+          <Property Name="DT_CARGA_FIM" Type="datetime" />
+          <Property Name="CD_RESPONSAVEL_TRAFEGO" Type="int" />
+          <Property Name="CD_RESPONSAVEL_DESEMBARACO" Type="int" />
+          <Property Name="CD_RESPONSAVEL_DOCUMENTO" Type="int" />
         </EntityType>
         <EntityType Name="RECIALFA">
           <Key>
@@ -1726,6 +1798,7 @@
           <Property Name="CD_SETOR" Type="int" />
           <Property Name="IC_PERMITE_FRETE_MARITIMO" Type="bit" />
           <Property Name="CD_STATUS_DOCUMENTACAO_ARRAY" Type="varchar" MaxLength="100" />
+          <Property Name="IC_DESCANCELAR_PROCESSO" Type="bit" />
         </EntityType>
         <EntityType Name="VIAGEM">
           <Key>
@@ -1787,7 +1860,7 @@
           <Property Name="CD_VIATRANS_IMPORTACAO" Type="int" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'MDLCOMEX.dbo.VW_LISTA_CONTAINER_LPCO_ROBO_EXP' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'MEDITERRANEAN_PROD.dbo.VW_LISTA_CONTAINER_LPCO_ROBO_EXP' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="VW_LISTA_CONTAINER_LPCO_ROBO_EXP">
           <Key>
             <PropertyRef Name="CD_PROCESSO" />
@@ -2077,18 +2150,6 @@ warning 6002: The table/view 'MDLCOMEX.dbo.VW_LISTA_CONTAINER_LPCO_ROBO_EXP' doe
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_LPCO_SITUACAO_HISTORICO">
-          <End Role="DUE_NF_LPCO" Type="Self.DUE_NF_LPCO" Multiplicity="1" />
-          <End Role="LPCO_SITUACAO_HISTORICO" Type="Self.LPCO_SITUACAO_HISTORICO" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="DUE_NF_LPCO">
-              <PropertyRef Name="CD_DUE_NF_LPCO" />
-            </Principal>
-            <Dependent Role="LPCO_SITUACAO_HISTORICO">
-              <PropertyRef Name="CD_NF_LPCO" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_LPCO_SITUACAO_HISTORICO_SITUACAO">
           <End Role="LPCO_SITUACAO" Type="Self.LPCO_SITUACAO" Multiplicity="1" />
           <End Role="LPCO_SITUACAO_HISTORICO" Type="Self.LPCO_SITUACAO_HISTORICO" Multiplicity="*" />
@@ -2098,6 +2159,18 @@ warning 6002: The table/view 'MDLCOMEX.dbo.VW_LISTA_CONTAINER_LPCO_ROBO_EXP' doe
             </Principal>
             <Dependent Role="LPCO_SITUACAO_HISTORICO">
               <PropertyRef Name="CD_SITUACAO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PROCESSO_DUE_NF_LPCO_PROCESSO">
+          <End Role="PROCESSOS" Type="Self.PROCESSOS" Multiplicity="1" />
+          <End Role="PROCESSO_DUE_NF_LPCO" Type="Self.PROCESSO_DUE_NF_LPCO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PROCESSOS">
+              <PropertyRef Name="CD_PROCESSO" />
+            </Principal>
+            <Dependent Role="PROCESSO_DUE_NF_LPCO">
+              <PropertyRef Name="CD_PROCESSO" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -2179,6 +2252,18 @@ warning 6002: The table/view 'MDLCOMEX.dbo.VW_LISTA_CONTAINER_LPCO_ROBO_EXP' doe
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_PROCESSOS_ARMAZEM_PROCESSO">
+          <End Role="ENTIDADE" Type="Self.ENTIDADE" Multiplicity="0..1" />
+          <End Role="PROCESSOS" Type="Self.PROCESSOS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ENTIDADE">
+              <PropertyRef Name="CD_ENTIDADE" />
+            </Principal>
+            <Dependent Role="PROCESSOS">
+              <PropertyRef Name="CD_ARMAZEM" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_PROCESSOS_CAMARA_COMERCIO">
           <End Role="ENTIDADE" Type="Self.ENTIDADE" Multiplicity="0..1" />
           <End Role="PROCESSOS" Type="Self.PROCESSOS" Multiplicity="*" />
@@ -2200,6 +2285,18 @@ warning 6002: The table/view 'MDLCOMEX.dbo.VW_LISTA_CONTAINER_LPCO_ROBO_EXP' doe
             </Principal>
             <Dependent Role="PROCESSOS">
               <PropertyRef Name="CD_CARTORIO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PROCESSOS_CERTIFICADORA">
+          <End Role="ENTIDADE" Type="Self.ENTIDADE" Multiplicity="0..1" />
+          <End Role="PROCESSOS" Type="Self.PROCESSOS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ENTIDADE">
+              <PropertyRef Name="CD_ENTIDADE" />
+            </Principal>
+            <Dependent Role="PROCESSOS">
+              <PropertyRef Name="CD_CERTIFICADORA" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -2275,6 +2372,18 @@ warning 6002: The table/view 'MDLCOMEX.dbo.VW_LISTA_CONTAINER_LPCO_ROBO_EXP' doe
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_PROCESSOS_FUMIGADORA">
+          <End Role="ENTIDADE" Type="Self.ENTIDADE" Multiplicity="0..1" />
+          <End Role="PROCESSOS" Type="Self.PROCESSOS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ENTIDADE">
+              <PropertyRef Name="CD_ENTIDADE" />
+            </Principal>
+            <Dependent Role="PROCESSOS">
+              <PropertyRef Name="CD_FUMIGADORA" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_PROCESSOS_IMPORTADOR">
           <End Role="ENTIDADE" Type="Self.ENTIDADE" Multiplicity="0..1" />
           <End Role="PROCESSOS" Type="Self.PROCESSOS" Multiplicity="*" />
@@ -2344,6 +2453,18 @@ warning 6002: The table/view 'MDLCOMEX.dbo.VW_LISTA_CONTAINER_LPCO_ROBO_EXP' doe
             </Principal>
             <Dependent Role="PROCESSOS">
               <PropertyRef Name="CD_REPRESENTANTE_CAMBIO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PROCESSOS_TERMINAL_REDEX_PROCESSO">
+          <End Role="ENTIDADE" Type="Self.ENTIDADE" Multiplicity="0..1" />
+          <End Role="PROCESSOS" Type="Self.PROCESSOS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ENTIDADE">
+              <PropertyRef Name="CD_ENTIDADE" />
+            </Principal>
+            <Dependent Role="PROCESSOS">
+              <PropertyRef Name="CD_TERMINAL_REDEX" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -2495,6 +2616,7 @@ warning 6002: The table/view 'MDLCOMEX.dbo.VW_LISTA_CONTAINER_LPCO_ROBO_EXP' doe
           <EntitySet Name="ORIGEM" EntityType="Self.ORIGEM" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PAIS" EntityType="Self.PAIS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PARAMETRO" EntityType="Self.PARAMETRO" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PROCESSO_DUE_NF_LPCO" EntityType="Self.PROCESSO_DUE_NF_LPCO" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PROCESSO_LOTE" EntityType="Self.PROCESSO_LOTE" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PROCESSOEVENTO" EntityType="Self.PROCESSOEVENTO" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PROCESSORESERVA" EntityType="Self.PROCESSORESERVA" Schema="dbo" store:Type="Tables" />
@@ -2633,13 +2755,13 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
             <End Role="GRUPOCLI" EntitySet="GRUPOCLI" />
             <End Role="GRUPOCLI_ENTIDADE" EntitySet="GRUPOCLI_ENTIDADE" />
           </AssociationSet>
-          <AssociationSet Name="FK_LPCO_SITUACAO_HISTORICO" Association="Self.FK_LPCO_SITUACAO_HISTORICO">
-            <End Role="DUE_NF_LPCO" EntitySet="DUE_NF_LPCO" />
-            <End Role="LPCO_SITUACAO_HISTORICO" EntitySet="LPCO_SITUACAO_HISTORICO" />
-          </AssociationSet>
           <AssociationSet Name="FK_LPCO_SITUACAO_HISTORICO_SITUACAO" Association="Self.FK_LPCO_SITUACAO_HISTORICO_SITUACAO">
             <End Role="LPCO_SITUACAO" EntitySet="LPCO_SITUACAO" />
             <End Role="LPCO_SITUACAO_HISTORICO" EntitySet="LPCO_SITUACAO_HISTORICO" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PROCESSO_DUE_NF_LPCO_PROCESSO" Association="Self.FK_PROCESSO_DUE_NF_LPCO_PROCESSO">
+            <End Role="PROCESSOS" EntitySet="PROCESSOS" />
+            <End Role="PROCESSO_DUE_NF_LPCO" EntitySet="PROCESSO_DUE_NF_LPCO" />
           </AssociationSet>
           <AssociationSet Name="FK_PROCESSOEVENTO_EVENTO" Association="Self.FK_PROCESSOEVENTO_EVENTO">
             <End Role="EVENTO" EntitySet="EVENTO" />
@@ -2665,11 +2787,19 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
             <End Role="PROCESSORESERVA" EntitySet="PROCESSORESERVA" />
             <End Role="PROCESSORESERVACONTAINER" EntitySet="PROCESSORESERVACONTAINER" />
           </AssociationSet>
+          <AssociationSet Name="FK_PROCESSOS_ARMAZEM_PROCESSO" Association="Self.FK_PROCESSOS_ARMAZEM_PROCESSO">
+            <End Role="ENTIDADE" EntitySet="ENTIDADE" />
+            <End Role="PROCESSOS" EntitySet="PROCESSOS" />
+          </AssociationSet>
           <AssociationSet Name="FK_PROCESSOS_CAMARA_COMERCIO" Association="Self.FK_PROCESSOS_CAMARA_COMERCIO">
             <End Role="ENTIDADE" EntitySet="ENTIDADE" />
             <End Role="PROCESSOS" EntitySet="PROCESSOS" />
           </AssociationSet>
           <AssociationSet Name="FK_PROCESSOS_CARTORIO" Association="Self.FK_PROCESSOS_CARTORIO">
+            <End Role="ENTIDADE" EntitySet="ENTIDADE" />
+            <End Role="PROCESSOS" EntitySet="PROCESSOS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PROCESSOS_CERTIFICADORA" Association="Self.FK_PROCESSOS_CERTIFICADORA">
             <End Role="ENTIDADE" EntitySet="ENTIDADE" />
             <End Role="PROCESSOS" EntitySet="PROCESSOS" />
           </AssociationSet>
@@ -2697,6 +2827,10 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
             <End Role="ENTIDADE" EntitySet="ENTIDADE" />
             <End Role="PROCESSOS" EntitySet="PROCESSOS" />
           </AssociationSet>
+          <AssociationSet Name="FK_PROCESSOS_FUMIGADORA" Association="Self.FK_PROCESSOS_FUMIGADORA">
+            <End Role="ENTIDADE" EntitySet="ENTIDADE" />
+            <End Role="PROCESSOS" EntitySet="PROCESSOS" />
+          </AssociationSet>
           <AssociationSet Name="FK_PROCESSOS_IMPORTADOR" Association="Self.FK_PROCESSOS_IMPORTADOR">
             <End Role="ENTIDADE" EntitySet="ENTIDADE" />
             <End Role="PROCESSOS" EntitySet="PROCESSOS" />
@@ -2718,6 +2852,10 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
             <End Role="PROCESSO_LOTE" EntitySet="PROCESSO_LOTE" />
           </AssociationSet>
           <AssociationSet Name="FK_PROCESSOS_REPRESENTANTE_CAMBIO" Association="Self.FK_PROCESSOS_REPRESENTANTE_CAMBIO">
+            <End Role="ENTIDADE" EntitySet="ENTIDADE" />
+            <End Role="PROCESSOS" EntitySet="PROCESSOS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PROCESSOS_TERMINAL_REDEX_PROCESSO" Association="Self.FK_PROCESSOS_TERMINAL_REDEX_PROCESSO">
             <End Role="ENTIDADE" EntitySet="ENTIDADE" />
             <End Role="PROCESSOS" EntitySet="PROCESSOS" />
           </AssociationSet>
@@ -3038,6 +3176,27 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <EntitySet Name="DUIMP_DIAGNOSTICO_ITEM" EntityType="Model1.DUIMP_DIAGNOSTICO_ITEM" />
           <EntitySet Name="DUIMP_DIAGNOSTICO_SITUACAO_HISTORICO" EntityType="Model1.DUIMP_DIAGNOSTICO_SITUACAO_HISTORICO" />
           <EntitySet Name="LOG_NOTICACAO_DIAGNOSTICO_DUIMP" EntityType="Model1.LOG_NOTICACAO_DIAGNOSTICO_DUIMP" />
+          <EntitySet Name="PROCESSO_DUE_NF_LPCO" EntityType="Model1.PROCESSO_DUE_NF_LPCO" />
+          <AssociationSet Name="FK_PROCESSOS_ARMAZEM_PROCESSO" Association="Model1.FK_PROCESSOS_ARMAZEM_PROCESSO">
+            <End Role="ENTIDADE" EntitySet="ENTIDADE" />
+            <End Role="PROCESSOS" EntitySet="PROCESSOS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PROCESSOS_CERTIFICADORA" Association="Model1.FK_PROCESSOS_CERTIFICADORA">
+            <End Role="ENTIDADE" EntitySet="ENTIDADE" />
+            <End Role="PROCESSOS" EntitySet="PROCESSOS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PROCESSOS_FUMIGADORA" Association="Model1.FK_PROCESSOS_FUMIGADORA">
+            <End Role="ENTIDADE" EntitySet="ENTIDADE" />
+            <End Role="PROCESSOS" EntitySet="PROCESSOS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PROCESSOS_TERMINAL_REDEX_PROCESSO" Association="Model1.FK_PROCESSOS_TERMINAL_REDEX_PROCESSO">
+            <End Role="ENTIDADE" EntitySet="ENTIDADE" />
+            <End Role="PROCESSOS" EntitySet="PROCESSOS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PROCESSO_DUE_NF_LPCO_PROCESSO" Association="Model1.FK_PROCESSO_DUE_NF_LPCO_PROCESSO">
+            <End Role="PROCESSOS" EntitySet="PROCESSOS" />
+            <End Role="PROCESSO_DUE_NF_LPCO" EntitySet="PROCESSO_DUE_NF_LPCO" />
+          </AssociationSet>
         </EntityContainer>
         <EntityType Name="DUE">
           <Key>
@@ -3126,6 +3285,8 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <Property Name="CD_USUARIO_RUC_MANUAL" Type="Int32" />
           <Property Name="IC_GERADO_EXTRATO_DUE_DESEMBARADA" Type="Int32" />
           <Property Name="DT_ENVIO_EXTRATO_DIARIA_DESEMBARACO" Type="DateTime" Precision="3" />
+          <Property Name="DT_RECEBIMENTO_NF" Type="DateTime" Precision="3" />
+          <Property Name="DS_MOTIVO_RECEB_NF" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="DUE_LOG_ENVIO">
           <Key>
@@ -3197,6 +3358,17 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <Property Name="QTD_NOTA_REFERENCIADA" Type="Int32" />
           <NavigationProperty Name="DUE_NF_ITEM" Relationship="Model1.FK_DUE_NF_ITEM_NF" FromRole="DUE_NF" ToRole="DUE_NF_ITEM" />
           <Property Name="INC_CANCELAMENTO" Type="Int32" />
+          <Property Name="DS_NOME_EXPORTADOR" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="DS_NOME_FANTASIA_EXPORTADOR" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="DS_ENDERECO_EXPORTADOR" Type="String" MaxLength="300" FixedLength="false" Unicode="false" />
+          <Property Name="DS_NUMERO_ENDERECO_EXPORTADOR" Type="String" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Name="DS_COMPLEMENTO_ENDERECO_EXPORTADOR" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="DS_BAIRRO_EXPORTADOR" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="DS_MUNICIPIO_EXPORTADOR" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="DS_UF_EXPORTADOR" Type="String" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Name="DS_CEP_EXPORTADOR" Type="String" MaxLength="8" FixedLength="false" Unicode="false" />
+          <Property Name="DS_FONE_EXPORTADOR" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="CD_INSC_ESTADUAL_EXPORTADOR" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="DUE_NF_ITEM_LPCO">
           <Key>
@@ -3523,6 +3695,23 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <Property Name="DS_OBSERVACAO_DRAFT" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="DT_FINALIZADO" Type="DateTime" Precision="3" />
           <NavigationProperty Name="CERTIFICADO_ORIGEM_AC" Relationship="Model1.FK_CERTIFICADO_ORIGEM_AC_PROCESSO" FromRole="PROCESSOS" ToRole="CERTIFICADO_ORIGEM_AC" />
+          <Property Name="IC_PAGAMENTO_BL" Type="String" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Name="STR_CODIGOESPECIE" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="CD_PROCESSO_QUEBRA" Type="Int32" />
+          <Property Name="CD_TERMINAL_REDEX" Type="Int32" />
+          <Property Name="CD_ARMAZEM" Type="Int32" />
+          <Property Name="CD_FUMIGADORA" Type="Int32" />
+          <Property Name="CD_CERTIFICADORA" Type="Int32" />
+          <Property Name="DT_CARGA_INICIO" Type="DateTime" Precision="3" />
+          <Property Name="DT_CARGA_FIM" Type="DateTime" Precision="3" />
+          <Property Name="CD_RESPONSAVEL_TRAFEGO" Type="Int32" />
+          <Property Name="CD_RESPONSAVEL_DESEMBARACO" Type="Int32" />
+          <Property Name="CD_RESPONSAVEL_DOCUMENTO" Type="Int32" />
+          <NavigationProperty Name="ENTIDADE12" Relationship="Model1.FK_PROCESSOS_ARMAZEM_PROCESSO" FromRole="PROCESSOS" ToRole="ENTIDADE" />
+          <NavigationProperty Name="ENTIDADE31" Relationship="Model1.FK_PROCESSOS_CERTIFICADORA" FromRole="PROCESSOS" ToRole="ENTIDADE" />
+          <NavigationProperty Name="ENTIDADE91" Relationship="Model1.FK_PROCESSOS_FUMIGADORA" FromRole="PROCESSOS" ToRole="ENTIDADE" />
+          <NavigationProperty Name="ENTIDADE13" Relationship="Model1.FK_PROCESSOS_TERMINAL_REDEX_PROCESSO" FromRole="PROCESSOS" ToRole="ENTIDADE" />
+          <NavigationProperty Name="PROCESSO_DUE_NF_LPCO" Relationship="Model1.FK_PROCESSO_DUE_NF_LPCO_PROCESSO" FromRole="PROCESSOS" ToRole="PROCESSO_DUE_NF_LPCO" />
         </EntityType>
         <Association Name="FK_DUE_LOG_ENVIO_DUE">
           <End Type="Model1.DUE" Role="DUE" Multiplicity="0..1" />
@@ -3695,6 +3884,10 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <Property Name="NM_IMAGEM" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
           <Property Name="DT_ATUALIZACAO_IMAGEM" Type="DateTime" Precision="3" />
           <Property Name="IC_SEXO" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="PROCESSOS12" Relationship="Model1.FK_PROCESSOS_ARMAZEM_PROCESSO" FromRole="ENTIDADE" ToRole="PROCESSOS" />
+          <NavigationProperty Name="PROCESSOS31" Relationship="Model1.FK_PROCESSOS_CERTIFICADORA" FromRole="ENTIDADE" ToRole="PROCESSOS" />
+          <NavigationProperty Name="PROCESSOS91" Relationship="Model1.FK_PROCESSOS_FUMIGADORA" FromRole="ENTIDADE" ToRole="PROCESSOS" />
+          <NavigationProperty Name="PROCESSOS13" Relationship="Model1.FK_PROCESSOS_TERMINAL_REDEX_PROCESSO" FromRole="ENTIDADE" ToRole="PROCESSOS" />
         </EntityType>
         <EntityType Name="PROCESSORESERVA">
           <Key>
@@ -3762,6 +3955,8 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <Property Name="DT_CSI" Type="DateTime" Precision="3" />
           <Property Name="DT_RETIRADA_VAZIO" Type="DateTime" Precision="3" />
           <Property Name="QT_DIAS_FREETIME" Type="Int32" />
+          <Property Name="CD_FUMIGADORA" Type="Int32" />
+          <Property Name="CD_CERTIFICADORA" Type="Int32" />
         </EntityType>
         <EntityType Name="USUARIO_CA">
           <Key>
@@ -3830,6 +4025,7 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <Property Name="IC_PERMITE_FRETE_MARITIMO" Type="Boolean" />
           <NavigationProperty Name="ATIVIDADES_RECENTES" Relationship="Model1.FK_ATIVIDADES_RECENTES_USUARIO" FromRole="USUARIO_CA" ToRole="ATIVIDADES_RECENTES" />
           <Property Name="CD_STATUS_DOCUMENTACAO_ARRAY" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="IC_DESCANCELAR_PROCESSO" Type="Boolean" />
         </EntityType>
         <Association Name="FK_DUE_EXPORTADOR">
           <End Type="Model1.ENTIDADE" Role="ENTIDADE" Multiplicity="0..1" />
@@ -4075,7 +4271,7 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <Property Type="Int32" Name="CD_LOCAL" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Type="String" Name="STR_CODIGOPAIS" MaxLength="4" FixedLength="false" Unicode="false" />
           <Property Type="String" Name="CD_TRI_LOCAL" MaxLength="4" FixedLength="false" Unicode="false" />
-          <Property Type="String" Name="NM_CIDADE" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NM_CIDADE" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Type="String" Name="CD_NUMERO_INTTRA" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Type="Int32" Name="CD_ESTADO" />
           <Property Type="DateTime" Name="DT_CANCELADO" Precision="3" />
@@ -4088,6 +4284,14 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <Property Name="DS_SIGLA" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
           <Property Name="LATITUDE" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
           <Property Name="LONGITUDE" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="CD_PAIS_INTTRA" Type="String" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Name="NM_CIDADE_ACENTO" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="CD_SUB_DIVISAO" Type="String" MaxLength="3" FixedLength="false" Unicode="false" />
+          <Property Name="DS_FUNCAO" Type="String" MaxLength="8" FixedLength="false" Unicode="false" />
+          <Property Name="DS_STATUS" Type="String" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Name="DT_ALTERACAO" Type="Int32" />
+          <Property Name="CD_IATA" Type="String" MaxLength="3" FixedLength="false" Unicode="false" />
+          <Property Name="DS_OBS_UNECE" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="PAIS">
           <Key>
@@ -4121,6 +4325,8 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <Property Type="Int32" Name="CD_GRUPO" />
           <Property Type="Boolean" Name="IC_LEGALIZADO" />
           <Property Name="IC_MERCOSUL" Type="Int32" />
+          <Property Name="QTD_DIAS_ALERTA" Type="Int32" />
+          <Property Name="QTD_DIAS_VISTORIA" Type="Int32" />
         </EntityType>
         <EntityType Name="RECIALFA">
           <Key>
@@ -4489,6 +4695,24 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <Property Name="CD_RESPONSAVEL_LPCO" Type="Int32" />
           <Property Name="DT_RETORNO_MAPA" Type="DateTime" Precision="3" />
           <Property Name="DT_ENTRADA" Type="DateTime" Precision="3" />
+          <Property Name="CD_EXPORTADOR" Type="Int32" />
+          <Property Name="CD_ORGAO_ANUENTE" Type="Int32" />
+          <Property Name="CD_UNIDADE_MAPA" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="STR_VIA_TRANSPORTE" Type="String" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Name="CD_PROCESSO" Type="Int32" />
+          <Property Name="DT_CANCELAMENTO" Type="DateTime" Precision="3" />
+          <Property Name="CD_USUARIO_CANCELAMENTO" Type="Int32" />
+          <Property Name="DS_OBS_LPCO" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="CD_STATUS_SITUACAO_LPCO" Type="Int32" />
+          <Property Name="DT_STATUS_SITUACAO_LPCO" Type="DateTime" Precision="3" />
+          <Property Name="DT_ENTRADA_FITO" Type="DateTime" Precision="3" />
+          <Property Name="DT_ENTRADA_INSPECAO" Type="DateTime" Precision="3" />
+          <Property Name="DT_VISTORIA_INSPECAO" Type="DateTime" Precision="3" />
+          <Property Name="DT_CONCLUSAO_INSPECAO" Type="DateTime" Precision="3" />
+          <Property Name="CD_RESP_INSPECAO" Type="Int32" />
+          <Property Name="SG_STATUS" Type="Int32" />
+          <Property Name="SG_LOCA_INSPECAO" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="DS_LOCAL_INSPECAO_OUTROS" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="CONTAINER">
           <Key>
@@ -5069,6 +5293,7 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <Property Name="NM_EMAIL_FATURA" Type="String" MaxLength="300" FixedLength="false" Unicode="false" />
           <Property Name="DS_SIGLA_PROCESSO_EXP" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
           <Property Name="DS_SIGLA_PROCESSO_IMP" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="NM_SIGLA_ARQUIVO_INTTRA" Type="String" MaxLength="3" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="ATIVIDADES_RECENTES">
           <Key>
@@ -5125,6 +5350,14 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <Property Name="DESTINO_AC" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="STATUS_CERTIFICADO" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="PROCESSOS" Relationship="Model1.FK_CERTIFICADO_ORIGEM_AC_PROCESSO" FromRole="CERTIFICADO_ORIGEM_AC" ToRole="PROCESSOS" />
+          <Property Name="DT_SOLICITA_VALIDACAO" Type="DateTime" Precision="3" />
+          <Property Name="IC_CONSIGNATARIO_OBSERVACAO" Type="Boolean" />
+          <Property Name="IC_TIPO_FORMATO_DATA" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="IC_PORTO_EMBARQUE_OBSERVACAO" Type="Boolean" />
+          <Property Name="IC_PORTO_DESTINO_OBSERVACAO" Type="Boolean" />
+          <Property Name="IC_PORTO_DESCARGA_OBSERVACAO" Type="Boolean" />
+          <Property Name="VL_CERTIFICADO_AC" Type="Decimal" Precision="15" Scale="2" />
+          <Property Name="IC_TIPO_FORMATO_PESO" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
         </EntityType>
         <Association Name="FK_CERTIFICADO_ORIGEM_AC_PROCESSO">
           <End Type="Model1.PROCESSOS" Role="PROCESSOS" Multiplicity="0..1" />
@@ -5578,6 +5811,75 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <Property Name="DT_ATUALIZADO" Type="DateTime" Precision="7" />
           <Property Name="NR_DUIMP" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
         </EntityType>
+        <EntityType Name="PROCESSO_DUE_NF_LPCO">
+          <Key>
+            <PropertyRef Name="CD_INC" />
+          </Key>
+          <Property Name="CD_INC" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CD_PROCESSO" Type="Int32" Nullable="false" />
+          <Property Name="CD_DUE_NF_LPCO" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="PROCESSOS" Relationship="Model1.FK_PROCESSO_DUE_NF_LPCO_PROCESSO" FromRole="PROCESSO_DUE_NF_LPCO" ToRole="PROCESSOS" />
+        </EntityType>
+        <Association Name="FK_PROCESSOS_ARMAZEM_PROCESSO">
+          <End Type="Model1.ENTIDADE" Role="ENTIDADE" Multiplicity="0..1" />
+          <End Type="Model1.PROCESSOS" Role="PROCESSOS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ENTIDADE">
+              <PropertyRef Name="CD_ENTIDADE" />
+            </Principal>
+            <Dependent Role="PROCESSOS">
+              <PropertyRef Name="CD_ARMAZEM" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PROCESSOS_CERTIFICADORA">
+          <End Type="Model1.ENTIDADE" Role="ENTIDADE" Multiplicity="0..1" />
+          <End Type="Model1.PROCESSOS" Role="PROCESSOS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ENTIDADE">
+              <PropertyRef Name="CD_ENTIDADE" />
+            </Principal>
+            <Dependent Role="PROCESSOS">
+              <PropertyRef Name="CD_CERTIFICADORA" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PROCESSOS_FUMIGADORA">
+          <End Type="Model1.ENTIDADE" Role="ENTIDADE" Multiplicity="0..1" />
+          <End Type="Model1.PROCESSOS" Role="PROCESSOS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ENTIDADE">
+              <PropertyRef Name="CD_ENTIDADE" />
+            </Principal>
+            <Dependent Role="PROCESSOS">
+              <PropertyRef Name="CD_FUMIGADORA" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PROCESSOS_TERMINAL_REDEX_PROCESSO">
+          <End Type="Model1.ENTIDADE" Role="ENTIDADE" Multiplicity="0..1" />
+          <End Type="Model1.PROCESSOS" Role="PROCESSOS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ENTIDADE">
+              <PropertyRef Name="CD_ENTIDADE" />
+            </Principal>
+            <Dependent Role="PROCESSOS">
+              <PropertyRef Name="CD_TERMINAL_REDEX" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PROCESSO_DUE_NF_LPCO_PROCESSO">
+          <End Type="Model1.PROCESSOS" Role="PROCESSOS" Multiplicity="1" />
+          <End Type="Model1.PROCESSO_DUE_NF_LPCO" Role="PROCESSO_DUE_NF_LPCO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PROCESSOS">
+              <PropertyRef Name="CD_PROCESSO" />
+            </Principal>
+            <Dependent Role="PROCESSO_DUE_NF_LPCO">
+              <PropertyRef Name="CD_PROCESSO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -5589,6 +5891,8 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
 		  <EntitySetMapping Name="DUE">
             <EntityTypeMapping TypeName="Model1.DUE">
               <MappingFragment StoreEntitySet="DUE">
+                <ScalarProperty Name="DS_MOTIVO_RECEB_NF" ColumnName="DS_MOTIVO_RECEB_NF" />
+                <ScalarProperty Name="DT_RECEBIMENTO_NF" ColumnName="DT_RECEBIMENTO_NF" />
                 <ScalarProperty Name="DT_ENVIO_EXTRATO_DIARIA_DESEMBARACO" ColumnName="DT_ENVIO_EXTRATO_DIARIA_DESEMBARACO" />
                 <ScalarProperty Name="IC_GERADO_EXTRATO_DUE_DESEMBARADA" ColumnName="IC_GERADO_EXTRATO_DUE_DESEMBARADA" />
                 <ScalarProperty Name="CD_USUARIO_RUC_MANUAL" ColumnName="CD_USUARIO_RUC_MANUAL" />
@@ -5679,6 +5983,17 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <EntitySetMapping Name="DUE_NF">
             <EntityTypeMapping TypeName="Model1.DUE_NF">
               <MappingFragment StoreEntitySet="DUE_NF">
+                <ScalarProperty Name="CD_INSC_ESTADUAL_EXPORTADOR" ColumnName="CD_INSC_ESTADUAL_EXPORTADOR" />
+                <ScalarProperty Name="DS_FONE_EXPORTADOR" ColumnName="DS_FONE_EXPORTADOR" />
+                <ScalarProperty Name="DS_CEP_EXPORTADOR" ColumnName="DS_CEP_EXPORTADOR" />
+                <ScalarProperty Name="DS_UF_EXPORTADOR" ColumnName="DS_UF_EXPORTADOR" />
+                <ScalarProperty Name="DS_MUNICIPIO_EXPORTADOR" ColumnName="DS_MUNICIPIO_EXPORTADOR" />
+                <ScalarProperty Name="DS_BAIRRO_EXPORTADOR" ColumnName="DS_BAIRRO_EXPORTADOR" />
+                <ScalarProperty Name="DS_COMPLEMENTO_ENDERECO_EXPORTADOR" ColumnName="DS_COMPLEMENTO_ENDERECO_EXPORTADOR" />
+                <ScalarProperty Name="DS_NUMERO_ENDERECO_EXPORTADOR" ColumnName="DS_NUMERO_ENDERECO_EXPORTADOR" />
+                <ScalarProperty Name="DS_ENDERECO_EXPORTADOR" ColumnName="DS_ENDERECO_EXPORTADOR" />
+                <ScalarProperty Name="DS_NOME_FANTASIA_EXPORTADOR" ColumnName="DS_NOME_FANTASIA_EXPORTADOR" />
+                <ScalarProperty Name="DS_NOME_EXPORTADOR" ColumnName="DS_NOME_EXPORTADOR" />
                 <ScalarProperty Name="INC_CANCELAMENTO" ColumnName="INC_CANCELAMENTO" />
                 <ScalarProperty Name="QTD_NOTA_REFERENCIADA" ColumnName="QTD_NOTA_REFERENCIADA" />
                 <ScalarProperty Name="CD_DUE_NF_LPCO" ColumnName="CD_DUE_NF_LPCO" />
@@ -5799,6 +6114,18 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <EntitySetMapping Name="PROCESSOS">
             <EntityTypeMapping TypeName="Model1.PROCESSOS">
               <MappingFragment StoreEntitySet="PROCESSOS">
+                <ScalarProperty Name="CD_RESPONSAVEL_DOCUMENTO" ColumnName="CD_RESPONSAVEL_DOCUMENTO" />
+                <ScalarProperty Name="CD_RESPONSAVEL_DESEMBARACO" ColumnName="CD_RESPONSAVEL_DESEMBARACO" />
+                <ScalarProperty Name="CD_RESPONSAVEL_TRAFEGO" ColumnName="CD_RESPONSAVEL_TRAFEGO" />
+                <ScalarProperty Name="DT_CARGA_FIM" ColumnName="DT_CARGA_FIM" />
+                <ScalarProperty Name="DT_CARGA_INICIO" ColumnName="DT_CARGA_INICIO" />
+                <ScalarProperty Name="CD_CERTIFICADORA" ColumnName="CD_CERTIFICADORA" />
+                <ScalarProperty Name="CD_FUMIGADORA" ColumnName="CD_FUMIGADORA" />
+                <ScalarProperty Name="CD_ARMAZEM" ColumnName="CD_ARMAZEM" />
+                <ScalarProperty Name="CD_TERMINAL_REDEX" ColumnName="CD_TERMINAL_REDEX" />
+                <ScalarProperty Name="CD_PROCESSO_QUEBRA" ColumnName="CD_PROCESSO_QUEBRA" />
+                <ScalarProperty Name="STR_CODIGOESPECIE" ColumnName="STR_CODIGOESPECIE" />
+                <ScalarProperty Name="IC_PAGAMENTO_BL" ColumnName="IC_PAGAMENTO_BL" />
                 <ScalarProperty Name="DT_FINALIZADO" ColumnName="DT_FINALIZADO" />
                 <ScalarProperty Name="DS_OBSERVACAO_DRAFT" ColumnName="DS_OBSERVACAO_DRAFT" />
                 <ScalarProperty Name="CD_TIPO_BL" ColumnName="CD_TIPO_BL" />
@@ -6098,6 +6425,8 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <EntitySetMapping Name="PROCESSORESERVACONTAINER">
             <EntityTypeMapping TypeName="Model1.PROCESSORESERVACONTAINER">
               <MappingFragment StoreEntitySet="PROCESSORESERVACONTAINER">
+                <ScalarProperty Name="CD_CERTIFICADORA" ColumnName="CD_CERTIFICADORA" />
+                <ScalarProperty Name="CD_FUMIGADORA" ColumnName="CD_FUMIGADORA" />
                 <ScalarProperty Name="QT_DIAS_FREETIME" ColumnName="QT_DIAS_FREETIME" />
                 <ScalarProperty Name="DT_RETIRADA_VAZIO" ColumnName="DT_RETIRADA_VAZIO" />
                 <ScalarProperty Name="DT_CSI" ColumnName="DT_CSI" />
@@ -6149,6 +6478,7 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <EntitySetMapping Name="USUARIO_CA">
             <EntityTypeMapping TypeName="Model1.USUARIO_CA">
               <MappingFragment StoreEntitySet="USUARIO_CA">
+                <ScalarProperty Name="IC_DESCANCELAR_PROCESSO" ColumnName="IC_DESCANCELAR_PROCESSO" />
                 <ScalarProperty Name="CD_STATUS_DOCUMENTACAO_ARRAY" ColumnName="CD_STATUS_DOCUMENTACAO_ARRAY" />
                 <ScalarProperty Name="IC_PERMITE_FRETE_MARITIMO" ColumnName="IC_PERMITE_FRETE_MARITIMO" />
                 <ScalarProperty Name="CD_SETOR" ColumnName="CD_SETOR" />
@@ -6218,6 +6548,14 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <EntitySetMapping Name="LOCAIS">
             <EntityTypeMapping TypeName="Model1.LOCAIS">
               <MappingFragment StoreEntitySet="LOCAIS">
+                <ScalarProperty Name="DS_OBS_UNECE" ColumnName="DS_OBS_UNECE" />
+                <ScalarProperty Name="CD_IATA" ColumnName="CD_IATA" />
+                <ScalarProperty Name="DT_ALTERACAO" ColumnName="DT_ALTERACAO" />
+                <ScalarProperty Name="DS_STATUS" ColumnName="DS_STATUS" />
+                <ScalarProperty Name="DS_FUNCAO" ColumnName="DS_FUNCAO" />
+                <ScalarProperty Name="CD_SUB_DIVISAO" ColumnName="CD_SUB_DIVISAO" />
+                <ScalarProperty Name="NM_CIDADE_ACENTO" ColumnName="NM_CIDADE_ACENTO" />
+                <ScalarProperty Name="CD_PAIS_INTTRA" ColumnName="CD_PAIS_INTTRA" />
                 <ScalarProperty Name="LONGITUDE" ColumnName="LONGITUDE" />
                 <ScalarProperty Name="LATITUDE" ColumnName="LATITUDE" />
                 <ScalarProperty Name="DS_SIGLA" ColumnName="DS_SIGLA" />
@@ -6239,6 +6577,8 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <EntitySetMapping Name="PAIS">
             <EntityTypeMapping TypeName="Model1.PAIS">
               <MappingFragment StoreEntitySet="PAIS">
+                <ScalarProperty Name="QTD_DIAS_VISTORIA" ColumnName="QTD_DIAS_VISTORIA" />
+                <ScalarProperty Name="QTD_DIAS_ALERTA" ColumnName="QTD_DIAS_ALERTA" />
                 <ScalarProperty Name="IC_MERCOSUL" ColumnName="IC_MERCOSUL" />
                 <ScalarProperty Name="IC_LEGALIZADO" ColumnName="IC_LEGALIZADO" />
                 <ScalarProperty Name="CD_GRUPO" ColumnName="CD_GRUPO" />
@@ -6460,6 +6800,24 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <EntitySetMapping Name="DUE_NF_LPCO">
             <EntityTypeMapping TypeName="Model1.DUE_NF_LPCO">
               <MappingFragment StoreEntitySet="DUE_NF_LPCO">
+                <ScalarProperty Name="DS_LOCAL_INSPECAO_OUTROS" ColumnName="DS_LOCAL_INSPECAO_OUTROS" />
+                <ScalarProperty Name="SG_LOCA_INSPECAO" ColumnName="SG_LOCA_INSPECAO" />
+                <ScalarProperty Name="SG_STATUS" ColumnName="SG_STATUS" />
+                <ScalarProperty Name="CD_RESP_INSPECAO" ColumnName="CD_RESP_INSPECAO" />
+                <ScalarProperty Name="DT_CONCLUSAO_INSPECAO" ColumnName="DT_CONCLUSAO_INSPECAO" />
+                <ScalarProperty Name="DT_VISTORIA_INSPECAO" ColumnName="DT_VISTORIA_INSPECAO" />
+                <ScalarProperty Name="DT_ENTRADA_INSPECAO" ColumnName="DT_ENTRADA_INSPECAO" />
+                <ScalarProperty Name="DT_ENTRADA_FITO" ColumnName="DT_ENTRADA_FITO" />
+                <ScalarProperty Name="DT_STATUS_SITUACAO_LPCO" ColumnName="DT_STATUS_SITUACAO_LPCO" />
+                <ScalarProperty Name="CD_STATUS_SITUACAO_LPCO" ColumnName="CD_STATUS_SITUACAO_LPCO" />
+                <ScalarProperty Name="DS_OBS_LPCO" ColumnName="DS_OBS_LPCO" />
+                <ScalarProperty Name="CD_USUARIO_CANCELAMENTO" ColumnName="CD_USUARIO_CANCELAMENTO" />
+                <ScalarProperty Name="DT_CANCELAMENTO" ColumnName="DT_CANCELAMENTO" />
+                <ScalarProperty Name="CD_PROCESSO" ColumnName="CD_PROCESSO" />
+                <ScalarProperty Name="STR_VIA_TRANSPORTE" ColumnName="STR_VIA_TRANSPORTE" />
+                <ScalarProperty Name="CD_UNIDADE_MAPA" ColumnName="CD_UNIDADE_MAPA" />
+                <ScalarProperty Name="CD_ORGAO_ANUENTE" ColumnName="CD_ORGAO_ANUENTE" />
+                <ScalarProperty Name="CD_EXPORTADOR" ColumnName="CD_EXPORTADOR" />
                 <ScalarProperty Name="DT_ENTRADA" ColumnName="DT_ENTRADA" />
                 <ScalarProperty Name="DT_RETORNO_MAPA" ColumnName="DT_RETORNO_MAPA" />
                 <ScalarProperty Name="CD_RESPONSAVEL_LPCO" ColumnName="CD_RESPONSAVEL_LPCO" />
@@ -6914,6 +7272,7 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <EntitySetMapping Name="EMPRESA">
             <EntityTypeMapping TypeName="Model1.EMPRESA">
               <MappingFragment StoreEntitySet="EMPRESA">
+                <ScalarProperty Name="NM_SIGLA_ARQUIVO_INTTRA" ColumnName="NM_SIGLA_ARQUIVO_INTTRA" />
                 <ScalarProperty Name="DS_SIGLA_PROCESSO_IMP" ColumnName="DS_SIGLA_PROCESSO_IMP" />
                 <ScalarProperty Name="DS_SIGLA_PROCESSO_EXP" ColumnName="DS_SIGLA_PROCESSO_EXP" />
                 <ScalarProperty Name="NM_EMAIL_FATURA" ColumnName="NM_EMAIL_FATURA" />
@@ -6970,6 +7329,14 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
           <EntitySetMapping Name="CERTIFICADO_ORIGEM_AC">
             <EntityTypeMapping TypeName="Model1.CERTIFICADO_ORIGEM_AC">
               <MappingFragment StoreEntitySet="CERTIFICADO_ORIGEM_AC">
+                <ScalarProperty Name="IC_TIPO_FORMATO_PESO" ColumnName="IC_TIPO_FORMATO_PESO" />
+                <ScalarProperty Name="VL_CERTIFICADO_AC" ColumnName="VL_CERTIFICADO_AC" />
+                <ScalarProperty Name="IC_PORTO_DESCARGA_OBSERVACAO" ColumnName="IC_PORTO_DESCARGA_OBSERVACAO" />
+                <ScalarProperty Name="IC_PORTO_DESTINO_OBSERVACAO" ColumnName="IC_PORTO_DESTINO_OBSERVACAO" />
+                <ScalarProperty Name="IC_PORTO_EMBARQUE_OBSERVACAO" ColumnName="IC_PORTO_EMBARQUE_OBSERVACAO" />
+                <ScalarProperty Name="IC_TIPO_FORMATO_DATA" ColumnName="IC_TIPO_FORMATO_DATA" />
+                <ScalarProperty Name="IC_CONSIGNATARIO_OBSERVACAO" ColumnName="IC_CONSIGNATARIO_OBSERVACAO" />
+                <ScalarProperty Name="DT_SOLICITA_VALIDACAO" ColumnName="DT_SOLICITA_VALIDACAO" />
                 <ScalarProperty Name="STATUS_CERTIFICADO" ColumnName="STATUS_CERTIFICADO" />
                 <ScalarProperty Name="DESTINO_AC" ColumnName="DESTINO_AC" />
                 <ScalarProperty Name="IC_PESO_LIQUIDO" ColumnName="IC_PESO_LIQUIDO" />
@@ -7453,6 +7820,15 @@ FROM [dbo].[VW_LISTA_CONTAINER_LPCO_ROBO_EXP] AS [VW_LISTA_CONTAINER_LPCO_ROBO_E
                 <ScalarProperty Name="DS_MENSAGEM" ColumnName="DS_MENSAGEM" />
                 <ScalarProperty Name="DT_LOG" ColumnName="DT_LOG" />
                 <ScalarProperty Name="ID_LOG" ColumnName="ID_LOG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PROCESSO_DUE_NF_LPCO">
+            <EntityTypeMapping TypeName="Model1.PROCESSO_DUE_NF_LPCO">
+              <MappingFragment StoreEntitySet="PROCESSO_DUE_NF_LPCO">
+                <ScalarProperty Name="CD_DUE_NF_LPCO" ColumnName="CD_DUE_NF_LPCO" />
+                <ScalarProperty Name="CD_PROCESSO" ColumnName="CD_PROCESSO" />
+                <ScalarProperty Name="CD_INC" ColumnName="CD_INC" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

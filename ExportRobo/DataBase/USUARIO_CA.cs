@@ -142,6 +142,8 @@ public partial class USUARIO_CA
 
     public string CD_STATUS_DOCUMENTACAO_ARRAY { get; set; }
 
+    public Nullable<bool> IC_DESCANCELAR_PROCESSO { get; set; }
+
 
 
     public virtual ENTIDADE ENTIDADE { get; set; }

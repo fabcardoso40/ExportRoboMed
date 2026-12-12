@@ -84,6 +84,42 @@ public partial class DUE_NF_LPCO
 
     public Nullable<System.DateTime> DT_ENTRADA { get; set; }
 
+    public Nullable<int> CD_EXPORTADOR { get; set; }
+
+    public Nullable<int> CD_ORGAO_ANUENTE { get; set; }
+
+    public string CD_UNIDADE_MAPA { get; set; }
+
+    public string STR_VIA_TRANSPORTE { get; set; }
+
+    public Nullable<int> CD_PROCESSO { get; set; }
+
+    public Nullable<System.DateTime> DT_CANCELAMENTO { get; set; }
+
+    public Nullable<int> CD_USUARIO_CANCELAMENTO { get; set; }
+
+    public string DS_OBS_LPCO { get; set; }
+
+    public Nullable<int> CD_STATUS_SITUACAO_LPCO { get; set; }
+
+    public Nullable<System.DateTime> DT_STATUS_SITUACAO_LPCO { get; set; }
+
+    public Nullable<System.DateTime> DT_ENTRADA_FITO { get; set; }
+
+    public Nullable<System.DateTime> DT_ENTRADA_INSPECAO { get; set; }
+
+    public Nullable<System.DateTime> DT_VISTORIA_INSPECAO { get; set; }
+
+    public Nullable<System.DateTime> DT_CONCLUSAO_INSPECAO { get; set; }
+
+    public Nullable<int> CD_RESP_INSPECAO { get; set; }
+
+    public Nullable<int> SG_STATUS { get; set; }
+
+    public string SG_LOCA_INSPECAO { get; set; }
+
+    public string DS_LOCAL_INSPECAO_OUTROS { get; set; }
+
 
 
     public virtual ICollection<LPCO_SITUACAO_HISTORICO> LPCO_SITUACAO_HISTORICO { get; set; }

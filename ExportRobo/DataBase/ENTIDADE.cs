@@ -51,6 +51,14 @@ public partial class ENTIDADE
 
         this.GRUPOCLI_ENTIDADE = new HashSet<GRUPOCLI_ENTIDADE>();
 
+        this.PROCESSOS12 = new HashSet<PROCESSOS>();
+
+        this.PROCESSOS31 = new HashSet<PROCESSOS>();
+
+        this.PROCESSOS91 = new HashSet<PROCESSOS>();
+
+        this.PROCESSOS13 = new HashSet<PROCESSOS>();
+
     }
 
 
@@ -173,6 +181,14 @@ public partial class ENTIDADE
     public virtual ICollection<USUARIO_CA> USUARIO_CA { get; set; }
 
     public virtual ICollection<GRUPOCLI_ENTIDADE> GRUPOCLI_ENTIDADE { get; set; }
+
+    public virtual ICollection<PROCESSOS> PROCESSOS12 { get; set; }
+
+    public virtual ICollection<PROCESSOS> PROCESSOS31 { get; set; }
+
+    public virtual ICollection<PROCESSOS> PROCESSOS91 { get; set; }
+
+    public virtual ICollection<PROCESSOS> PROCESSOS13 { get; set; }
 
 }
 

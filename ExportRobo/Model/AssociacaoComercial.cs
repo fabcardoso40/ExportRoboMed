@@ -37,6 +37,8 @@ namespace ExportRobo.Model
             public string certificado { get; set; }
             public string status { get; set; }
             public bool certificado_finalizado { get; set; }
+            public string valor_financeiro { get; set; }
+
         }
 
         public class CertificadoConsulta
@@ -114,18 +116,32 @@ namespace ExportRobo.Model
 
                 RetornoConsulta retornoCert = JsonConvert.DeserializeObject<RetornoConsulta>(responseContent);
 
-                if(retornoCert.Status == "OK")
+                if (retornoCert.Status == "OK")
                 {
                     CERTIFICADO_ORIGEM_AC atualizarCert = db.CERTIFICADO_ORIGEM_AC.FirstOrDefault(y => y.CD_CERTIFICADO == cdCertificado);
 
-                    if(atualizarCert != null)
+                    if (atualizarCert != null)
                     {
                         atualizarCert.STATUS_CERTIFICADO = retornoCert.Content.FirstOrDefault().status;
 
                         if (retornoCert.Content.FirstOrDefault().certificado != "")
                         {
-                        atualizarCert.NR_CERTIFICADO = retornoCert.Content.FirstOrDefault().certificado;
-                        atualizarCert.SG_STATUS = 4;
+                            string vlCertificado = retornoCert.Content.FirstOrDefault().valor_financeiro;
+                            decimal vlCertificadoDecimal = 0;
+                            if (vlCertificado == null || vlCertificado == "")
+                                vlCertificadoDecimal = 0;
+                            else
+                                vlCertificadoDecimal = Convert.ToDecimal(vlCertificado);
+
+                            atualizarCert.NR_CERTIFICADO = retornoCert.Content.FirstOrDefault().certificado;
+                            atualizarCert.VL_CERTIFICADO_AC = vlCertificadoDecimal;
+                            if (retornoCert.Content.FirstOrDefault().status == "FINALIZADO")
+                            {
+                                atualizarCert.SG_STATUS = 4;
+                                atualizarCert.DT_CONCLUSAO_CERTIFICADO = DateTime.Now;
+                            }
+                            else
+                                atualizarCert.SG_STATUS = 3;
                         }
 
                         db.SaveChanges();
@@ -138,10 +154,11 @@ namespace ExportRobo.Model
                     return true;
 
 
-                }else
+                }
+                else
                 {
                     return false;
-                }                
+                }
 
 
             }

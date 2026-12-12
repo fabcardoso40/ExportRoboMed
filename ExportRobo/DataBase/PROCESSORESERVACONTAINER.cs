@@ -108,6 +108,10 @@ public partial class PROCESSORESERVACONTAINER
 
     public Nullable<int> QT_DIAS_FREETIME { get; set; }
 
+    public Nullable<int> CD_FUMIGADORA { get; set; }
+
+    public Nullable<int> CD_CERTIFICADORA { get; set; }
+
 
 
     public virtual PROCESSORESERVA PROCESSORESERVA { get; set; }

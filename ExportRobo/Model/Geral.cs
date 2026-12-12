@@ -277,6 +277,21 @@ namespace ExportRobo.Model
                 return false;
             }
         }
+
+        public bool insereFollowUpLPCO(int cd_re, int cd_usuario, DateTime dtEvento, string sgTipo)
+        {
+            try
+            {
+
+                db.Database.ExecuteSqlCommand("SP_INSERE_FOLLOWUP_LPCO_PROCESSO " + cd_re.ToString() + ", " + cd_usuario.ToString() + ", '" + dtEvento.ToString("yyyy/MM/dd HH:mm:ss") + "', '" + sgTipo + "'");
+
+                return true;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
         public string retornaStatusProcesso(int processoReserva, int container)
         {
 
@@ -458,26 +473,112 @@ namespace ExportRobo.Model
             }
 
         }
-        public void atualizaAtividadesdoSistema(int idDUE, int idUsuario, string dsTipo)
+        public void atualizaAtividadesdoSistema(int idDUE, int idUsuario, string dsTipo, int icContigente = 0)
         {
             try
             {
-                var dde = (from p in db.PROCESSOS
-                           join pr in db.PROCESSORESERVA on p.CD_PROCESSO equals pr.CD_PROCESSO
-                           join prc in db.PROCESSORESERVACONTAINER on pr.CD_PROCESSORESERVA equals prc.CD_PROCESSORESERVA
-                           join sd in db.DUE on p.CD_PROCESSO equals sd.CD_PROCESSO
-                           join e in db.EMPRESA on p.CD_UNIDADE_NEGOCIO equals e.CD_EMPRESA
-                           where sd.CD_DUE == idDUE
-                           select new { p, sd, e }).FirstOrDefault();
+                var query = from p in db.PROCESSOS
+                            join pr in db.PROCESSORESERVA
+                                on p.CD_PROCESSO equals pr.CD_PROCESSO
+                            join prc in db.PROCESSORESERVACONTAINER
+                                on pr.CD_PROCESSORESERVA equals prc.CD_PROCESSORESERVA
+                            join sd in db.DUE
+                                on p.CD_PROCESSO equals sd.CD_PROCESSO into sd_join
+                                from sd in sd_join.DefaultIfEmpty()
+                            join e in db.EMPRESA
+                                on p.CD_UNIDADE_NEGOCIO equals e.CD_EMPRESA
+                            select new
+                            {
+                                p,
+                                sd,
+                                e
+                            };
+
+                if (icContigente == 1)
+                {
+                    
+
+                    query = query.Where(x => x.p.CD_PROCESSO == idDUE);
+                }
+                else
+                {
+                    query = query.Where(x => x.sd.CD_DUE == idDUE);
+                }
+
+                var dde = query.FirstOrDefault();
                 if (dde != null)
                 {
                     ATIVIDADES_RECENTES_SIGLA aTIVIDADES_RECENTES_SIGLA = db.ATIVIDADES_RECENTES_SIGLA.FirstOrDefault(x => x.SG_ATIVIDADES_RECENTES == dsTipo );
                     string dsAtividade = "";
                     string dsRecente = aTIVIDADES_RECENTES_SIGLA.NM_SIGLA_ATIVIDADES_RECENTES;
-                    string dsProcesso = dde.e.DS_SIGLA_PROCESSO_EXP + "-" + dde.p.CD_NUMERO_PROCESSO.Substring(2, 6) + "/" + dde.p.CD_NUMERO_PROCESSO.Substring(0, 2);
+                    string dsProcesso = dde.e.DS_SIGLA_PROCESSO_EXP + "-" + dde.p.CD_NUMERO_PROCESSO.Substring(4, 4) + "/" + dde.p.CD_NUMERO_PROCESSO.Substring(0, 2);
                     string cdProcesso = dde.p.CD_PROCESSO.ToString();
 
-                    dsAtividade = "Processo <a class=\"fw-bold text-dark\" href=\"Trafego/Index?q="+ cdProcesso + "\">" + dsProcesso + "</a> "+dsRecente+" sob DUE: <b>" + dde.sd.CD_NUMERO_DUE + "</b>";
+                    string sdue = dde.sd == null ? dde.p.NR_DUE : dde.sd.CD_NUMERO_DUE;
+
+                    dsAtividade = "Processo <a class=\"fw-bold text-dark\" href=\"Trafego/Index?q="+ cdProcesso + "\">" + dsProcesso + "</a> "+dsRecente+" sob DUE: <b>" + sdue + "</b>";
+
+                    ATIVIDADES_RECENTES atividades = new ATIVIDADES_RECENTES();
+                    atividades.CD_USUARIO = idUsuario;
+                    atividades.DT_ATIVIDADE = DateTime.Now;
+                    atividades.DS_ATIVIDADE = dsAtividade;
+                    atividades.SG_ATIVIDADE = dsTipo;
+                    db.ATIVIDADES_RECENTES.Add(atividades);
+                    db.SaveChanges();
+
+                }
+
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine("Erro ao inserir atividade do sistema: " + ex.Message);
+            }
+        }
+
+        public void atualizaAtividadesdoSistemaLPCO(int idLPCO, int idUsuario, string dsTipo, int icContigente = 0)
+        {
+            try
+            {
+                var query = from p in db.PROCESSOS
+                            join pr in db.PROCESSORESERVA
+                                on p.CD_PROCESSO equals pr.CD_PROCESSO
+                            join prc in db.PROCESSORESERVACONTAINER
+                                on pr.CD_PROCESSORESERVA equals prc.CD_PROCESSORESERVA
+                            join sd in db.DUE_NF_LPCO
+                                on p.CD_PROCESSO equals sd.CD_PROCESSO into sd_join
+                            from sd in sd_join.DefaultIfEmpty()
+                            join e in db.EMPRESA
+                                on p.CD_UNIDADE_NEGOCIO equals e.CD_EMPRESA
+                            select new
+                            {
+                                p,
+                                sd,
+                                e
+                            };
+
+                if (icContigente == 1)
+                {
+
+
+                    query = query.Where(x => x.sd.CD_PROCESSO == idLPCO);
+                }
+                else
+                {
+                    query = query.Where(x => x.sd.CD_DUE_NF_LPCO == idLPCO);
+                }
+
+                var dde = query.FirstOrDefault();
+                if (dde != null)
+                {
+                    ATIVIDADES_RECENTES_SIGLA aTIVIDADES_RECENTES_SIGLA = db.ATIVIDADES_RECENTES_SIGLA.FirstOrDefault(x => x.SG_ATIVIDADES_RECENTES == dsTipo);
+                    string dsAtividade = "";
+                    string dsRecente = aTIVIDADES_RECENTES_SIGLA.NM_SIGLA_ATIVIDADES_RECENTES;
+                    string dsProcesso = dde.e.DS_SIGLA_PROCESSO_EXP + "-" + dde.p.CD_NUMERO_PROCESSO.Substring(4, 4) + "/" + dde.p.CD_NUMERO_PROCESSO.Substring(0, 2);
+                    string cdProcesso = dde.p.CD_PROCESSO.ToString();
+
+                    string sdue = dde.sd.NR_LPCO??"";
+
+                    dsAtividade = "Processo <a class=\"fw-bold text-dark\" href=\"Trafego/Index?q=" + cdProcesso + "\">" + dsProcesso + "</a> " + dsRecente + " sob LPCO: <b>" + sdue + "</b>";
 
                     ATIVIDADES_RECENTES atividades = new ATIVIDADES_RECENTES();
                     atividades.CD_USUARIO = idUsuario;

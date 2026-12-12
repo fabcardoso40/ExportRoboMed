@@ -124,6 +124,12 @@
         <EntityTypeShape EntityType="Model1.DUIMP_DIAGNOSTICO_ITEM" Width="1.5" PointX="23.375" PointY="0.75" />
         <EntityTypeShape EntityType="Model1.DUIMP_DIAGNOSTICO_SITUACAO_HISTORICO" Width="1.5" PointX="23.375" PointY="4.75" />
         <EntityTypeShape EntityType="Model1.LOG_NOTICACAO_DIAGNOSTICO_DUIMP" Width="1.5" PointX="23.375" PointY="9.75" />
+        <EntityTypeShape EntityType="Model1.PROCESSO_DUE_NF_LPCO" Width="1.5" PointX="9" PointY="31.875" />
+        <AssociationConnector Association="Model1.FK_PROCESSOS_ARMAZEM_PROCESSO" />
+        <AssociationConnector Association="Model1.FK_PROCESSOS_CERTIFICADORA" />
+        <AssociationConnector Association="Model1.FK_PROCESSOS_FUMIGADORA" />
+        <AssociationConnector Association="Model1.FK_PROCESSOS_TERMINAL_REDEX_PROCESSO" />
+        <AssociationConnector Association="Model1.FK_PROCESSO_DUE_NF_LPCO_PROCESSO" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

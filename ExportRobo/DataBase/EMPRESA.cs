@@ -94,6 +94,8 @@ public partial class EMPRESA
 
     public string DS_SIGLA_PROCESSO_IMP { get; set; }
 
+    public string NM_SIGLA_ARQUIVO_INTTRA { get; set; }
+
 }
 
 }

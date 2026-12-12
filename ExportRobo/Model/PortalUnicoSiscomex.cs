@@ -1,22 +1,25 @@
-﻿using RestSharp;
+﻿using ExportRobo.DataBase;
+using RestSharp;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
+using System.IO;
 using System.Linq;
-using System.Web;
+using System.Net;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
+using System.Web;
 using System.Xml;
-using System.Xml.Serialization;
-using System.Net;
-using ExportRobo.DataBase;
-using System.IO;
 using System.Xml.Linq;
+using System.Xml.Serialization;
 
 
 namespace ExportRobo.Model
 {
     public class PortalUnicoSiscomex : Geral
     {
+        Model1Container db = new Model1Container();
+        string modoCertificado = ConfigurationSettings.AppSettings["modoCertificado"].ToString();
         public PortalUnicoSiscomex()
         {
             ServicePointManager.ServerCertificateValidationCallback += (sender, certificate, chain, errors) => true;
@@ -51,18 +54,122 @@ namespace ExportRobo.Model
             PUBLICO	   Público 
             */
         }
+        public class retornaListaParametro
+        {
+            public string NM_PARAMETRO { get; set; }
+            public string VR_PARAMETRO { get; set; }
+        }
         public class RetornoAutenticacao
         {
             public string SetToken { get; set; } // JSON Web Token (JWT) contendo as informações do usuário. Conforme o padrão JWT, esse token poderá ser decodificado (Base64) a fim de se extrair as informações do usuário para que as mesmas sejam utilizadas na aplicação cliente. O token é assinado digitalmente pelo servidor e verificado a cada requisição, garantindo a sua inviolabilidade.
             public string XCSRFToken { get; set; } //Token de prevenção contra ataques CSRF (Cross-Site Request Forgery). Ao contrário do JWT, esse token é criptografado e pode ser decodificado apenas no servidor. Esse token possui um tempo de vida de 60 minutos. A cada nova requisição, o token é regerado pelo servidor a fim de atualizar o seu tempo de expiração.
             public string XCSRFExpiration { get; set; } //Data de expiração do X-CSRF-Token, em milisegundos. Após essa data, o token não será mais aceito no servidor.
         }
+        public Boolean GetAtualizarParametro(string nmParametro, string valorParametro)
+        {
+
+            int? cdParametro = (from p in db.PARAMETRO
+                                where p.NM_PARAMETRO == nmParametro
+                                select p.CD_PARAMETRO).FirstOrDefault();
+
+            PARAMETRO editar = db.PARAMETRO.Single(x => x.CD_PARAMETRO == cdParametro);
+            editar.VR_PARAMETRO = valorParametro;
+            db.SaveChanges();
+
+            return true;
+        }
+
         public static IRestResponse<RetornoAutenticacao> Autenticacao;
 
         public void Autenticar()
         {
             try
             {
+
+                List<retornaListaParametro> listaParametro = new List<retornaListaParametro>();
+
+                listaParametro = (from p in db.PARAMETRO
+                                  where p.NM_PARAMETRO == "NM_TOKEN_PORTAL_UNICO" ||
+                                         p.NM_PARAMETRO == "DT_TOKEN_PORTAL_UNICO" ||
+                                           p.NM_PARAMETRO == "NM_X_CSRF_TOKEN_PORTAL_UNICO" ||
+                                           p.NM_PARAMETRO == "NM_X_CSRF_EXPIRATION_PORTAL_UNICO"
+                                  select new retornaListaParametro
+                                  {
+                                      NM_PARAMETRO = p.NM_PARAMETRO,
+                                      VR_PARAMETRO = p.VR_PARAMETRO
+                                  }).ToList();
+
+                if (listaParametro.Count() > 0)
+                {
+
+                    DateTime? dataTokenBanco = null;
+                    string nmTokenBanco = "";
+                    string nmXCSRFTokenBanco = "";
+                    string nmXCSRFExpirationBanco = "";
+                    string _dataTokenBanco = "";
+
+                    foreach (var item in listaParametro)
+                    {
+                        if (item.NM_PARAMETRO == "NM_TOKEN_PORTAL_UNICO")
+                        {
+                            nmTokenBanco = item.VR_PARAMETRO;
+                        }
+
+                        if (item.NM_PARAMETRO == "DT_TOKEN_PORTAL_UNICO")
+                        {
+                            if (!string.IsNullOrEmpty(item.VR_PARAMETRO))
+                            {
+                                try
+                                {
+                                    dataTokenBanco = DateTime.Parse(item.VR_PARAMETRO).AddMinutes(50);
+                                }
+                                catch
+                                {
+                                    dataTokenBanco = null;
+                                }
+                            }
+                        }
+
+                        if (item.NM_PARAMETRO == "NM_X_CSRF_TOKEN_PORTAL_UNICO")
+                        {
+                            nmXCSRFTokenBanco = item.VR_PARAMETRO;
+                        }
+
+                        if (item.NM_PARAMETRO == "NM_X_CSRF_EXPIRATION_PORTAL_UNICO")
+                        {
+                            nmXCSRFExpirationBanco = item.VR_PARAMETRO;
+                        }
+                    }
+
+
+
+                    if (nmTokenBanco != "" && dataTokenBanco > DateTime.Now)
+                    {
+                        if (BibliotecaRobot.Certificado == null)
+                        {
+
+                            BibliotecaRobot.Certificado = CarregarCertificado();
+
+                        }
+
+                        var responseAutenticado = new RestResponse<RetornoAutenticacao>
+                        {
+                            Data = new RetornoAutenticacao
+                            {
+                                SetToken = nmTokenBanco,
+                                XCSRFToken = nmXCSRFTokenBanco,
+                                XCSRFExpiration = nmXCSRFExpirationBanco
+                            }
+                        };
+
+                        
+
+                        Autenticacao = responseAutenticado;
+                        return;
+
+                    }
+                }
+
 
                 if (Autenticacao == null || Autenticacao.Content == "" || Autenticacao.Content.Contains("503 Service Unavailable"))
                 {
@@ -100,26 +207,33 @@ namespace ExportRobo.Model
                         return;
                     }
 
-                    
-                    foreach (Parameter item in response.Headers)
+
+                    foreach (var header in response.Headers)
                     {
-                        
-                        if (item.Name == "Set-Token")
+                        var headerName = header.Name;
+                        var headerValue = header.Value?.ToString();
+
+                        if (headerName.Equals("Set-Token", StringComparison.OrdinalIgnoreCase))
                         {
-                            response.Data.SetToken = item.Value.ToString();
-                            
+                            response.Data.SetToken = headerValue;
+                            GetAtualizarParametro("NM_TOKEN_PORTAL_UNICO", headerValue);
                         }
-                        if (item.Name == "X-CSRF-Token")
+
+                        if (headerName.Equals("X-CSRF-Token", StringComparison.OrdinalIgnoreCase))
                         {
-                            response.Data.XCSRFToken = item.Value.ToString();
-                            
+                            response.Data.XCSRFToken = headerValue;
+                            GetAtualizarParametro("NM_X_CSRF_TOKEN_PORTAL_UNICO", headerValue);
                         }
-                        if (item.Name == "X-CSRF-Expiration")
+
+                        if (headerName.Equals("X-CSRF-Expiration", StringComparison.OrdinalIgnoreCase))
                         {
-                            response.Data.XCSRFExpiration = item.Value.ToString();
-                            
+                            response.Data.XCSRFExpiration = headerValue;
+                            GetAtualizarParametro("NM_X_CSRF_EXPIRATION_PORTAL_UNICO", headerValue);
                         }
                     }
+
+
+                    GetAtualizarParametro("DT_TOKEN_PORTAL_UNICO", DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"));
 
                     Autenticacao = response;
                 }
@@ -136,7 +250,7 @@ namespace ExportRobo.Model
             try
             {
 
-                X509Store store = new X509Store(StoreLocation.CurrentUser);
+                X509Store store = new X509Store(modoCertificado == "local" ? StoreLocation.CurrentUser : StoreLocation.LocalMachine);
                 store.Open(OpenFlags.OpenExistingOnly);
                 foreach (X509Certificate2 item in store.Certificates)
                 {
@@ -159,13 +273,14 @@ namespace ExportRobo.Model
             try
             {
 
-                X509Store store = new X509Store(StoreLocation.CurrentUser);
+                X509Store store = new X509Store(modoCertificado == "local" ? StoreLocation.CurrentUser : StoreLocation.LocalMachine);
                 store.Open(OpenFlags.OpenExistingOnly);
                 X509Certificate2 certificado = null;
                 foreach (X509Certificate2 item in store.Certificates)
                 {
                     if (item.GetNameInfo(X509NameType.SimpleName, false) == nmCertificado)
                     {
+                        
                         certificado = item;
                     }
                 }
@@ -393,7 +508,7 @@ namespace ExportRobo.Model
                 RestRequest request = new RestRequest(Method.GET);
                 request.RequestFormat = DataFormat.Json;
 
-                X509Store store = new X509Store(StoreLocation.CurrentUser);
+                X509Store store = new X509Store(modoCertificado == "local" ? StoreLocation.CurrentUser : StoreLocation.LocalMachine);
                 store.Open(OpenFlags.OpenExistingOnly);
                 client.ClientCertificates = new X509CertificateCollection(store.Certificates);
                 request.AddHeader("Role-Type", Perfil);
@@ -468,7 +583,7 @@ namespace ExportRobo.Model
                 RestRequest request = new RestRequest(Method.GET);
                 request.RequestFormat = DataFormat.Json;
 
-                X509Store store = new X509Store(StoreLocation.CurrentUser);
+                X509Store store = new X509Store(modoCertificado == "local" ? StoreLocation.CurrentUser : StoreLocation.LocalMachine);
                 store.Open(OpenFlags.OpenExistingOnly);
                 client.ClientCertificates = new X509CertificateCollection(store.Certificates);
                 request.AddHeader("Role-Type", Perfil);
@@ -530,7 +645,7 @@ namespace ExportRobo.Model
                 RestRequest request = new RestRequest(Method.GET);
                 request.RequestFormat = DataFormat.Json;
 
-                X509Store store = new X509Store(StoreLocation.CurrentUser);
+                X509Store store = new X509Store(modoCertificado == "local" ? StoreLocation.CurrentUser : StoreLocation.LocalMachine);
                 store.Open(OpenFlags.OpenExistingOnly);
                 client.ClientCertificates = new X509CertificateCollection(store.Certificates);
                 request.AddHeader("Role-Type", Perfil);

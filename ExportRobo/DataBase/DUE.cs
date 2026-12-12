@@ -178,6 +178,10 @@ public partial class DUE
 
     public Nullable<System.DateTime> DT_ENVIO_EXTRATO_DIARIA_DESEMBARACO { get; set; }
 
+    public Nullable<System.DateTime> DT_RECEBIMENTO_NF { get; set; }
+
+    public string DS_MOTIVO_RECEB_NF { get; set; }
+
 
 
     public virtual ICollection<DUE_LOG_ENVIO> DUE_LOG_ENVIO { get; set; }

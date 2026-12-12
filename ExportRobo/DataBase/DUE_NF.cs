@@ -126,6 +126,28 @@ public partial class DUE_NF
 
     public Nullable<int> INC_CANCELAMENTO { get; set; }
 
+    public string DS_NOME_EXPORTADOR { get; set; }
+
+    public string DS_NOME_FANTASIA_EXPORTADOR { get; set; }
+
+    public string DS_ENDERECO_EXPORTADOR { get; set; }
+
+    public string DS_NUMERO_ENDERECO_EXPORTADOR { get; set; }
+
+    public string DS_COMPLEMENTO_ENDERECO_EXPORTADOR { get; set; }
+
+    public string DS_BAIRRO_EXPORTADOR { get; set; }
+
+    public string DS_MUNICIPIO_EXPORTADOR { get; set; }
+
+    public string DS_UF_EXPORTADOR { get; set; }
+
+    public string DS_CEP_EXPORTADOR { get; set; }
+
+    public string DS_FONE_EXPORTADOR { get; set; }
+
+    public string CD_INSC_ESTADUAL_EXPORTADOR { get; set; }
+
 
 
     public virtual DUE DUE { get; set; }

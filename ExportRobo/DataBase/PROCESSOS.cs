@@ -35,6 +35,8 @@ public partial class PROCESSOS
 
         this.CERTIFICADO_ORIGEM_AC = new HashSet<CERTIFICADO_ORIGEM_AC>();
 
+        this.PROCESSO_DUE_NF_LPCO = new HashSet<PROCESSO_DUE_NF_LPCO>();
+
     }
 
 
@@ -498,6 +500,30 @@ public partial class PROCESSOS
 
     public Nullable<System.DateTime> DT_FINALIZADO { get; set; }
 
+    public string IC_PAGAMENTO_BL { get; set; }
+
+    public string STR_CODIGOESPECIE { get; set; }
+
+    public Nullable<int> CD_PROCESSO_QUEBRA { get; set; }
+
+    public Nullable<int> CD_TERMINAL_REDEX { get; set; }
+
+    public Nullable<int> CD_ARMAZEM { get; set; }
+
+    public Nullable<int> CD_FUMIGADORA { get; set; }
+
+    public Nullable<int> CD_CERTIFICADORA { get; set; }
+
+    public Nullable<System.DateTime> DT_CARGA_INICIO { get; set; }
+
+    public Nullable<System.DateTime> DT_CARGA_FIM { get; set; }
+
+    public Nullable<int> CD_RESPONSAVEL_TRAFEGO { get; set; }
+
+    public Nullable<int> CD_RESPONSAVEL_DESEMBARACO { get; set; }
+
+    public Nullable<int> CD_RESPONSAVEL_DOCUMENTO { get; set; }
+
 
 
     public virtual ICollection<DUE> DUE { get; set; }
@@ -541,6 +567,16 @@ public partial class PROCESSOS
     public virtual ICollection<TBL_DOCUMENTO> TBL_DOCUMENTO { get; set; }
 
     public virtual ICollection<CERTIFICADO_ORIGEM_AC> CERTIFICADO_ORIGEM_AC { get; set; }
+
+    public virtual ENTIDADE ENTIDADE12 { get; set; }
+
+    public virtual ENTIDADE ENTIDADE31 { get; set; }
+
+    public virtual ENTIDADE ENTIDADE91 { get; set; }
+
+    public virtual ENTIDADE ENTIDADE13 { get; set; }
+
+    public virtual ICollection<PROCESSO_DUE_NF_LPCO> PROCESSO_DUE_NF_LPCO { get; set; }
 
 }
 

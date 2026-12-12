@@ -12,6 +12,7 @@ using System.Configuration;
 using System.Data.Entity;
 using System.Data.SqlClient;
 using System.Runtime.Remoting.Contexts;
+using System.Runtime.InteropServices;
 
 
 namespace ExportRobo.Model
@@ -54,7 +55,7 @@ namespace ExportRobo.Model
                               .FirstOrDefault();
             }
 
-            
+
 
         }
 
@@ -110,7 +111,7 @@ namespace ExportRobo.Model
 
         }
 
-        
+
 
         public List<camposDUEPesquisa> retornaDUEConsultaDeadLine()
         {
@@ -149,7 +150,7 @@ namespace ExportRobo.Model
                           select new camposDUEPesquisa
                           {
                               DT_PROCESSO = Orip.DT_ABERTURA_PROCESSO,
-                              NR_PROCESSO = Orip.CD_NUMERO_PROCESSO != null ? "DEX-" + Orip.CD_NUMERO_PROCESSO.Substring(2, 6) + "/" + Orip.CD_NUMERO_PROCESSO.Substring(0, 2) : "",
+                              NR_PROCESSO = Orip.CD_NUMERO_PROCESSO != null ? "M-" + Orip.CD_NUMERO_PROCESSO.Substring(4, 4) + "/" + Orip.CD_NUMERO_PROCESSO.Substring(0, 2) : "",
                               DT_REGISTRO = due.DT_DUE,
                               DT_DEAD_LINE_CARGA = prOri.DT_DEAD_LINE_CONTAINER,
                               NR_DUE = due.CD_NUMERO_DUE,
@@ -178,7 +179,7 @@ namespace ExportRobo.Model
         {
             IQueryable<camposDUEPesquisa> lstDUE = Enumerable.Empty<camposDUEPesquisa>().AsQueryable();
             IQueryable<camposDUEPesquisa> lstDUEProcesso = Enumerable.Empty<camposDUEPesquisa>().AsQueryable();
-            
+
             if (nrDUE != "" || nrRUC != "")
             {
                 lstDUE = (from due in db.DUE
@@ -209,7 +210,7 @@ namespace ExportRobo.Model
                           select new camposDUEPesquisa
                           {
                               DT_PROCESSO = Orip.DT_ABERTURA_PROCESSO,
-                              NR_PROCESSO = Orip.CD_NUMERO_PROCESSO != null ? "DEX-" + Orip.CD_NUMERO_PROCESSO.Substring(2, 6) + "/" + Orip.CD_NUMERO_PROCESSO.Substring(0, 2) : "",
+                              NR_PROCESSO = Orip.CD_NUMERO_PROCESSO != null ? "M-" + Orip.CD_NUMERO_PROCESSO.Substring(4, 4) + "/" + Orip.CD_NUMERO_PROCESSO.Substring(0, 2) : "",
                               DT_REGISTRO = due.DT_DUE,
                               DT_DEAD_LINE_CARGA = prOri.DT_DEAD_LINE_CONTAINER,
                               NR_DUE = due.CD_NUMERO_DUE,
@@ -274,15 +275,15 @@ namespace ExportRobo.Model
                           from recintoEmbarqueOri in recintoEmbarqueLeft.DefaultIfEmpty()
 
                           where due.CD_NUMERO_DUE != null && due.DT_CANCELADO == null && !(due.IC_STATUS_PARA_ENVIO_TRANSMISSAO == 70
-                              
+
                               || due.IC_STATUS_PARA_ENVIO_TRANSMISSAO == 80
                               || due.IC_STATUS_PARA_ENVIO_TRANSMISSAO == 81 || due.IC_STATUS_PARA_ENVIO_TRANSMISSAO == 82 || due.IC_STATUS_PARA_ENVIO_TRANSMISSAO == 83 || due.IC_STATUS_PARA_ENVIO_TRANSMISSAO == 83
-                              || due.IC_STATUS_PARA_ENVIO_TRANSMISSAO == 86 ) //&& (due.DT_EXPIRACAO_PRAZO == null)
+                              || due.IC_STATUS_PARA_ENVIO_TRANSMISSAO == 86) //&& (due.DT_EXPIRACAO_PRAZO == null)
 
                           select new camposDUEPesquisa
                           {
                               DT_PROCESSO = Orip.DT_ABERTURA_PROCESSO,
-                              NR_PROCESSO = Orip.CD_NUMERO_PROCESSO != null ? "DEX-" + Orip.CD_NUMERO_PROCESSO.Substring(2, 6) + "/" + Orip.CD_NUMERO_PROCESSO.Substring(0, 2) : "",
+                              NR_PROCESSO = Orip.CD_NUMERO_PROCESSO != null ? "M-" + Orip.CD_NUMERO_PROCESSO.Substring(4, 4) + "/" + Orip.CD_NUMERO_PROCESSO.Substring(0, 2) : "",
                               DT_REGISTRO = due.DT_DUE,
                               DT_DEAD_LINE_CARGA = prOri.DT_DEAD_LINE_CONTAINER,
                               NR_DUE = due.CD_NUMERO_DUE,
@@ -305,7 +306,7 @@ namespace ExportRobo.Model
                           });
 
             }
-            
+
             lstDUEProcesso = (from p in db.PROCESSOS
                               join sit in db.DUE_SITUACAO on p.IC_STATUS_DUE equals sit.CD_SITUACAO
                               join cli in db.ENTIDADE on p.CD_CLIENTE equals cli.CD_ENTIDADE
@@ -323,7 +324,7 @@ namespace ExportRobo.Model
                               select new camposDUEPesquisa
                               {
                                   DT_PROCESSO = p.DT_ABERTURA_PROCESSO,
-                                  NR_PROCESSO = p.CD_NUMERO_PROCESSO != null ? "DEX-" + p.CD_NUMERO_PROCESSO.Substring(2, 6) + "/" + p.CD_NUMERO_PROCESSO.Substring(0, 2) : "",
+                                  NR_PROCESSO = p.CD_NUMERO_PROCESSO != null ? "M-" + p.CD_NUMERO_PROCESSO.Substring(4, 4) + "/" + p.CD_NUMERO_PROCESSO.Substring(0, 2) : "",
                                   DT_REGISTRO = p.DT_REGISTRO_DUE,
                                   DT_DEAD_LINE_CARGA = prOri.DT_DEAD_LINE_CONTAINER,
                                   NR_DUE = p.NR_DUE,
@@ -370,7 +371,7 @@ namespace ExportRobo.Model
         {
             IQueryable<camposDUEPesquisa> lstDUE = Enumerable.Empty<camposDUEPesquisa>().AsQueryable();
             IQueryable<camposDUEPesquisa> lstDUEProcesso = Enumerable.Empty<camposDUEPesquisa>().AsQueryable();
-
+            DateTime dtStart = DateTime.Now.AddDays(-30);
             lstDUE = (from due in db.DUE
                       join sit in db.DUE_SITUACAO on due.IC_STATUS_PARA_ENVIO_TRANSMISSAO equals sit.CD_SITUACAO
 
@@ -402,13 +403,14 @@ namespace ExportRobo.Model
 
                       where due.CD_NUMERO_DUE != null && due.DT_CANCELADO == null && !(due.IC_STATUS_PARA_ENVIO_TRANSMISSAO == 70 || due.IC_STATUS_PARA_ENVIO_TRANSMISSAO == 80
                       || due.IC_STATUS_PARA_ENVIO_TRANSMISSAO == 81 || due.IC_STATUS_PARA_ENVIO_TRANSMISSAO == 82 || due.IC_STATUS_PARA_ENVIO_TRANSMISSAO == 83
-                      || due.IC_STATUS_PARA_ENVIO_TRANSMISSAO == 86) && (due.DT_EXPIRACAO_PRAZO == null) && (due.IC_STATUS_PARA_ENVIO_TRANSMISSAO == 40 && due.IC_BLOQUEIO == 2) //&&
+                      || due.IC_STATUS_PARA_ENVIO_TRANSMISSAO == 86) && (due.DT_EXPIRACAO_PRAZO == null) && (due.IC_STATUS_PARA_ENVIO_TRANSMISSAO == 40) //&&
+                      && due.DT_TRANSMISSAO <= dtStart
                       //(viOri.DT_DESATRACACAO != null)
 
                       select new camposDUEPesquisa
                       {
                           DT_PROCESSO = Orip.DT_ABERTURA_PROCESSO,
-                          NR_PROCESSO = Orip.CD_NUMERO_PROCESSO != null ? "DEX-" + Orip.CD_NUMERO_PROCESSO.Substring(2, 6) + "/" + Orip.CD_NUMERO_PROCESSO.Substring(0, 2) : "",
+                          NR_PROCESSO = Orip.CD_NUMERO_PROCESSO != null ? "M-" + Orip.CD_NUMERO_PROCESSO.Substring(4, 4) + "/" + Orip.CD_NUMERO_PROCESSO.Substring(0, 2) : "",
                           DT_REGISTRO = due.DT_DUE,
                           DT_DEAD_LINE_CARGA = prOri.DT_DEAD_LINE_CONTAINER,
                           NR_DUE = due.CD_NUMERO_DUE,
@@ -454,7 +456,7 @@ namespace ExportRobo.Model
                               select new camposDUEPesquisa
                               {
                                   DT_PROCESSO = p.DT_ABERTURA_PROCESSO,
-                                  NR_PROCESSO = p.CD_NUMERO_PROCESSO != null ? "DEX-" + p.CD_NUMERO_PROCESSO.Substring(2, 6) + "/" + p.CD_NUMERO_PROCESSO.Substring(0, 2) : "",
+                                  NR_PROCESSO = p.CD_NUMERO_PROCESSO != null ? "M-" + p.CD_NUMERO_PROCESSO.Substring(4, 4) + "/" + p.CD_NUMERO_PROCESSO.Substring(0, 2) : "",
                                   DT_REGISTRO = p.DT_REGISTRO_DUE,
                                   DT_DEAD_LINE_CARGA = prOri.DT_DEAD_LINE_CONTAINER,
                                   NR_DUE = p.NR_DUE,
@@ -560,7 +562,7 @@ namespace ExportRobo.Model
                               CD_PROCESSO = due.CD_PROCESSO,
                               CD_PROCESSORESERVA = prOri.CD_PROCESSORESERVA,
                               CD_RESERVA = resOri.CD_RESERVA,
-                              NR_PROCESSO = Orip.CD_NUMERO_PROCESSO != null ? "DEX-" + Orip.CD_NUMERO_PROCESSO.Substring(2, 6) + "/" + Orip.CD_NUMERO_PROCESSO.Substring(0, 2) : "",
+                              NR_PROCESSO = Orip.CD_NUMERO_PROCESSO != null ? "M-" + Orip.CD_NUMERO_PROCESSO.Substring(4, 4) + "/" + Orip.CD_NUMERO_PROCESSO.Substring(0, 2) : "",
                               CD_GRUPOCLI = gOri.CD_GRUPOCLI,
                               SG_TIPO_DUE = due.SG_TIPO_DUE,
                               CD_NAVIO = navOri.CD_NAVIO,
@@ -725,8 +727,8 @@ namespace ExportRobo.Model
 
                               join termRedex in db.ENTIDADE on prcOri.CD_TERMINAL_REDEX == null ? 0 : prcOri.CD_TERMINAL_REDEX equals termRedex.CD_ENTIDADE into termRedexLeft
                               from termRedex in termRedexLeft.DefaultIfEmpty()
-                              //join termEmb in db.ENTIDADE on viagemOri.CD_TERMINAL_ATRACACAO == null ? 0 : vaOri.CD_TERMINAL_ATRACACAO equals termEmb.CD_ENTIDADE into termEmbLeft
-                              //from termEmbOri in termEmbLeft.DefaultIfEmpty()
+                                  //join termEmb in db.ENTIDADE on viagemOri.CD_TERMINAL_ATRACACAO == null ? 0 : vaOri.CD_TERMINAL_ATRACACAO equals termEmb.CD_ENTIDADE into termEmbLeft
+                                  //from termEmbOri in termEmbLeft.DefaultIfEmpty()
 
                               where due.CD_DUE == idDUe && (gOri.SG_ANALISTA == false || gOri.SG_ANALISTA == null)
 
@@ -737,7 +739,7 @@ namespace ExportRobo.Model
                                   CD_PROCESSO = due.CD_PROCESSO,
                                   CD_PROCESSORESERVA = prOri.CD_PROCESSORESERVA,
                                   CD_RESERVA = resOri.CD_RESERVA,
-                                  NR_PROCESSO = Orip.CD_NUMERO_PROCESSO != null ? "DEX-" + Orip.CD_NUMERO_PROCESSO.Substring(2, 6) + "/" + Orip.CD_NUMERO_PROCESSO.Substring(0, 2) : "",
+                                  NR_PROCESSO = Orip.CD_NUMERO_PROCESSO != null ? "M-" + Orip.CD_NUMERO_PROCESSO.Substring(4, 4) + "/" + Orip.CD_NUMERO_PROCESSO.Substring(0, 2) : "",
                                   CD_GRUPOCLI = gOri.CD_GRUPOCLI,
                                   SG_TIPO_DUE = due.SG_TIPO_DUE,
                                   CD_NAVIO = navOri.CD_NAVIO,
@@ -761,7 +763,7 @@ namespace ExportRobo.Model
                                   DT_DESEMBARACO = due.DT_DESEMBARACO == null ? due.DT_DESEMBARACO : due.DT_DESEMBARACO,
                                   //NR_CONTAINER = FN_RETORNA_CONTAINER_PROCESSO(Orip.CD_PROCESSO),
 
-                               
+
                                   STR_CODIGOMOEDA = due.STR_CODIGOMOEDA,
                                   DS_SITUACAO = due.DS_SITUACAO,
                                   CD_EXPORTADOR = due.CD_EXPORTADOR,
@@ -888,7 +890,7 @@ namespace ExportRobo.Model
 
                                   CD_PROCESSO = p.CD_PROCESSO,
                                   CD_PROCESSORESERVA = prOri.CD_PROCESSORESERVA,
-                                  NR_PROCESSO = "DEX-" + p.CD_NUMERO_PROCESSO.Substring(2, 6) + "/" + p.CD_NUMERO_PROCESSO.Substring(0, 2),
+                                  NR_PROCESSO = p.CD_NUMERO_PROCESSO != null ? "M-" + p.CD_NUMERO_PROCESSO.Substring(4, 4) + "/" + p.CD_NUMERO_PROCESSO.Substring(0, 2) : "",
 
                                   CD_NAVIO = navOri.CD_NAVIO,
 
@@ -903,7 +905,7 @@ namespace ExportRobo.Model
 
                                   DS_ARMADOR = armOri.NM_FANTASIA_ENTIDADE,
                                   CD_NUMERO_DUE = p.NR_DUE,
-                                  CD_NUMERO_RUC = p.NR_RUC,
+                                  CD_NUMERO_RUC = p.CD_RUC,
                                   DT_DUE = p.DT_REGISTRO_DUE,
                                   DT_DESEMBARACO = p.DT_DESEMBARACO_DUE == null ? p.DT_DESEMBARACO_DUE : p.DT_DESEMBARACO_DUE,
                                   //NR_CONTAINER = FN_RETORNA_CONTAINER_PROCESSO(p.CD_PROCESSO),
@@ -996,10 +998,10 @@ namespace ExportRobo.Model
             #region Coleta os dados de retorno
             try
             {
-               int idSituacao = 0;
+                int idSituacao = 0;
                 string dsSituacao = "";
 
-
+                bool dueporRUC = false;
                 //SELECTIONAR A DUE
                 int idDUE = 0;
                 int icContigente = 0;
@@ -1007,11 +1009,22 @@ namespace ExportRobo.Model
 
                 if (due == null)
                 {
-                    PROCESSOS processo = db.PROCESSOS.FirstOrDefault(x => x.NR_DUE == conteudo.due.numero);
-                    if (processo != null)
+                    DataBase.DUE duex = db.DUE.FirstOrDefault(x => x.CD_NUMERO_RUC == conteudo.due.ruc);
+                    if (duex != null)
                     {
-                        idDUE = processo.CD_PROCESSO;
-                        icContigente = 1;
+                        due = duex;
+                        idDUE = due.CD_DUE;
+                        dueporRUC = true;
+
+                    }
+                    else
+                    {
+                        PROCESSOS processo = db.PROCESSOS.FirstOrDefault(x => x.NR_DUE == conteudo.due.numero || x.CD_RUC == conteudo.due.ruc);
+                        if (processo != null)
+                        {
+                            idDUE = processo.CD_PROCESSO;
+                            icContigente = 1;
+                        }
                     }
                 }
                 else
@@ -1033,7 +1046,8 @@ namespace ExportRobo.Model
                     {
                         mil = conteudo.data.Substring(20, 3);
                     }
-                    catch {
+                    catch
+                    {
                         mil = "000";
                     }
 
@@ -1046,7 +1060,7 @@ namespace ExportRobo.Model
 
                     Email email = new Email();
                     List<string> anexo = new List<string>();
-                    
+
                     DUE_SITUACAO due_sitiacao = db.DUE_SITUACAO.FirstOrDefault(p => p.ID_SITUACAO == conteudo.tipo);
                     if (due_sitiacao != null)
                     {
@@ -1065,10 +1079,11 @@ namespace ExportRobo.Model
                             var due_historico = (from h in db.DUE_SITUACAO_HISTORICO
                                                  where h.CD_DUE == idDUE
                                                  orderby h.DT_SITUACAO2
-                                                     select h
-                                                     ).OrderByDescending(x=>x.DT_SITUACAO2).FirstOrDefault();
+                                                 select h
+                                                     ).OrderByDescending(x => x.DT_SITUACAO2).FirstOrDefault();
 
-                            if (due_historico != null) {
+                            if (due_historico != null)
+                            {
                                 if ((due_historico.DT_SITUACAO2 > dtSituacao) && (idSituacao != 40) && (idSituacao != 21) && (idSituacao != 70))
                                 {
                                     LOG_NOTICACAO_DUE log1 = db.LOG_NOTICACAO_DUE.FirstOrDefault(x => x.ID_LOG == idLog);
@@ -1093,16 +1108,35 @@ namespace ExportRobo.Model
                                     }
 
                                     return true;
-                                    
+
                                 }
-                                
+
                             }
                             bool bAtualizou = false;
                             due.CD_STATUS_HISTORICO = idSituacao;
                             //Se DUE registrada e a mesma não foi 
-                            DateTime dtTransmissao = (DateTime)due.DT_TRANSMISSAO;
-                            dtTransmissao = dtTransmissao.AddMinutes(20);
+                            //DateTime dtTransmissao = (DateTime)due.DT_TRANSMISSAO;
+                            //dtTransmissao = dtTransmissao.AddMinutes(20);
+                            if (due.CD_NUMERO_DUE == null)
+                                due.CD_NUMERO_DUE = conteudo.due.numero;
 
+                            if (idSituacao == 10 && due.DT_TRANSMISSAO == null)
+                            {
+                                due.IC_STATUS_PARA_ENVIO_TRANSMISSAO = 10;
+                                due.DS_SITUACAO = dsSituacao;
+                                due.DT_TRANSMISSAO = dtSituacao;
+                                db.SaveChanges();
+                                bAtualizou = true;
+                            }
+
+                            if (idSituacao == 11 && due.DT_TRANSMISSAO != null)
+                            {
+                                due.IC_STATUS_PARA_ENVIO_TRANSMISSAO = 11;
+                                due.DS_SITUACAO = dsSituacao;
+
+                                db.SaveChanges();
+                                bAtualizou = true;
+                            }
 
                             //Desembaraçado pronto para embarque
                             if ((idSituacao == 40) && due.DT_DESEMBARACO == null)
@@ -1127,9 +1161,9 @@ namespace ExportRobo.Model
                                     }
                                     // Caso o desembaraço seja no redex SATEL de SANTOS envia e-mail para o terminal avisando do desembaraço
                                     //if (dadosDUE.FirstOrDefault().CD_RECINTO_DESPACHO == "8932762")
-                                        //email.EnviaEmailDUETerminalDespacho(dadosDUE.FirstOrDefault().DS_EMAIL_RECINTO_DESPACHO, conteudo.tipo, dtSituacao, due.CD_NUMERO_DUE, anexo, dadosDUE.FirstOrDefault());
+                                    //email.EnviaEmailDUETerminalDespacho(dadosDUE.FirstOrDefault().DS_EMAIL_RECINTO_DESPACHO, conteudo.tipo, dtSituacao, due.CD_NUMERO_DUE, anexo, dadosDUE.FirstOrDefault());
 
-                                    
+
                                     //Se não existir outra DUE no processo pendente então gera o follow-up
                                     DataBase.DUE dueAux = db.DUE.FirstOrDefault(x => x.CD_PROCESSO == cd_processo && x.CD_DUE != idDUE && x.DT_CANCELADO == null && ((x.IC_STATUS_PARA_ENVIO_TRANSMISSAO != 40)));
                                     if (dueAux == null)
@@ -1300,7 +1334,7 @@ namespace ExportRobo.Model
 
                                     try
                                     {
-                                       
+
 
                                         string nmCaminhoDocumento = ConfigurationSettings.AppSettings["nmCaminhoDocumento"].ToString();
                                         string nmCaminhoCompartilhado = ConfigurationSettings.AppSettings["nmCaminhoCompartilhado"].ToString();
@@ -1394,7 +1428,7 @@ namespace ExportRobo.Model
 
                                     try
                                     {
-                                        
+
 
                                         string nmCaminhoDocumento = ConfigurationSettings.AppSettings["nmCaminhoDocumento"].ToString();
                                         string nmCaminhoCompartilhado = ConfigurationSettings.AppSettings["nmCaminhoCompartilhado"].ToString();
@@ -1457,7 +1491,7 @@ namespace ExportRobo.Model
                                 bAtualizou = true;
                                 db.SaveChanges();
 
-                                
+
 
                             }
                             if (idSituacao == 106 || idSituacao == 107 || idSituacao == 102 || idSituacao == 194 || idSituacao == 117 || idSituacao == 116 ||
@@ -1467,6 +1501,14 @@ namespace ExportRobo.Model
                                 camposDUE dadosDUE = retornaDUE(idDUE, icContigente).FirstOrDefault();
                                 email.EnviaEmailDUE(strEmailDesembaraco, conteudo.tipo, dtSituacao, due.CD_NUMERO_DUE, anexo, dadosDUE);
                                 atualizaAtividadesdoSistema(due.CD_DUE, 1, "PEXEFL");
+                            }
+                            if (dueporRUC)
+                            {
+                                due.CD_NUMERO_DUE = conteudo.due.numero;
+                                due.IC_STATUS_PARA_ENVIO_TRANSMISSAO = idSituacao;
+                                due.DS_SITUACAO = dsSituacao;
+                                db.SaveChanges();
+                                bAtualizou = true;
                             }
                             //Só grava se não entrou em nenhum if
                             if (!bAtualizou)
@@ -1514,7 +1556,7 @@ namespace ExportRobo.Model
                             //Força atualizar status dos processos
                             //atualizaStatusProcesso2(processo.CD_PROCESSO, 1);
                             var due_historico = (from h in db.DUE_SITUACAO_HISTORICO
-                                                 where h.CD_DUE == idDUE
+                                                 where h.CD_PROCESSO == idDUE
                                                  orderby h.DT_SITUACAO2 descending
                                                  select h
                                                      ).FirstOrDefault();
@@ -1536,10 +1578,29 @@ namespace ExportRobo.Model
                             }
 
                             processo.CD_STATUS_HISTORICO_DUE = idSituacao;
+                            //Grava o número
+                            processo.NR_DUE = conteudo.due.numero;
                             //Se DUE registrada e a mesma não foi 
-                            DateTime dtTransmissao = (DateTime)processo.DT_REGISTRO_DUE;
-                            dtTransmissao = dtTransmissao.AddMinutes(20);
+                            //DateTime dtTransmissao = (DateTime)processo.DT_REGISTRO_DUE;
+                            //dtTransmissao = dtTransmissao.AddMinutes(20);
                             //Desembaraçado pronto para embarque
+                            if (idSituacao == 10 && processo.DT_REGISTRO_DUE == null)
+                            {
+                                processo.IC_STATUS_DUE = 10;
+
+                                processo.DT_REGISTRO_DUE = dtSituacao;
+                                db.SaveChanges();
+
+                            }
+
+                            if (idSituacao == 11)
+                            {
+                                processo.IC_STATUS_DUE = 11;
+                                //due.DS_SITUACAO = dsSituacao;
+
+                                db.SaveChanges();
+
+                            }
                             if (idSituacao == 40 && processo.DT_DESEMBARACO_DUE == null)
                             {
                                 processo.IC_STATUS_DUE = idSituacao;
@@ -1549,8 +1610,6 @@ namespace ExportRobo.Model
                                 //Retornar dados completo da DUE/PROCESSO
                                 camposDUE dadosDUE = retornaDUE(idDUE, icContigente).FirstOrDefault();
 
-
-                                email.EnviaEmailDUE(strEmailSuporte, conteudo.tipo, dtSituacao, processo.NR_DUE, anexo, dadosDUE);
                                 if (strEmailDesembaraco != "")
                                 {
                                     //if (dadosDUE.CD_ORIGEM == 128)
@@ -1561,31 +1620,10 @@ namespace ExportRobo.Model
                                 //Atualiza o status dos containers do processo 
                                 atualizaStatusProcesso2(processo.CD_PROCESSO, 1);
                                 InsereFollowUpProcesso(processo.CD_PROCESSO, 5, 1, DateTime.Now);
+                                atualizaAtividadesdoSistema(processo.CD_PROCESSO, 1, "PEXDES", icContigente);
 
                             }
-
-
-                            //Desembaraçada com Bloqueio, enviar email avisando dessa DUE
-                            if (idSituacao == 40)
-                            {
-                                processo.IC_STATUS_DUE = idSituacao;
-                                processo.DT_BLOQUEIO_ADM = dtSituacao;
-                                db.SaveChanges();
-
-                                camposDUE dadosDUE = retornaDUE(idDUE, icContigente).FirstOrDefault();
-
-                                //Envia para suporte também
-                                email.EnviaEmailDUE(strEmailSuporte, conteudo.tipo, dtSituacao, processo.NR_DUE, anexo, dadosDUE);
-                                email.EnviaEmailDUE(strEmailDUE, conteudo.tipo, dtSituacao, processo.NR_DUE, anexo, dadosDUE);
-                                if (strEmailDesembaraco != "")
-                                {
-                                    //ENVIA E-MAIL PARA O PESSOAL DO DESEMBARAÇO SOMENTE QUANDO FOR SANTOS
-                                    //if (dadosDUE.CD_ORIGEM == 128)
-                                    email.EnviaEmailDUE(strEmailDesembaraco, conteudo.tipo, dtSituacao, processo.NR_DUE, anexo, dadosDUE);
-                                }
-
-                                //
-                            }
+                            
                             //Embarque Antecipado
                             if ((idSituacao == 24 || idSituacao == 25 || idSituacao == 26))
                             {
@@ -1593,7 +1631,7 @@ namespace ExportRobo.Model
                                 //processo.DS_SITUACAO = dsSituacao;
                                 db.SaveChanges();
                                 //bAtualizou = true;
-
+                                atualizaAtividadesdoSistema(processo.CD_PROCESSO, 1, "PEXEAA", 1);
                             }
                             //Caiu em canal laranja ou vermelho, enviar email avisando.
                             if (idSituacao == 21 && processo.DT_CANAL_VERMELHO == null)
@@ -1609,7 +1647,7 @@ namespace ExportRobo.Model
                                 InsereFollowUpProcesso(processo.CD_PROCESSO, 38, 1, dtSituacao);
 
 
-                                email.EnviaEmailDUE(emailDiretoria, conteudo.tipo, dtSituacao, processo.NR_DUE, anexo, dadosDUE);
+                                //email.EnviaEmailDUE(emailDiretoria, conteudo.tipo, dtSituacao, processo.NR_DUE, anexo, dadosDUE);
                                 //Envia para suporte também
                                 email.EnviaEmailDUE(strEmailSuporte, conteudo.tipo, dtSituacao, processo.NR_DUE, anexo, dadosDUE);
                                 if (strEmailDesembaraco != "")
@@ -1618,7 +1656,8 @@ namespace ExportRobo.Model
                                 }
 
                                 //Avisar analista que abriu o processo
-                                retornaAnalistaProcesso(idDUE, "V", conteudo.tipo,  dtSituacao, dadosDUE);
+                                retornaAnalistaProcesso(idDUE, "V", conteudo.tipo, dtSituacao, dadosDUE);
+                                atualizaAtividadesdoSistema(processo.CD_PROCESSO, 1, "PEXCVE", 1);
 
                             }
                             if (idSituacao == 30 && processo.DT_ANALISE_FISCAL == null)
@@ -1628,6 +1667,7 @@ namespace ExportRobo.Model
 
                                 db.SaveChanges();
                                 InsereFollowUpProcesso(processo.CD_PROCESSO, 77, 1, dtSituacao);
+                                atualizaAtividadesdoSistema(processo.CD_PROCESSO, 1, "PEXANF", 1);
 
                             }
                             if (idSituacao == 81 && processo.DT_EXPIRACAO_PRAZO == null)
@@ -1642,26 +1682,49 @@ namespace ExportRobo.Model
 
 
 
-                                email.EnviaEmailDUE(strEmailSuporte, conteudo.tipo, dtSituacao, processo.NR_DUE, anexo, dadosDUE);
+                                //email.EnviaEmailDUE(strEmailSuporte, conteudo.tipo, dtSituacao, processo.NR_DUE, anexo, dadosDUE);
                                 email.EnviaEmailDUE(strEmailDUE, conteudo.tipo, dtSituacao, processo.NR_DUE, anexo, dadosDUE);
                                 //Avisar analista que abriu o processo
                                 retornaAnalistaProcesso(idDUE, "P", conteudo.tipo, dtSituacao, dadosDUE);
+                                atualizaAtividadesdoSistema(processo.CD_PROCESSO, 1, "PEXCEP", 1);
                             }
+
+
+                            if ((idSituacao == 80 || idSituacao == 82 || idSituacao == 83 || idSituacao == 86))
+                            {
+                                processo.IC_STATUS_DUE = idSituacao;
+
+
+                                db.SaveChanges();
+
+                                //insereFollowUpDUE(due.CD_DUE, 1, dtSituacao, "C");
+                                atualizaAtividadesdoSistema(processo.CD_PROCESSO, 1, "PEXCPA", 1);
+                            }
+
+                            if (idSituacao == 106 || idSituacao == 107 || idSituacao == 102 || idSituacao == 194 || idSituacao == 117 || idSituacao == 116 ||
+                                idSituacao == 114 || idSituacao == 115 || idSituacao == 108 || idSituacao == 111 ||
+                                idSituacao == 92 || idSituacao == 98 || idSituacao == 96 || idSituacao == 95 || idSituacao == 94)
+                            {
+                                camposDUE dadosDUE = retornaDUE(idDUE, icContigente).FirstOrDefault();
+                                email.EnviaEmailDUE(strEmailDesembaraco, conteudo.tipo, dtSituacao, processo.NR_DUE, anexo, dadosDUE);
+                                atualizaAtividadesdoSistema(processo.CD_PROCESSO, 1, "PEXEFL", 1);
+                            }
+
                             if (idSituacao == 70)
                             {
                                 processo.IC_STATUS_DUE = idSituacao;
                                 processo.DT_AVERBADO = dtSituacao;
 
                             }
-                            db.SaveChanges();
                             LOG_NOTICACAO_DUE log = db.LOG_NOTICACAO_DUE.FirstOrDefault(x => x.ID_LOG == idLog);
                             if (log != null)
                             {
                                 //Grava todo histórico que receber
-                                /*
+
                                 DUE_SITUACAO_HISTORICO due_insert = new DUE_SITUACAO_HISTORICO();
-                                due_insert.CD_DUE = idDUE;
+                                due_insert.CD_DUE = null;
                                 due_insert.SG_MODO = "P";
+                                due_insert.CD_PROCESSO = idDUE;
                                 due_insert.CD_SITUACAO = idSituacao;
                                 due_insert.DS_SITUACAO = dsSituacao;
                                 due_insert.NR_DUE = conteudo.due.numero;
@@ -1671,7 +1734,7 @@ namespace ExportRobo.Model
                                 due_insert.DT_CONSULTA = DateTime.Now;
                                 due_insert.DS_RECEBIDO = dsRecebido;
                                 db.DUE_SITUACAO_HISTORICO.Add(due_insert);
-                                */
+
                                 log.DT_ATUALIZADO = DateTime.Now;
 
                                 db.SaveChanges();
@@ -1700,7 +1763,8 @@ namespace ExportRobo.Model
 
 
         }
-        public void BaixaDUEProcessoNaoExiste(int idDUE) {
+        public void BaixaDUEProcessoNaoExiste(int idDUE)
+        {
             PROCESSOS processo = db.PROCESSOS.FirstOrDefault(x => x.CD_PROCESSO == idDUE);
 
             if (processo != null)
@@ -1714,8 +1778,8 @@ namespace ExportRobo.Model
             }
         }
         public bool webHooksContigencia(IRestResponse<PortalUnicoSiscomex.RetornoConsulta> consultaPortal)
-        { 
-        
+        {
+
             #region Coleta os dados de retorno
             int idSituacao = (int)consultaPortal.Data.situacaoDUE;
             DateTime dtSituacao = Convert.ToDateTime(consultaPortal.Data.dataSituacaoDUE);
@@ -1730,14 +1794,17 @@ namespace ExportRobo.Model
             string nrDeclarante = consultaPortal.Data.exportadores[0].numero;
             string nrDUE = consultaPortal.Data.numeroDUE;
             string nrRUC = consultaPortal.Data.numeroRUC;
-            
-            
+
+
             DUE_SITUACAO due_sit = db.DUE_SITUACAO.FirstOrDefault(p => p.CD_SITUACAO == idSituacao);
             if (due_sit != null)
             {
                 dsSituacao = due_sit.DS_SITUACAO;
                 dsIDSituacao = due_sit.ID_SITUACAO;
             }
+            //Só envia se a DUE estiver na situação de Averbada.
+            if (idSituacao != 70)
+                return true;
 
             string sMotawebHooks = "";
 
@@ -1898,7 +1965,7 @@ namespace ExportRobo.Model
                                 if (dadosDUE.FirstOrDefault().CD_ORIGEM == 128)
                                     email.EnviaEmailDUE(strEmailDesembaraco, dsSituacao, dtSituacao, due.CD_NUMERO_DUE, anexo, dadosDUE.FirstOrDefault());
                             }
-                            
+
                             //Se não existir outra DUE no processo pendente então gera o follow-up
                             DataBase.DUE dueAux = db.DUE.FirstOrDefault(x => x.CD_PROCESSO == cd_processo && x.CD_DUE != idDUE && x.DT_CANCELADO == null && ((x.IC_STATUS_PARA_ENVIO_TRANSMISSAO != 40) || (x.IC_STATUS_PARA_ENVIO_TRANSMISSAO == 40 && x.IC_BLOQUEIO == 1)));
                             if (dueAux == null)
@@ -2163,7 +2230,7 @@ namespace ExportRobo.Model
                             }
                             catch (Exception ex)
                             {
-                               // email.EnviaEmailErro("fabricioisidro@mdlcomex.com.br", "Erro ao remover o extrato - Robo DUE", "Erro ao remover o extrato da DUE: " + idDUE.ToString());
+                                // email.EnviaEmailErro("fabricioisidro@mdlcomex.com.br", "Erro ao remover o extrato - Robo DUE", "Erro ao remover o extrato da DUE: " + idDUE.ToString());
                             }
 
                             TBL_DOCUMENTO removerDoc = db.TBL_DOCUMENTO.SingleOrDefault(x => x.CD_DOCUMENTO == itemDoc.CD_DOCUMENTO);
@@ -2196,7 +2263,7 @@ namespace ExportRobo.Model
                             insereFollowUpDUE(idDUE, 1, dtSituacao, "A");
                             //Caso seja processo do Minerva envia a informação de averbada/carga completamente exportada.
 
-                            
+
                         }
                         catch (DbEntityValidationException e)
                         {
@@ -2350,7 +2417,7 @@ namespace ExportRobo.Model
 
             var lstDUE = (from due in db.DUE
 
-                          join p in db.PROCESSOS on due.CD_PROCESSO equals p.CD_PROCESSO 
+                          join p in db.PROCESSOS on due.CD_PROCESSO equals p.CD_PROCESSO
 
                           join cli in db.ENTIDADE on due.CD_EXPORTADOR equals cli.CD_ENTIDADE
 
@@ -2426,7 +2493,7 @@ namespace ExportRobo.Model
                               CD_PROCESSO = due.CD_PROCESSO,
                               CD_PROCESSORESERVA = prOri.CD_PROCESSORESERVA,
                               CD_RESERVA = resOri.CD_RESERVA,
-                              NR_PROCESSO = p.CD_NUMERO_PROCESSO != null ? "DEX-" + p.CD_NUMERO_PROCESSO.Substring(2, 6) + "/" + p.CD_NUMERO_PROCESSO.Substring(0, 2) : "",
+                              NR_PROCESSO = p.CD_NUMERO_PROCESSO != null ? "M-" + p.CD_NUMERO_PROCESSO.Substring(4, 4) + "/" + p.CD_NUMERO_PROCESSO.Substring(0, 2) : "",
                               CD_GRUPOCLI = gOri.CD_GRUPOCLI,
                               SG_TIPO_DUE = due.SG_TIPO_DUE,
                               CD_NAVIO = navOri.CD_NAVIO,

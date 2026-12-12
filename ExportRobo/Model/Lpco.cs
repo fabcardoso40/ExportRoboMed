@@ -54,7 +54,7 @@ namespace ExportRobo.Model
             public string nr_lacre { get; set; }
             public string ds_unidade_vigiagro { get; set; }
             public string ds_situacao_especial { get; set; }
-            public int CD_DUE { get; set; }
+            public int? CD_DUE { get; set; }
             public int CD_NF { get; set; }
             public string NR_DUE { get; set; }
             public string NR_RUC { get; set; }
@@ -103,7 +103,7 @@ namespace ExportRobo.Model
                           {
                               CD_DUE_NF_LPCO = lpco.CD_DUE_NF_LPCO,
                               dt_registro = lpco.DT_REGISTRO_LPCO,
-                              NR_PROCESSO = pOri.CD_NUMERO_PROCESSO != null ? "DEX-" + pOri.CD_NUMERO_PROCESSO.Substring(2, 6) + "/" + pOri.CD_NUMERO_PROCESSO.Substring(0, 2) : "",
+                              NR_PROCESSO = pOri.CD_NUMERO_PROCESSO != null ? "M-" + pOri.CD_NUMERO_PROCESSO.Substring(4, 4) + "/" + pOri.CD_NUMERO_PROCESSO.Substring(0, 2) : "",
                               NM_EXPORTADOR = eOri.NM_FANTASIA_ENTIDADE,
                               DS_REFERENCIA = pOri.DS_REFERENCIA_CLIENTE,
                               nr_lpco = lpco.NR_LPCO,
@@ -173,7 +173,7 @@ namespace ExportRobo.Model
                           {
                               CD_DUE_NF_LPCO = lpco.CD_DUE_NF_LPCO,
                               dt_registro = lpco.DT_REGISTRO_LPCO,
-                              NR_PROCESSO = pOri.CD_NUMERO_PROCESSO != null ? "DEX-" + pOri.CD_NUMERO_PROCESSO.Substring(2, 6) + "/" + pOri.CD_NUMERO_PROCESSO.Substring(0, 2) : "",
+                              NR_PROCESSO = pOri.CD_NUMERO_PROCESSO != null ? "M-" + pOri.CD_NUMERO_PROCESSO.Substring(4, 4) + "/" + pOri.CD_NUMERO_PROCESSO.Substring(0, 2) : "",
                               NM_EXPORTADOR = eOri.NM_FANTASIA_ENTIDADE,
                               DS_REFERENCIA = pOri.DS_REFERENCIA_CLIENTE,
                               nr_lpco = lpco.NR_LPCO,
@@ -205,7 +205,7 @@ namespace ExportRobo.Model
                                   from cOri in cLeft.DefaultIfEmpty()
                                   //where prcOri.NR_LPCO == nrLpco
                                   */
-                  lstDUEProcesso = (from v in db.VW_LISTA_CONTAINER_LPCO_ROBO_EXP
+                lstDUEProcesso = (from v in db.VW_LISTA_CONTAINER_LPCO_ROBO_EXP
                                   select new camposLPCO
                                   {
                                       CD_DUE_NF_LPCO = v.CD_PROCESSORESERVACONTAINER,
@@ -259,7 +259,7 @@ namespace ExportRobo.Model
                           {
                               CD_DUE_NF_LPCO = lpco.CD_DUE_NF_LPCO,
                               dt_registro = lpco.DT_REGISTRO_LPCO,
-                              NR_PROCESSO = pOri.CD_NUMERO_PROCESSO != null ? "DEX-" + pOri.CD_NUMERO_PROCESSO.Substring(2, 6) + "/" + pOri.CD_NUMERO_PROCESSO.Substring(0, 2) : "",
+                              NR_PROCESSO = pOri.CD_NUMERO_PROCESSO != null ? "M-" + pOri.CD_NUMERO_PROCESSO.Substring(4, 4) + "/" + pOri.CD_NUMERO_PROCESSO.Substring(0, 2) : "",
                               NM_EXPORTADOR = eOri.NM_FANTASIA_ENTIDADE,
                               DS_REFERENCIA = pOri.DS_REFERENCIA_CLIENTE,
                               nr_lpco = lpco.NR_LPCO,
@@ -299,28 +299,28 @@ namespace ExportRobo.Model
                                  */
 
                 lstDUEProcesso = (from v in db.VW_LISTA_CONTAINER_LPCO_ROBO_EXP
-                                 select new camposLPCO
-                                 {
-                                     CD_DUE_NF_LPCO = v.CD_PROCESSORESERVACONTAINER,
-                                     dt_registro = v.DT_REGISTRO_LPCO,
-                                     NR_PROCESSO = v.NR_PROCESSO,
-                                     NM_EXPORTADOR = v.NM_EXPORTADOR,
-                                     DS_REFERENCIA = v.DS_REFERENCIA,
-                                     //nr_lpco = prcOri.NR_LPCO,
-                                     nr_lpco = v.NR_LPCO,
-                                     IC_STATUS_LPCO = v.IC_STATUS_LPCO,
-                                     nr_container = v.NR_CONTAINER,
-                                     DT_DEADLINE_DRAFT = v.DT_DEADLINE_DRAFT,
-                                     DT_DEADLINE_CARGA = v.DT_DEADLINE_CARGA,
-                                     nr_csi = v.NR_CSI,
-                                     nr_lacre = null,
-                                     ds_unidade_vigiagro = null,
-                                     ds_situacao_especial = null,
-                                     NR_DUE = v.NR_DUE,
-                                     NR_RUC = v.NR_RUC,
-                                     IC_CONTINGENCIA = v.IC_CONTINGENCIA
-                                 });
-                
+                                  select new camposLPCO
+                                  {
+                                      CD_DUE_NF_LPCO = v.CD_PROCESSORESERVACONTAINER,
+                                      dt_registro = v.DT_REGISTRO_LPCO,
+                                      NR_PROCESSO = v.NR_PROCESSO,
+                                      NM_EXPORTADOR = v.NM_EXPORTADOR,
+                                      DS_REFERENCIA = v.DS_REFERENCIA,
+                                      //nr_lpco = prcOri.NR_LPCO,
+                                      nr_lpco = v.NR_LPCO,
+                                      IC_STATUS_LPCO = v.IC_STATUS_LPCO,
+                                      nr_container = v.NR_CONTAINER,
+                                      DT_DEADLINE_DRAFT = v.DT_DEADLINE_DRAFT,
+                                      DT_DEADLINE_CARGA = v.DT_DEADLINE_CARGA,
+                                      nr_csi = v.NR_CSI,
+                                      nr_lacre = null,
+                                      ds_unidade_vigiagro = null,
+                                      ds_situacao_especial = null,
+                                      NR_DUE = v.NR_DUE,
+                                      NR_RUC = v.NR_RUC,
+                                      IC_CONTINGENCIA = v.IC_CONTINGENCIA
+                                  });
+
                 if (nrLpco != "")
                 {
                     lstDUEProcesso = lstDUEProcesso.Where(x => x.nr_lpco == nrLpco);
@@ -340,13 +340,19 @@ namespace ExportRobo.Model
 
             IQueryable<camposLPCO> dsLPCO = Enumerable.Empty<camposLPCO>().AsQueryable();
             //IQueryable<camposLPCO> lstDUEProcesso = Enumerable.Empty<camposLPCO>().AsQueryable();
-            
+
             dsLPCO = (from lpco in db.DUE_NF_LPCO
-                      join n in db.DUE_NF on lpco.CD_DUE_NF_LPCO equals n.CD_DUE_NF_LPCO
-                      join due in db.DUE on n.CD_DUE equals due.CD_DUE
-                      join unidv in db.UNIDVIGIAGRO on lpco.CD_UNIDADE_VIGIAGRO equals unidv.CD_UNIDADE
-                      join uso in db.LPCO_USO_PROPOSTO on lpco.CD_USUO_PROPOSTO equals uso.CD_PROPOSTO
-                      join p in db.PROCESSOS on due.CD_PROCESSO equals p.CD_PROCESSO into pLeft
+                      join plopco in db.PROCESSO_DUE_NF_LPCO on lpco.CD_DUE_NF_LPCO equals plopco.CD_DUE_NF_LPCO
+
+                      join n in db.DUE_NF on lpco.CD_DUE_NF_LPCO equals n.CD_DUE_NF_LPCO into nLeft
+                      from n in nLeft.DefaultIfEmpty()
+                      join due in db.DUE on n.CD_DUE equals due.CD_DUE into dueLeft
+                      from due in dueLeft.DefaultIfEmpty()
+                      join unidv in db.UNIDVIGIAGRO on lpco.CD_UNIDADE_VIGIAGRO equals unidv.CD_UNIDADE into unidvLeft
+                      from unidv in unidvLeft.DefaultIfEmpty()
+                      join uso in db.LPCO_USO_PROPOSTO on lpco.CD_USUO_PROPOSTO equals uso.CD_PROPOSTO into usoLeft
+                      from uso in usoLeft.DefaultIfEmpty()
+                      join p in db.PROCESSOS on plopco.CD_PROCESSO equals p.CD_PROCESSO into pLeft
                       from pOri in pLeft.DefaultIfEmpty()
                       join e in db.ENTIDADE on pOri.CD_CLIENTE equals e.CD_ENTIDADE into eLeft
                       from eOri in eLeft.DefaultIfEmpty()
@@ -354,7 +360,8 @@ namespace ExportRobo.Model
                       from prOri in prLeft.DefaultIfEmpty()
                       join res in db.RESERVAS on prOri.CD_RESERVA equals res.CD_RESERVA into resLeft
                       from resOri in resLeft.DefaultIfEmpty()
-                      join prc in db.PROCESSORESERVACONTAINER on n.CD_PROCESSORESERVACONTAINER equals prc.CD_PROCESSORESERVACONTAINER into prcLeft
+
+                      join prc in db.PROCESSORESERVACONTAINER on prOri.CD_PROCESSORESERVA equals prc.CD_PROCESSORESERVA into prcLeft
                       from prcOri in prcLeft.DefaultIfEmpty()
                       join c in db.CONTAINER on prcOri.CD_CONTAINER equals c.CD_CONTAINER into cLeft
                       from cOri in cLeft.DefaultIfEmpty()
@@ -366,10 +373,10 @@ namespace ExportRobo.Model
 
                       select new camposLPCO
                       {
-                          CD_DUE = due.CD_DUE,
+                          CD_DUE = (int?)due.CD_DUE,
                           CD_DUE_NF_LPCO = lpco.CD_DUE_NF_LPCO,
                           dt_registro = lpco.DT_REGISTRO_LPCO,
-                          NR_PROCESSO = pOri.CD_NUMERO_PROCESSO != null ? "DEX-" + pOri.CD_NUMERO_PROCESSO.Substring(2, 6) + "/" + pOri.CD_NUMERO_PROCESSO.Substring(0, 2) : "",
+                          NR_PROCESSO = pOri.CD_NUMERO_PROCESSO != null ? "M-" + pOri.CD_NUMERO_PROCESSO.Substring(4, 4) + "/" + pOri.CD_NUMERO_PROCESSO.Substring(0, 2) : "",
                           NM_EXPORTADOR = eOri.NM_FANTASIA_ENTIDADE,
                           DS_REFERENCIA = pOri.DS_REFERENCIA_CLIENTE,
                           nr_lpco = lpco.NR_LPCO,
@@ -391,7 +398,7 @@ namespace ExportRobo.Model
             {
                 dsLPCO = dsLPCO.Where(x => x.nr_lpco == nrLpco);
             }
-            
+
 
             //dsLPCO = dsLPCO.Union(lstDUEProcesso);
 
@@ -424,9 +431,9 @@ namespace ExportRobo.Model
 
                       select new camposLPCO
                       {
-                          
+
                           dt_registro = prcOri.DT_REGISTRO_LPCO,
-                          NR_PROCESSO = p.CD_NUMERO_PROCESSO != null ? "DEX-" + p.CD_NUMERO_PROCESSO.Substring(2, 6) + "/" + p.CD_NUMERO_PROCESSO.Substring(0, 2) : "",
+                          NR_PROCESSO = p.CD_NUMERO_PROCESSO != null ? "M-" + p.CD_NUMERO_PROCESSO.Substring(4, 4) + "/" + p.CD_NUMERO_PROCESSO.Substring(0, 2) : "",
                           NM_EXPORTADOR = eOri.NM_FANTASIA_ENTIDADE,
                           DS_REFERENCIA = p.DS_REFERENCIA_CLIENTE,
                           nr_lpco = prcOri.NR_LPCO,
@@ -508,7 +515,7 @@ namespace ExportRobo.Model
                 lpco.IC_SITUACAO_LPCO = "CANCELADO";
                 lpco.DT_CANCELADO = DateTime.Now;
                 db.SaveChanges();
-                
+
             }
         }
         public void AtualizaLPCOInvalidaNovo(int idLPCO, string nrLPCO)
@@ -583,7 +590,7 @@ namespace ExportRobo.Model
                             lpco.DT_EM_EXIGENCIA = DateTime.Now;
 
                             email.EnviaEmailLPCO(strEmailLPCO, "LPCO/MAPA EM EXIGÊNCIA: " + idSituacao.ToString(), dtSituacao, nrLpco, anexo, "");
-                            
+
                         }
 
                         if (idSituacao == "CANCELADO" && lpco.DT_CANCELADO == null)
@@ -753,16 +760,16 @@ namespace ExportRobo.Model
 
                         List<listaProcessoContainerLPCO> listaProcessoContainerLPCO = new List<listaProcessoContainerLPCO>();
                         listaProcessoContainerLPCO = (from prcLPCO in db.PROCESSORESERVACONTAINER_LPCO
-                                                     join prc in db.PROCESSORESERVACONTAINER on prcLPCO.CD_PROCESSORESERVACONTAINER equals prc.CD_PROCESSORESERVACONTAINER
-                                                     where prcLPCO.CD_PROCESSORESERVACONTAINER == idLPCO && prcLPCO.DT_SITUACAO_DEFERIDO == null
-                                                     select new listaProcessoContainerLPCO
-                                                     {
-                                                         CD_PROCESSORESERVACONTAINER = prcLPCO.CD_PROCESSORESERVACONTAINER,
-                                                         CD_PROCESSORESERVA = prc.CD_PROCESSORESERVA
-                                                     }).Distinct().ToList();
+                                                      join prc in db.PROCESSORESERVACONTAINER on prcLPCO.CD_PROCESSORESERVACONTAINER equals prc.CD_PROCESSORESERVACONTAINER
+                                                      where prcLPCO.CD_PROCESSORESERVACONTAINER == idLPCO && prcLPCO.DT_SITUACAO_DEFERIDO == null
+                                                      select new listaProcessoContainerLPCO
+                                                      {
+                                                          CD_PROCESSORESERVACONTAINER = prcLPCO.CD_PROCESSORESERVACONTAINER,
+                                                          CD_PROCESSORESERVA = prc.CD_PROCESSORESERVA
+                                                      }).Distinct().ToList();
 
                         //if (bDeferido)
-                        if(listaProcessoContainerLPCO.Count == 0)
+                        if (listaProcessoContainerLPCO.Count == 0)
                         {
                             int? cdProcessoReserva = (from prcLPCO in db.PROCESSORESERVACONTAINER_LPCO
                                                       join prc in db.PROCESSORESERVACONTAINER on prcLPCO.CD_PROCESSORESERVACONTAINER equals prc.CD_PROCESSORESERVACONTAINER
@@ -804,7 +811,7 @@ namespace ExportRobo.Model
 
         public string AlimentarRetornoAcompanhamentoLPCO(int idLog, retornoLPCO conteudo, string dsRecebido)
         {
-            
+
             if (conteudo != null)
             {
                 #region Coleta os dados de retorno
@@ -821,9 +828,10 @@ namespace ExportRobo.Model
 
 
                 //PROCESSORESERVACONTAINER process = null;
-                PROCESSORESERVACONTAINER_LPCO process = null;
+                //PROCESSORESERVACONTAINER_LPCO process = null;
                 if (lpco == null)
                 {
+                    /*
                     int? qtdReservaContainer = (from prcLCO in db.PROCESSORESERVACONTAINER_LPCO
                                                 where prcLCO.NR_LPCO == nrLpco
                                                 select prcLCO.CD_PROCESSORESERVACONTAINER_LPCO).Count();
@@ -833,7 +841,7 @@ namespace ExportRobo.Model
 
                         int? cdProcessoContainer = (from prc in db.PROCESSORESERVACONTAINER
                                                     where prc.NR_LPCO == nrLpco
-                                                   select prc.CD_PROCESSORESERVACONTAINER).FirstOrDefault();
+                                                    select prc.CD_PROCESSORESERVACONTAINER).FirstOrDefault();
 
                         if (cdProcessoContainer != null)
                         {
@@ -854,7 +862,7 @@ namespace ExportRobo.Model
                             db.SaveChanges();
                         }
                     }
-                    
+
 
                     //process = db.PROCESSORESERVACONTAINER.FirstOrDefault(x => x.NR_LPCO == nrLpco);
                     process = db.PROCESSORESERVACONTAINER_LPCO.FirstOrDefault(x => x.NR_LPCO == nrLpco);
@@ -863,6 +871,7 @@ namespace ExportRobo.Model
                         idLPCO = process.CD_PROCESSORESERVACONTAINER;
                         icContigente = 1;
                     }
+                    */
                 }
                 else
                 {
@@ -887,9 +896,9 @@ namespace ExportRobo.Model
                     //dataFormatada = ano + "/" + mes + "/" + dia + " " + hora + ":" + min + ":" + sec;
                     dataFormatada = ano + "/" + mes + "/" + dia + " " + hora + ":" + min + ":" + sec + "." + mil;
 
-                    
-                    DateTime  dtSituacao = Convert.ToDateTime(dataFormatada);
-                    
+
+                    DateTime dtSituacao = Convert.ToDateTime(dataFormatada);
+
 
 
 
@@ -899,7 +908,7 @@ namespace ExportRobo.Model
                     List<string> anexo = new List<string>();
                     bool bDeferido = false;
 
-            
+
                     //Recupera dados da DUE
 
                     if (icContigente == 0)
@@ -908,8 +917,8 @@ namespace ExportRobo.Model
 
                         var verifica = (from h in db.LPCO_SITUACAO_HISTORICO
                                         where h.CD_NF_LPCO == idLPCO && h.NR_LPCO == nrLpco
-                                        
-                                        select new { DT_SITUACAO = h.DT_SITUACAO2 == null ? h.DT_SITUACAO : h.DT_SITUACAO2, DS_SITUACAO = h.DS_SITUACAO }).OrderByDescending(x=>x.DT_SITUACAO).FirstOrDefault();
+
+                                        select new { DT_SITUACAO = h.DT_SITUACAO2 == null ? h.DT_SITUACAO : h.DT_SITUACAO2, DS_SITUACAO = h.DS_SITUACAO }).OrderByDescending(x => x.DT_SITUACAO).FirstOrDefault();
 
                         LOG_NOTICACAO_LPCO log1 = db.LOG_NOTICACAO_LPCO.FirstOrDefault(x => x.ID_LOG == idLog);
                         if (log1 != null)
@@ -957,13 +966,21 @@ namespace ExportRobo.Model
                             {
                                 lpco.IC_SITUACAO = idSituacao;
                                 lpco.DT_SITUACAO_DEFERIDO = DateTime.Now;
-                                bDeferido = true;
+
+                                //atualizaStatusProcesso2((int)lpco.CD_PROCESSO, 1);
+                                atualizaAtividadesdoSistemaLPCO(lpco.CD_DUE_NF_LPCO, 1, "PEXLDEF", 0);
+                                insereFollowUpLPCO((int)lpco.CD_DUE_NF_LPCO, 1, DateTime.Now, "D");
+
+
                             }
 
                             if (idSituacao == "INDEFERIDO" && lpco.DT_SITUACAO_INDEFERIDO == null)
                             {
                                 lpco.DT_SITUACAO_INDEFERIDO = DateTime.Now;
+                                
                                 email.EnviaEmailLPCO(strEmailLPCO, "LPCO/MAPA INDEFERIDO: " + idSituacao.ToString(), dtSituacao, nrLpco, anexo, dsJustificativa);
+                                atualizaAtividadesdoSistemaLPCO(lpco.CD_DUE_NF_LPCO, 1, "PEXLIND", 0);
+                                insereFollowUpLPCO((int)lpco.CD_DUE_NF_LPCO, 1, DateTime.Now, "I");
                             }
 
                             if (idSituacao == "EM_EXIGENCIA" && lpco.DT_EM_EXIGENCIA == null)
@@ -971,12 +988,16 @@ namespace ExportRobo.Model
                                 lpco.DT_EM_EXIGENCIA = DateTime.Now;
 
                                 email.EnviaEmailLPCO(strEmailLPCO, "LPCO/MAPA EM EXIGÊNCIA: " + idSituacao.ToString(), dtSituacao, nrLpco, anexo, dsJustificativa);
+                                atualizaAtividadesdoSistemaLPCO(lpco.CD_DUE_NF_LPCO, 1, "PEXLEXI", 0);
+                                insereFollowUpLPCO((int)lpco.CD_DUE_NF_LPCO, 1, DateTime.Now, "E");
                             }
 
                             if (idSituacao == "CANCELADO" && lpco.DT_CANCELADO == null)
                             {
                                 lpco.DT_CANCELADO = DateTime.Now;
                                 email.EnviaEmailLPCO(strEmailLPCO, "LPCO/MAPA CANCELADO: " + idSituacao.ToString(), dtSituacao, nrLpco, anexo, dsJustificativa);
+                                atualizaAtividadesdoSistemaLPCO(lpco.CD_DUE_NF_LPCO, 1, "PEXLCAN", 0);
+                                insereFollowUpLPCO((int)lpco.CD_DUE_NF_LPCO, 1, DateTime.Now, "C");
                             }
                             if (idSituacao == "ESGOTADO" && lpco.DT_ESGOTADO == null)
                             {
@@ -988,6 +1009,8 @@ namespace ExportRobo.Model
                             {
                                 lpco.DT_RESPOSTA_EXIGENCIA = DateTime.Now;
                                 email.EnviaEmailLPCO(strEmailLPCO, "LPCO/MAPA EM EXIGÊNCIA: " + idSituacao.ToString(), dtSituacao, nrLpco, anexo, dsJustificativa);
+                                atualizaAtividadesdoSistemaLPCO(lpco.CD_DUE_NF_LPCO, 1, "PEXLREX", 0);
+                                insereFollowUpLPCO((int)lpco.CD_DUE_NF_LPCO, 1, DateTime.Now, "E");
                             }
 
                             if (idSituacao == "ANULADO_REVOGADO" && lpco.DT_ANULADO_REVOGADO == null)
@@ -999,15 +1022,21 @@ namespace ExportRobo.Model
                             {
                                 lpco.DT_EM_VERIFICACAO = DateTime.Now;
                                 email.EnviaEmailLPCO(strEmailLPCO, "LPCO/MAPA EM VERIFICAÇÃO: " + idSituacao.ToString(), dtSituacao, nrLpco, anexo, dsJustificativa);
+                                atualizaAtividadesdoSistemaLPCO(lpco.CD_DUE_NF_LPCO, 1, "PEXLVER", 0);
+                                insereFollowUpLPCO((int)lpco.CD_DUE_NF_LPCO, 1, DateTime.Now, "F");
                             }
                             if (idSituacao == "EM_INSPECAO" && lpco.DT_EM_INSPECAO == null)
                             {
                                 lpco.DT_EM_INSPECAO = DateTime.Now;
+                                atualizaAtividadesdoSistemaLPCO(lpco.CD_DUE_NF_LPCO, 1, "PEXLINS", 0);
+                                insereFollowUpLPCO((int)lpco.CD_DUE_NF_LPCO, 1, DateTime.Now, "N");
                             }
                             if (idSituacao == "VENCIDO" && lpco.DT_VENCIDO == null)
                             {
                                 lpco.DT_VENCIDO = DateTime.Now;
                                 email.EnviaEmailLPCO(strEmailLPCO, "LPCO/MAPA VENCIDO: " + idSituacao.ToString(), dtSituacao, nrLpco, anexo, dsJustificativa);
+                                atualizaAtividadesdoSistemaLPCO(lpco.CD_DUE_NF_LPCO, 1, "PEXLVEN", 0);
+                                insereFollowUpLPCO((int)lpco.CD_DUE_NF_LPCO, 1, DateTime.Now, "P");
                             }
 
 
@@ -1017,19 +1046,7 @@ namespace ExportRobo.Model
                             }
 
                             db.SaveChanges();
-                            if (bDeferido)
-                            {
-                                //Atualiza o status do TF
-                                DUE_NF due = db.DUE_NF.FirstOrDefault(x => x.CD_DUE_NF_LPCO == lpco.CD_DUE_NF_LPCO);
-                                if (due != null)
-                                {
-                                    if (due.CD_DUE != null)
-                                    {
-                                        atualizaStatusProcesso((int)due.CD_DUE, 1);
-                                        insereFollowUpDUE((int)due.CD_DUE, 1, DateTime.Now, "L");
-                                    }
-                                }
-                            }
+
                         }
                     }
                     else
@@ -1039,6 +1056,7 @@ namespace ExportRobo.Model
 
                         //Força atualizar status dos processos
                         //atualizaStatusProcesso(due.CD_DUE, 1);
+                        /*
                         if (process != null)
                         {
                             process.IC_SITUACAO_LPCO = idSituacao;
@@ -1124,7 +1142,7 @@ namespace ExportRobo.Model
 
 
                                 //Atualiza o status do TF
-                                PROCESSORESERVA pr = db.PROCESSORESERVA.FirstOrDefault(x => x.CD_PROCESSORESERVA == cdProcessoReserva );
+                                PROCESSORESERVA pr = db.PROCESSORESERVA.FirstOrDefault(x => x.CD_PROCESSORESERVA == cdProcessoReserva);
 
                                 if (pr != null)
                                 {
@@ -1141,7 +1159,7 @@ namespace ExportRobo.Model
                                 }
                             }
                         }
-
+                        */
                     }
                     return idSituacao;
                 }

@@ -70,7 +70,24 @@ public partial class CERTIFICADO_ORIGEM_AC
 
     public string STATUS_CERTIFICADO { get; set; }
 
+    public Nullable<System.DateTime> DT_SOLICITA_VALIDACAO { get; set; }
 
+    public Nullable<bool> IC_CONSIGNATARIO_OBSERVACAO { get; set; }
+
+    public string IC_TIPO_FORMATO_DATA { get; set; }
+
+    public Nullable<bool> IC_PORTO_EMBARQUE_OBSERVACAO { get; set; }
+
+    public Nullable<bool> IC_PORTO_DESTINO_OBSERVACAO { get; set; }
+
+    public Nullable<bool> IC_PORTO_DESCARGA_OBSERVACAO { get; set; }
+
+    public Nullable<decimal> VL_CERTIFICADO_AC { get; set; }
+
+    public string IC_TIPO_FORMATO_PESO { get; set; }
+
+        
+    public Nullable<System.DateTime> DT_CONCLUSAO_CERTIFICADO { get; set; }
 
     public virtual PROCESSOS PROCESSOS { get; set; }
 

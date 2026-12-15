@@ -81,168 +81,191 @@ namespace ExportRobo.Model
 
         public static IRestResponse<RetornoAutenticacao> Autenticacao;
 
-        public void Autenticar()
+        private static bool TokenCsrfValido(string token, string expiracao)
+        {
+            if (string.IsNullOrWhiteSpace(token) || !long.TryParse(expiracao, out var milissegundos))
+                return false;
+
+            try
+            {
+                return DateTimeOffset.FromUnixTimeMilliseconds(milissegundos) > DateTimeOffset.UtcNow.AddMinutes(1);
+            }
+            catch (ArgumentOutOfRangeException)
+            {
+                return false;
+            }
+        }
+
+        private void SalvarParametrosAutenticacao(Dictionary<string, string> valores)
+        {
+            using (var banco = new Model1Container())
+            {
+                var nomes = valores.Keys.ToArray();
+                var parametros = banco.PARAMETRO.Where(p => nomes.Contains(p.NM_PARAMETRO)).ToList();
+                if (parametros.Count != valores.Count)
+                    throw new InvalidOperationException("Parâmetros de autenticação do Portal não encontrados.");
+
+                foreach (var parametro in parametros)
+                    parametro.VR_PARAMETRO = valores[parametro.NM_PARAMETRO];
+
+                banco.SaveChanges();
+            }
+        }
+
+        private void AtualizarTokenResposta(IRestResponse response, string tokenUtilizado)
+        {
+            if (response?.Headers == null || string.IsNullOrWhiteSpace(tokenUtilizado))
+                return;
+
+            string csrf = response.Headers.FirstOrDefault(h =>
+                string.Equals(h.Name, "X-CSRF-Token", StringComparison.OrdinalIgnoreCase))?.Value?.ToString();
+            string expiracao = response.Headers.FirstOrDefault(h =>
+                string.Equals(h.Name, "X-CSRF-Expiration", StringComparison.OrdinalIgnoreCase))?.Value?.ToString();
+
+            if (!TokenCsrfValido(csrf, expiracao))
+                return;
+
+            using (var banco = new Model1Container())
+            {
+                var nomes = new[] { "NM_TOKEN_PORTAL_UNICO", "NM_X_CSRF_TOKEN_PORTAL_UNICO", "NM_X_CSRF_EXPIRATION_PORTAL_UNICO" };
+                var parametros = banco.PARAMETRO.Where(p => nomes.Contains(p.NM_PARAMETRO)).ToList();
+                var tokenBanco = parametros.FirstOrDefault(p => p.NM_PARAMETRO == nomes[0]);
+                var csrfBanco = parametros.FirstOrDefault(p => p.NM_PARAMETRO == nomes[1]);
+                var expiracaoBanco = parametros.FirstOrDefault(p => p.NM_PARAMETRO == nomes[2]);
+                if (tokenBanco?.VR_PARAMETRO != tokenUtilizado || csrfBanco == null || expiracaoBanco == null)
+                    return;
+
+                long expiracaoAtual;
+                long expiracaoNova = long.Parse(expiracao);
+                if (long.TryParse(expiracaoBanco.VR_PARAMETRO, out expiracaoAtual) && expiracaoNova <= expiracaoAtual)
+                    return;
+
+                csrfBanco.VR_PARAMETRO = csrf;
+                expiracaoBanco.VR_PARAMETRO = expiracao;
+                banco.SaveChanges();
+            }
+
+            if (Autenticacao?.Data?.SetToken == tokenUtilizado)
+            {
+                Autenticacao.Data.XCSRFToken = csrf;
+                Autenticacao.Data.XCSRFExpiration = expiracao;
+            }
+        }
+
+        public void Autenticar(bool forcarNovaAutenticacao = false)
         {
             try
             {
-
-                List<retornaListaParametro> listaParametro = new List<retornaListaParametro>();
-
-                listaParametro = (from p in db.PARAMETRO
-                                  where p.NM_PARAMETRO == "NM_TOKEN_PORTAL_UNICO" ||
-                                         p.NM_PARAMETRO == "DT_TOKEN_PORTAL_UNICO" ||
-                                           p.NM_PARAMETRO == "NM_X_CSRF_TOKEN_PORTAL_UNICO" ||
-                                           p.NM_PARAMETRO == "NM_X_CSRF_EXPIRATION_PORTAL_UNICO"
-                                  select new retornaListaParametro
-                                  {
-                                      NM_PARAMETRO = p.NM_PARAMETRO,
-                                      VR_PARAMETRO = p.VR_PARAMETRO
-                                  }).ToList();
-
-                if (listaParametro.Count() > 0)
+                if (!forcarNovaAutenticacao)
                 {
-
-                    DateTime? dataTokenBanco = null;
-                    string nmTokenBanco = "";
-                    string nmXCSRFTokenBanco = "";
-                    string nmXCSRFExpirationBanco = "";
-                    string _dataTokenBanco = "";
-
-                    foreach (var item in listaParametro)
+                    List<retornaListaParametro> parametros;
+                    using (var banco = new Model1Container())
                     {
-                        if (item.NM_PARAMETRO == "NM_TOKEN_PORTAL_UNICO")
-                        {
-                            nmTokenBanco = item.VR_PARAMETRO;
-                        }
-
-                        if (item.NM_PARAMETRO == "DT_TOKEN_PORTAL_UNICO")
-                        {
-                            if (!string.IsNullOrEmpty(item.VR_PARAMETRO))
-                            {
-                                try
-                                {
-                                    dataTokenBanco = DateTime.Parse(item.VR_PARAMETRO).AddMinutes(50);
-                                }
-                                catch
-                                {
-                                    dataTokenBanco = null;
-                                }
-                            }
-                        }
-
-                        if (item.NM_PARAMETRO == "NM_X_CSRF_TOKEN_PORTAL_UNICO")
-                        {
-                            nmXCSRFTokenBanco = item.VR_PARAMETRO;
-                        }
-
-                        if (item.NM_PARAMETRO == "NM_X_CSRF_EXPIRATION_PORTAL_UNICO")
-                        {
-                            nmXCSRFExpirationBanco = item.VR_PARAMETRO;
-                        }
+                        parametros = banco.PARAMETRO
+                            .Where(p => p.NM_PARAMETRO == "NM_TOKEN_PORTAL_UNICO" ||
+                                        p.NM_PARAMETRO == "DT_TOKEN_PORTAL_UNICO" ||
+                                        p.NM_PARAMETRO == "NM_X_CSRF_TOKEN_PORTAL_UNICO" ||
+                                        p.NM_PARAMETRO == "NM_X_CSRF_EXPIRATION_PORTAL_UNICO")
+                            .Select(p => new retornaListaParametro { NM_PARAMETRO = p.NM_PARAMETRO, VR_PARAMETRO = p.VR_PARAMETRO })
+                            .ToList();
                     }
 
+                    string token = parametros.FirstOrDefault(p => p.NM_PARAMETRO == "NM_TOKEN_PORTAL_UNICO")?.VR_PARAMETRO;
+                    string dataTexto = parametros.FirstOrDefault(p => p.NM_PARAMETRO == "DT_TOKEN_PORTAL_UNICO")?.VR_PARAMETRO;
+                    string csrf = parametros.FirstOrDefault(p => p.NM_PARAMETRO == "NM_X_CSRF_TOKEN_PORTAL_UNICO")?.VR_PARAMETRO;
+                    string expiracao = parametros.FirstOrDefault(p => p.NM_PARAMETRO == "NM_X_CSRF_EXPIRATION_PORTAL_UNICO")?.VR_PARAMETRO;
+                    DateTime dataToken;
+                    bool dataValida = DateTime.TryParse(dataTexto, System.Globalization.CultureInfo.GetCultureInfo("pt-BR"),
+                        System.Globalization.DateTimeStyles.None, out dataToken);
 
-
-                    if (nmTokenBanco != "" && dataTokenBanco > DateTime.Now)
+                    if (!string.IsNullOrWhiteSpace(token) && dataValida &&
+                        dataToken.AddMinutes(50) > DateTime.Now && TokenCsrfValido(csrf, expiracao))
                     {
                         if (BibliotecaRobot.Certificado == null)
-                        {
-
                             BibliotecaRobot.Certificado = CarregarCertificado();
-
+                        if (BibliotecaRobot.Certificado == null)
+                        {
+                            Autenticacao = null;
+                            return;
                         }
 
-                        var responseAutenticado = new RestResponse<RetornoAutenticacao>
+                        Autenticacao = new RestResponse<RetornoAutenticacao>
                         {
                             Data = new RetornoAutenticacao
                             {
-                                SetToken = nmTokenBanco,
-                                XCSRFToken = nmXCSRFTokenBanco,
-                                XCSRFExpiration = nmXCSRFExpirationBanco
+                                SetToken = token,
+                                XCSRFToken = csrf,
+                                XCSRFExpiration = expiracao
                             }
                         };
-
-                        
-
-                        Autenticacao = responseAutenticado;
                         return;
-
                     }
                 }
 
-
-                if (Autenticacao == null || Autenticacao.Content == "" || Autenticacao.Content.Contains("503 Service Unavailable"))
+                if (BibliotecaRobot.Certificado == null)
+                    BibliotecaRobot.Certificado = CarregarCertificado();
+                if (BibliotecaRobot.Certificado == null)
                 {
-                    
-                    ServicePointManager.ServerCertificateValidationCallback += (sender, certificate, chain, errors) => true;
-                    string UrlAutenticacao = UrlBase() + "/portal/api/autenticar";
-                    RestClient client = new RestClient(UrlAutenticacao);
-                    RestRequest request = new RestRequest(Method.POST);
-                    request.Timeout = 120000;
-                    request.RequestFormat = RestSharp.DataFormat.Json;
-                    
-                    if (BibliotecaRobot.Certificado == null)
-                    {
-                        
-                        BibliotecaRobot.Certificado = CarregarCertificado();
-                        
-                    }
-                    if (BibliotecaRobot.Certificado == null)
-                    {
-                        Autenticacao = null;
-                        return;
-                    }
-
-                    
-                    client.ClientCertificates = new X509CertificateCollection(BibliotecaRobot.Certificado);
-
-                    request.AddHeader("Role-Type", Perfil);
-                    client.Timeout = 120000;
-                    ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
-                    IRestResponse<RetornoAutenticacao> response = client.Execute<RetornoAutenticacao>(request);
-
-                    if (response == null)
-                    {
-                        Autenticacao = null;
-                        return;
-                    }
-
-
-                    foreach (var header in response.Headers)
-                    {
-                        var headerName = header.Name;
-                        var headerValue = header.Value?.ToString();
-
-                        if (headerName.Equals("Set-Token", StringComparison.OrdinalIgnoreCase))
-                        {
-                            response.Data.SetToken = headerValue;
-                            GetAtualizarParametro("NM_TOKEN_PORTAL_UNICO", headerValue);
-                        }
-
-                        if (headerName.Equals("X-CSRF-Token", StringComparison.OrdinalIgnoreCase))
-                        {
-                            response.Data.XCSRFToken = headerValue;
-                            GetAtualizarParametro("NM_X_CSRF_TOKEN_PORTAL_UNICO", headerValue);
-                        }
-
-                        if (headerName.Equals("X-CSRF-Expiration", StringComparison.OrdinalIgnoreCase))
-                        {
-                            response.Data.XCSRFExpiration = headerValue;
-                            GetAtualizarParametro("NM_X_CSRF_EXPIRATION_PORTAL_UNICO", headerValue);
-                        }
-                    }
-
-
-                    GetAtualizarParametro("DT_TOKEN_PORTAL_UNICO", DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"));
-
-                    Autenticacao = response;
+                    Autenticacao = null;
+                    return;
                 }
+
+                ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
+                var client = new RestClient(UrlBase() + "/portal/api/autenticar");
+                client.ClientCertificates = new X509CertificateCollection(BibliotecaRobot.Certificado);
+                client.Timeout = 120000;
+                var request = new RestRequest(Method.POST);
+                request.Timeout = 120000;
+                request.RequestFormat = DataFormat.Json;
+                request.AddHeader("Role-Type", Perfil);
+                var response = client.Execute<RetornoAutenticacao>(request);
+
+                if (response == null || !response.IsSuccessful || response.Headers == null)
+                {
+                    Autenticacao = null;
+                    return;
+                }
+
+                if (response.Data == null)
+                    response.Data = new RetornoAutenticacao();
+                response.Data.SetToken = response.Headers.FirstOrDefault(h =>
+                    string.Equals(h.Name, "Set-Token", StringComparison.OrdinalIgnoreCase))?.Value?.ToString();
+                response.Data.XCSRFToken = response.Headers.FirstOrDefault(h =>
+                    string.Equals(h.Name, "X-CSRF-Token", StringComparison.OrdinalIgnoreCase))?.Value?.ToString();
+                response.Data.XCSRFExpiration = response.Headers.FirstOrDefault(h =>
+                    string.Equals(h.Name, "X-CSRF-Expiration", StringComparison.OrdinalIgnoreCase))?.Value?.ToString();
+
+                if (string.IsNullOrWhiteSpace(response.Data.SetToken) ||
+                    !TokenCsrfValido(response.Data.XCSRFToken, response.Data.XCSRFExpiration))
+                {
+                    Autenticacao = null;
+                    return;
+                }
+
+                SalvarParametrosAutenticacao(new Dictionary<string, string>
+                {
+                    ["NM_TOKEN_PORTAL_UNICO"] = response.Data.SetToken,
+                    ["DT_TOKEN_PORTAL_UNICO"] = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"),
+                    ["NM_X_CSRF_TOKEN_PORTAL_UNICO"] = response.Data.XCSRFToken,
+                    ["NM_X_CSRF_EXPIRATION_PORTAL_UNICO"] = response.Data.XCSRFExpiration
+                });
+                Autenticacao = response;
             }
             catch (Exception ex)
             {
                 BibliotecaRobot.GerarLog(ex, "Autenticar");
-                return;
+                Autenticacao = null;
             }
+        }
+
+        private bool AtualizarAutenticacaoAposNaoAutorizado(string tokenAnterior, string csrfAnterior)
+        {
+            Autenticar();
+            if (Autenticacao?.Data != null &&
+                Autenticacao.Data.SetToken == tokenAnterior && Autenticacao.Data.XCSRFToken == csrfAnterior)
+                Autenticar(true);
+
+            return Autenticacao?.Data != null;
         }
 
         public void ListarCertificados()
@@ -280,7 +303,6 @@ namespace ExportRobo.Model
                 {
                     if (item.GetNameInfo(X509NameType.SimpleName, false) == nmCertificado)
                     {
-                        
                         certificado = item;
                     }
                 }
@@ -488,57 +510,34 @@ namespace ExportRobo.Model
         {
             try
             {
-                if (contAutentica != null)
-                {
-                    contAutentica = contAutentica + 1;
-                }
-                else
-                {
-                    contAutentica = 1;
-                }
+                contAutentica = (contAutentica ?? 0) + 1;
+                // L? o par mais recente do banco, pois outro sistema pode ter renovado o CSRF.
+                Autenticar();
+                if (Autenticacao?.Data == null || BibliotecaRobot.Certificado == null)
+                    return null;
 
-                //Caso ele já esteja autenticado não autentica novamente.
-                if (Autenticacao == null || Autenticacao.Content == "" || Autenticacao.Content.Contains("503 Service Unavailable") || Autenticacao.ErrorException != null)
-                {
-                    Autenticar();
-                  
-                }
-                string UrlAutenticacao = UrlBase() + "/due/api/ext/due/consultarDadosResumidosDUE";
-                RestClient client = new RestClient(UrlAutenticacao);
-                RestRequest request = new RestRequest(Method.GET);
+                string tokenUtilizado = Autenticacao.Data.SetToken;
+                string csrfUtilizado = Autenticacao.Data.XCSRFToken;
+                var client = new RestClient(UrlBase() + "/due/api/ext/due/consultarDadosResumidosDUE");
+                client.ClientCertificates = new X509CertificateCollection(BibliotecaRobot.Certificado);
+                var request = new RestRequest(Method.GET);
                 request.RequestFormat = DataFormat.Json;
-
-                X509Store store = new X509Store(modoCertificado == "local" ? StoreLocation.CurrentUser : StoreLocation.LocalMachine);
-                store.Open(OpenFlags.OpenExistingOnly);
-                client.ClientCertificates = new X509CertificateCollection(store.Certificates);
                 request.AddHeader("Role-Type", Perfil);
-                request.AddHeader("Authorization", Autenticacao.Data.SetToken);
-                request.AddHeader("X-CSRF-Token", Autenticacao.Data.XCSRFToken);
-                //request.AddHeader("Content-Type", "application/json");
-                //request.AddHeader("Content-Type", "application/xml");
-                
-                
-                request.AddParameter("numero", DUE.TrimEnd(' ').TrimStart(' '));
-                //= new IRestResponse<RetornoConsulta>;
+                request.AddHeader("Authorization", tokenUtilizado);
+                request.AddHeader("X-CSRF-Token", csrfUtilizado);
+                request.AddParameter("numero", DUE.Trim());
                 ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
                 IRestResponse<RetornoConsulta> response = client.Execute<RetornoConsulta>(request);
+                if (response == null)
+                    return null;
 
-                if (response.StatusCode.ToString() == "OK")
-                {
+                AtualizarTokenResposta(response, tokenUtilizado);
+                if (response.StatusCode == HttpStatusCode.Unauthorized && contAutentica <= 3 &&
+                    AtualizarAutenticacaoAposNaoAutorizado(tokenUtilizado, csrfUtilizado))
+                    return Consultar(DUE, contAutentica);
+
+                if (response.StatusCode == HttpStatusCode.OK)
                     response.Data = SimpleJson.DeserializeObject<RetornoConsulta>(response.Content);
-                    //Dictionary<string, Widget> resp = SimpleJson.DeserializeObject<Dictionary<string, Widget>>(response.Content);
-                    //RetornoConsulta resp = SimpleJson.DeserializeObject<RetornoConsulta>(response.Content);
-                }
-                else
-                {
-                    if ((response.StatusCode.ToString().Contains("Unauthorized")) && (contAutentica <= 3))
-                    {
-                        Autenticacao = null;
-                        Autenticar();
-                        Consultar(DUE, contAutentica);
-                    }
-                }
-
                 return response;
             }
             catch (Exception ex)
@@ -552,105 +551,60 @@ namespace ExportRobo.Model
         {
             try
             {
+                contAutentica = (contAutentica ?? 0) + 1;
+                Autenticar();
+                if (Autenticacao?.Data == null || BibliotecaRobot.Certificado == null)
+                    return null;
 
-                if (contAutentica != null)
-                {
-                    contAutentica = contAutentica + 1;
-                }
-                else
-                {
-                    contAutentica = 1;
-                }
-
-
-                //Caso ele já esteja autenticado não autentica novamente.
-                if (Autenticacao == null || Autenticacao.Content.Contains("503 Service Unavailable") || Autenticacao.ErrorException != null)
-                {
-                    Autenticar();
-                    /*
-                    if (Autenticacao == null)
-                    {
-                        return null;
-                    }
-                    else
-                    {
-                        Autentica = Autenticacao;
-                    }
-                     */
-                }
-                string UrlAutenticacao = UrlBase() + "/talpco/api/ext/lpco/" + nrLPCO;
-                RestClient client = new RestClient(UrlAutenticacao);
-                RestRequest request = new RestRequest(Method.GET);
+                string tokenUtilizado = Autenticacao.Data.SetToken;
+                string csrfUtilizado = Autenticacao.Data.XCSRFToken;
+                var client = new RestClient(UrlBase() + "/talpco/api/ext/lpco/" + nrLPCO);
+                client.ClientCertificates = new X509CertificateCollection(BibliotecaRobot.Certificado);
+                var request = new RestRequest(Method.GET);
                 request.RequestFormat = DataFormat.Json;
-
-                X509Store store = new X509Store(modoCertificado == "local" ? StoreLocation.CurrentUser : StoreLocation.LocalMachine);
-                store.Open(OpenFlags.OpenExistingOnly);
-                client.ClientCertificates = new X509CertificateCollection(store.Certificates);
                 request.AddHeader("Role-Type", Perfil);
-                request.AddHeader("Authorization", Autenticacao.Data.SetToken);
-                request.AddHeader("X-CSRF-Token", Autenticacao.Data.XCSRFToken);
-                //request.AddHeader("Content-Type", "application/json");
-                //request.AddHeader("Content-Type", "application/xml");
-
-
-                //request.AddParameter("numero", nrLPCO.TrimEnd(' ').TrimStart(' '));
-                //= new IRestResponse<RetornoConsulta>;
+                request.AddHeader("Authorization", tokenUtilizado);
+                request.AddHeader("X-CSRF-Token", csrfUtilizado);
+                ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
                 IRestResponse<RetornoConsultaLPCO> response = client.Execute<RetornoConsultaLPCO>(request);
+                if (response == null)
+                    return null;
 
-                if (response.StatusCode.ToString() == "OK")
-                {
+                AtualizarTokenResposta(response, tokenUtilizado);
+                if (response.StatusCode == HttpStatusCode.Unauthorized && contAutentica <= 3 &&
+                    AtualizarAutenticacaoAposNaoAutorizado(tokenUtilizado, csrfUtilizado))
+                    return ConsultarLPCO(nrLPCO, contAutentica);
+
+                if (response.StatusCode == HttpStatusCode.OK)
                     response.Data = SimpleJson.DeserializeObject<RetornoConsultaLPCO>(response.Content);
-                    //Dictionary<string, Widget> resp = SimpleJson.DeserializeObject<Dictionary<string, Widget>>(response.Content);
-                    //RetornoConsulta resp = SimpleJson.DeserializeObject<RetornoConsulta>(response.Content);
-                }
-                else
-                {
-                    if ((response.StatusCode.ToString().Contains("Unauthorized")) && (contAutentica <= 3))
-                    {
-                        Autenticacao = null;
-                        Autenticar();
-                        ConsultarLPCO(nrLPCO, contAutentica);
-                    }
-                }
-
-                
                 return response;
             }
             catch (Exception ex)
             {
-                BibliotecaRobot.GerarLog(ex, "Consultar");
+                BibliotecaRobot.GerarLog(ex, "ConsultarLPCO");
                 return null;
             }
         }
 
-        public IRestResponse<RetornoConsultaLPCO> ConsultarPedidoLPCO(string nrLPCO, IRestResponse<RetornoAutenticacao> Autentica)
+        public IRestResponse<RetornoConsultaLPCO> ConsultarPedidoLPCO(string nrLPCO, IRestResponse<RetornoAutenticacao> Autentica, int tentativa = 0)
         {
             try
             {
-                //Caso ele já esteja autenticado não autentica novamente.
-                if (Autentica == null)
-                {
-                    Autenticar();
-                    if (Autenticacao == null)
-                    {
-                        return null;
-                    }
-                    else
-                    {
-                        Autentica = Autenticacao;
-                    }
-                }
+                Autenticar();
+                if (Autenticacao?.Data == null || BibliotecaRobot.Certificado == null)
+                    return null;
+                Autentica = Autenticacao;
+                string tokenUtilizado = Autentica.Data.SetToken;
+                string csrfUtilizado = Autentica.Data.XCSRFToken;
                 string UrlAutenticacao = UrlBase() + "/talpco/api/ext/lpco/" + nrLPCO;
                 RestClient client = new RestClient(UrlAutenticacao);
                 RestRequest request = new RestRequest(Method.GET);
                 request.RequestFormat = DataFormat.Json;
 
-                X509Store store = new X509Store(modoCertificado == "local" ? StoreLocation.CurrentUser : StoreLocation.LocalMachine);
-                store.Open(OpenFlags.OpenExistingOnly);
-                client.ClientCertificates = new X509CertificateCollection(store.Certificates);
+                client.ClientCertificates = new X509CertificateCollection(BibliotecaRobot.Certificado);
                 request.AddHeader("Role-Type", Perfil);
-                request.AddHeader("Authorization", Autentica.Data.SetToken);
-                request.AddHeader("X-CSRF-Token", Autentica.Data.XCSRFToken);
+                request.AddHeader("Authorization", tokenUtilizado);
+                request.AddHeader("X-CSRF-Token", csrfUtilizado);
                 //request.AddHeader("Content-Type", "application/json");
                 //request.AddHeader("Content-Type", "application/xml");
 
@@ -667,8 +621,14 @@ namespace ExportRobo.Model
                 //= new IRestResponse<RetornoConsulta>;
                 ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
                 IRestResponse<RetornoConsultaLPCO> response = client.Execute<RetornoConsultaLPCO>(request);
+                if (response == null)
+                    return null;
+                AtualizarTokenResposta(response, tokenUtilizado);
+                if (response.StatusCode == HttpStatusCode.Unauthorized && tentativa < 1 &&
+                    AtualizarAutenticacaoAposNaoAutorizado(tokenUtilizado, csrfUtilizado))
+                    return ConsultarPedidoLPCO(nrLPCO, null, tentativa + 1);
 
-                if (response.StatusCode.ToString() == "OK")
+                if (response.StatusCode == HttpStatusCode.OK)
                 {
                     response.Data = SimpleJson.DeserializeObject<RetornoConsultaLPCO>(response.Content);
                     //Dictionary<string, Widget> resp = SimpleJson.DeserializeObject<Dictionary<string, Widget>>(response.Content);

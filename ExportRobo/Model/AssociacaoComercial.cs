@@ -12,13 +12,13 @@ namespace ExportRobo.Model
         Model1Container db = new Model1Container();
 
         //------------------------------------- Ambiente de PRODUCAO 
-        //string endConsultaCertificado = "https://goevo.acs.org.br/API/v1/?ACSantosPRD/StatusCertificado";
-        //string endConsultaPdfCertificado = "https://goevo.acs.org.br:8220/API/v1/?ACSantosPRD/Certificado/GetCertificadoPdf";
+        string endConsultaCertificado = "https://goevo.acs.org.br/API/v1/?ACSantosPRD/StatusCertificado";
+        string endConsultaPdfCertificado = "https://goevo.acs.org.br:8220/API/v1/?ACSantosPRD/Certificado/GetCertificadoPdf";
 
 
         //------------------------------------- Ambiente de TESTE 
-        string endConsultaCertificado = "https://goevo.acs.org.br:8220/API/v1/?ACSantosDEV/StatusCertificado";
-        string endConsultaPdfCertificado = "https://goevo.acs.org.br:8220/API/v1/?ACSantosDEV/Certificado/GetCertificadoPdf";
+        //string endConsultaCertificado = "https://goevo.acs.org.br:8220/API/v1/?ACSantosDEV/StatusCertificado";
+        //string endConsultaPdfCertificado = "https://goevo.acs.org.br:8220/API/v1/?ACSantosDEV/Certificado/GetCertificadoPdf";
         
 
 
@@ -36,7 +36,7 @@ namespace ExportRobo.Model
             public string protocolo_certificado { get; set; }
             public string certificado { get; set; }
             public string status { get; set; }
-            public bool certificado_finalizado { get; set; }
+            public bool? certificado_finalizado { get; set; }
             public string valor_financeiro { get; set; }
 
         }

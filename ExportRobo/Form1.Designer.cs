@@ -663,7 +663,7 @@
             // tmrAverbado
             // 
             this.tmrAverbado.Enabled = true;
-            this.tmrAverbado.Interval = 7200000;
+            this.tmrAverbado.Interval = 14400000;
             this.tmrAverbado.Tick += new System.EventHandler(this.tmrAverbado_Tick);
             // 
             // tmrLPCO
